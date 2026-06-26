@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 *{
     margin:0;
@@ -8,307 +8,920 @@
 }
 
 body{
-    background:#f8f4fc;
+    background:#f8f5fc;
+    color:#333;
 }
+
+/* =======================
+        PAGE
+======================= */
 
 .register-page{
     min-height:100vh;
-    padding:30px;
+    background:linear-gradient(135deg,#faf8fd,#f6eefc,#ffffff);
+    padding:20px;
 }
 
-/* Navbar */
+/* =======================
+        NAVBAR
+======================= */
 
 .top-navbar{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto 25px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:30px;
 }
 
 .logo{
     font-size:32px;
     font-weight:700;
-    color:#7B2FF7;
+    color:#5b2cb8;
+    letter-spacing:.5px;
 }
 
 .logo span{
-    color:#9D4EDD;
+    color:#9c27b0;
 }
 
 .login-link{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:15px;
     color:#666;
 }
 
 .login-link a{
-    color:#7B2FF7;
     text-decoration:none;
+    color:#7b2cbf;
     font-weight:600;
 }
 
-/* Card */
+/* =======================
+        CARD
+======================= */
 
 .register-card{
-    max-width:1100px;
+
+    width:100%;
+    max-width:1180px;
+    min-height:760px;
+
     margin:auto;
+
     display:grid;
-    grid-template-columns:45% 55%;
+    grid-template-columns:48% 52%;
+
     background:#fff;
-    border-radius:24px;
+
+    border-radius:28px;
+
     overflow:hidden;
-    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+    box-shadow:
+    0 25px 60px rgba(73,28,125,.12);
+
 }
 
-/* Left */
+/* =======================
+      LEFT PANEL
+======================= */
 
 .left-panel{
-    background:linear-gradient(135deg,#fde8ff,#f3e3ff);
-    padding:50px;
+
+    background:linear-gradient(180deg,#f9ecfd,#f3dcfa);
+
+    padding:45px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
 }
 
 .left-panel h1{
-    font-size:42px;
-    color:#2b2140;
-    line-height:1.2;
+
+    font-size:48px;
+
+    color:#33224d;
+
+    line-height:1.15;
+
+    font-weight:700;
+
 }
 
 .left-panel p{
-    margin:20px 0 35px;
-    color:#666;
-    line-height:1.7;
+
+    margin-top:18px;
+
+    color:#6f6884;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+}
+
+.hero-image{
+
+    margin:35px 0;
+
+    display:flex;
+
+    justify-content:center;
+
 }
 
 .hero-image img{
+
     width:100%;
-    border-radius:18px;
+
+    max-width:400px;
+
+    object-fit:contain;
+
 }
 
+/* =======================
+     JOINED USERS
+======================= */
+
 .joined-users{
+
     display:flex;
+
     align-items:center;
-    margin-top:30px;
+
+    gap:18px;
+
 }
 
 .avatars{
+
     display:flex;
+
 }
 
 .avatars img{
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    border:3px solid #fff;
-    margin-left:-10px;
-}
 
-.avatars img:first-child{
-    margin-left:0;
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    border:3px solid #fff;
+
+    margin-right:-12px;
+
+    object-fit:cover;
+
 }
 
 .joined-users span{
-    margin-left:15px;
-    font-size:14px;
-    color:#555;
+
+    color:#666;
+
+    font-size:15px;
+
 }
 
-/* Right */
+.joined-users b{
+
+    color:#5b2cb8;
+
+}
+
+/* =======================
+      RIGHT PANEL
+======================= */
 
 .right-panel{
+
     padding:45px;
+
+    display:flex;
+
+    flex-direction:column;
+
 }
 
 .right-panel h2{
+
     font-size:34px;
-    color:#2d2142;
+
+    color:#33224d;
+
 }
 
 .right-panel p{
+
+    margin-top:8px;
+
+    margin-bottom:28px;
+
     color:#777;
-    margin:8px 0 30px;
+
+    font-size:15px;
+
 }
+
+/* =======================
+        LABEL
+======================= */
 
 label{
+
     display:block;
+
     margin-bottom:8px;
-    font-weight:500;
+
+    margin-top:16px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#555;
+
 }
+
+/* =======================
+      INPUT BOX
+======================= */
 
 .input-box{
+
+    width:100%;
+
     height:52px;
+
     display:flex;
+
     align-items:center;
-    border:1px solid #ddd;
-    border-radius:12px;
-    padding:0 15px;
-    margin-bottom:18px;
+
+    gap:12px;
+
+    padding:0 16px;
+
+    border:1.6px solid #e6dcf6;
+
+    border-radius:14px;
+
     transition:.3s;
+
+    background:#fff;
+
 }
 
-.input-box:hover,
+.input-box:hover{
+
+    border-color:#b56cff;
+
+}
+
 .input-box:focus-within{
-    border-color:#7B2FF7;
+
+    border-color:#7b2cbf;
+
+    box-shadow:0 0 0 4px rgba(123,44,191,.08);
+
 }
 
 .input-box svg{
-    color:#999;
+
+    color:#9c27b0;
+
+    font-size:17px;
+
+    flex-shrink:0;
+
 }
 
 .input-box input{
+
     flex:1;
+
     border:none;
+
     outline:none;
-    margin-left:10px;
-    font-size:15px;
+
     background:transparent;
+
+    font-size:15px;
+
+    color:#444;
+
 }
 
+.input-box input::placeholder{
+
+    color:#b5b5b5;
+
+}
+
+/* =======================
+     PASSWORD ROW
+======================= */
+
 .password-row{
-    display:flex;
-    gap:15px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:16px;
+
 }
 
 .password-column{
-    flex:1;
+
+    width:100%;
+
 }
+
+/* =======================
+      EYE BUTTON
+======================= */
 
 .eye-btn{
-    background:none;
+
     border:none;
+
+    background:none;
+
     cursor:pointer;
+
     color:#777;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:17px;
+
 }
 
-/* Checkbox */
+/* =======================
+       CHECKBOX
+======================= */
 
 .checkbox{
+
+    margin-top:22px;
+
     display:flex;
+
+    align-items:flex-start;
+
     gap:10px;
-    margin:18px 0 25px;
+
+}
+
+.checkbox input{
+
+    width:18px;
+
+    height:18px;
+
+    accent-color:#7b2cbf;
+
+    margin-top:2px;
+
+}
+
+.checkbox span{
+
     font-size:14px;
+
+    color:#666;
+
+    line-height:1.6;
+
 }
 
 .checkbox a{
-    color:#7B2FF7;
+
+    color:#7b2cbf;
+
     text-decoration:none;
+
+    font-weight:600;
+
+    margin:0 4px;
+
 }
 
-/* Button */
+/* =======================
+      REGISTER BUTTON
+======================= */
 
 .register-btn{
+
+    margin-top:28px;
+
     width:100%;
-    height:54px;
+
+    height:55px;
+
     border:none;
-    border-radius:12px;
-    background:linear-gradient(90deg,#5B4BFF,#8B3DFF);
+
+    border-radius:14px;
+
+    background:linear-gradient(90deg,#6d28d9,#9333ea);
+
     color:#fff;
+
     font-size:16px;
+
     font-weight:600;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
+
     cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
     transition:.3s;
+
 }
 
 .register-btn:hover{
+
     transform:translateY(-2px);
+
+    box-shadow:0 12px 30px rgba(123,44,191,.25);
+
 }
 
-/* Divider */
+/* =======================
+        DIVIDER
+======================= */
 
 .divider{
-    text-align:center;
-    color:#999;
-    margin:25px 0;
-    font-size:13px;
+
+    margin:28px 0;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
 }
 
-/* Social */
+.divider::before,
+.divider::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:#ececec;
+
+}
+
+.divider span{
+
+    font-size:13px;
+
+    color:#999;
+
+    font-weight:500;
+
+}
+
+/* =======================
+      SOCIAL BUTTONS
+======================= */
 
 .social-buttons{
-    display:flex;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
     gap:15px;
+
 }
 
 .social-buttons button{
-    flex:1;
-    height:48px;
-    border:1px solid #ddd;
-    background:#fff;
+
+    height:50px;
+
+    border:1.5px solid #e4e4e4;
+
     border-radius:12px;
+
+    background:#fff;
+
     cursor:pointer;
-    font-weight:500;
+
     display:flex;
-    justify-content:center;
+
     align-items:center;
-    gap:8px;
+
+    justify-content:center;
+
+    gap:10px;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.3s;
+
 }
 
 .social-buttons button:hover{
-    border-color:#7B2FF7;
+
+    border-color:#7b2cbf;
+
+    color:#7b2cbf;
+
 }
 
-/* Footer */
+/* ===========================
+        FOOTER
+=========================== */
 
 .footer{
     margin-top:35px;
+    padding-top:25px;
+    border-top:1px solid #ececec;
+
     display:flex;
     justify-content:space-between;
-    font-size:13px;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.footer span{
+    font-size:14px;
     color:#888;
 }
 
 .footer div{
     display:flex;
-    gap:15px;
+    gap:20px;
 }
 
 .footer a{
     text-decoration:none;
-    color:#888;
+    color:#777;
+    font-size:14px;
+    transition:.3s;
 }
 
-/* Responsive */
+.footer a:hover{
+    color:#7b2cbf;
+}
 
-@media(max-width:900px){
+/* ===========================
+      LARGE DESKTOP
+=========================== */
+
+@media (min-width:1600px){
 
 .register-card{
-    grid-template-columns:1fr;
+    max-width:1320px;
 }
 
 .left-panel{
-    display:none;
+    padding:60px;
 }
 
 .right-panel{
-    padding:30px;
+    padding:60px;
+}
+
+.left-panel h1{
+    font-size:56px;
+}
+
+.hero-image img{
+    max-width:440px;
 }
 
 }
 
-@media(max-width:600px){
+/* ===========================
+      DESKTOP
+=========================== */
+
+@media (max-width:1200px){
+
+.register-card{
+    max-width:1040px;
+}
+
+.left-panel,
+.right-panel{
+    padding:38px;
+}
+
+.left-panel h1{
+    font-size:42px;
+}
+
+.hero-image img{
+    max-width:340px;
+}
+
+}
+
+/* ===========================
+      LAPTOP
+=========================== */
+
+@media (max-width:1024px){
+
+.register-card{
+
+    grid-template-columns:1fr;
+
+    max-width:760px;
+
+    min-height:auto;
+
+}
+
+.left-panel{
+
+    text-align:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.left-panel p{
+    max-width:550px;
+}
+
+.hero-image{
+    margin:30px 0;
+}
+
+.hero-image img{
+    max-width:320px;
+}
+
+.joined-users{
+    justify-content:center;
+}
+
+.right-panel{
+    padding:40px;
+}
+
+}
+
+/* ===========================
+        TABLET
+=========================== */
+
+@media (max-width:768px){
 
 .register-page{
     padding:15px;
 }
 
-.password-row{
+.top-navbar{
+
     flex-direction:column;
+
+    gap:12px;
+
+    text-align:center;
+
+}
+
+.logo{
+    font-size:28px;
+}
+
+.login-link{
+    font-size:14px;
+}
+
+.register-card{
+    border-radius:20px;
+}
+
+.left-panel{
+    padding:32px 25px;
+}
+
+.left-panel h1{
+    font-size:34px;
+}
+
+.left-panel p{
+    font-size:15px;
+}
+
+.hero-image img{
+    max-width:260px;
+}
+
+.right-panel{
+    padding:30px 22px;
+}
+
+.right-panel h2{
+    font-size:28px;
+}
+
+.password-row{
+    grid-template-columns:1fr;
+    gap:0;
+}
+
+.password-column:first-child{
+    margin-bottom:16px;
 }
 
 .social-buttons{
-    flex-direction:column;
+    grid-template-columns:1fr;
 }
 
 .footer{
     flex-direction:column;
-    gap:15px;
     text-align:center;
 }
 
+.footer div{
+    justify-content:center;
+}
+
+}
+
+/* ===========================
+        MOBILE
+=========================== */
+
+@media (max-width:480px){
+
+.register-page{
+    padding:10px;
+}
+
 .top-navbar{
+    margin-bottom:18px;
+}
+
+.logo{
+    font-size:24px;
+}
+
+.login-link{
+    font-size:13px;
+}
+
+.register-card{
+    border-radius:18px;
+}
+
+.left-panel{
+    padding:24px 18px;
+}
+
+.left-panel h1{
+    font-size:28px;
+    line-height:1.2;
+}
+
+.left-panel p{
+    font-size:14px;
+    margin-top:12px;
+}
+
+.hero-image{
+    margin:22px 0;
+}
+
+.hero-image img{
+    max-width:220px;
+}
+
+.avatars img{
+    width:38px;
+    height:38px;
+}
+
+.joined-users{
+    gap:12px;
     flex-direction:column;
+}
+
+.joined-users span{
+    text-align:center;
+    font-size:13px;
+}
+
+.right-panel{
+    padding:22px 16px;
+}
+
+.right-panel h2{
+    font-size:24px;
+}
+
+.right-panel p{
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+label{
+    font-size:13px;
+}
+
+.input-box{
+    height:48px;
+    padding:0 14px;
+}
+
+.input-box input{
+    font-size:14px;
+}
+
+.register-btn{
+    height:50px;
+    font-size:15px;
+}
+
+.divider{
+    margin:22px 0;
+}
+
+.social-buttons button{
+    height:46px;
+    font-size:14px;
+}
+
+.footer{
+    margin-top:25px;
     gap:10px;
+}
+
+.footer div{
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+}
+
+/* ===========================
+      SMALL PHONES
+=========================== */
+
+@media (max-width:360px){
+
+.left-panel h1{
+    font-size:24px;
+}
+
+.right-panel h2{
+    font-size:22px;
+}
+
+.hero-image img{
+    max-width:180px;
+}
+
+.input-box{
+    height:46px;
+}
+
+.register-btn{
+    height:46px;
+    font-size:14px;
+}
+
+.social-buttons button{
+    height:44px;
+}
+
+.footer span,
+.footer a{
+    font-size:12px;
 }
 
 }
