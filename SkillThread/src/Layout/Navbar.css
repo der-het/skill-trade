@@ -79,17 +79,21 @@ body{
 }
 
 .login-btn{
-    background:none;
+    background:#9C27B0;
+    color:#fff;
     border:none;
-    color:#6f647b;
-    font-size:17px;
-    font-weight:500;
+    padding:12px 28px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
     cursor:pointer;
     transition:.3s;
+    box-shadow:0 6px 15px rgba(156,39,176,.25);
 }
 
 .login-btn:hover{
-    color:#9C27B0;
+    background:#7B1FA2;
+    transform:translateY(-2px);
 }
 
 .register-btn{

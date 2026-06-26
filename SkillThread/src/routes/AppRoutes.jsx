@@ -6,6 +6,7 @@ import ChooseRole from "../Regi-com/ChooseRole";
 import LearnSkill from "../Regi-com/LearnSkill";
 import TeachSkill from "../Regi-com/TeachSkill";
 import ExperienceLevel from "../Regi-com/ExperienceLevel";
+import Login from "../Pages/Login";
 
 const AppRoutes = () => {
   return (
@@ -20,6 +21,7 @@ const AppRoutes = () => {
 
       <Route path="/learn" element={<LearnSkill />} />
       <Route path="/exp" element={<ExperienceLevel />} />
+      <Route path="/login" element={<Login/>} />
 
      
     </Routes>
