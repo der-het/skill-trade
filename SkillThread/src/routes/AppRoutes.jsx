@@ -22,6 +22,7 @@ const AppRoutes = () => {
       <Route path="/learn" element={<LearnSkill />} />
       <Route path="/exp" element={<ExperienceLevel />} />
       <Route path="/login" element={<Login/>} />
+      <Route path="/desh" element={<Login/>} />
 
      
     </Routes>
