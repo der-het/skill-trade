@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --primary:#8B5CF6;
+    --secondary:#A855F7;
+    --bg:#F7F8FC;
+    --card:#ffffff;
+    --text:#2D2D42;
+    --text-light:#6B7280;
+    --border:#ECECF4;
+}
+
+/* ===================================
+        Spotlight Card
+=================================== */
+
+.spotlight{
+    margin-top:40px;
+    background:var(--card);
+    border-radius:24px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:420px 1fr;
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+    border:1px solid var(--border);
+}
+
+/* ===================================
+            Image
+=================================== */
+
+.spotlight-image{
+    position:relative;
+    overflow:hidden;
+    min-height:380px;
+}
+
+.spotlight-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.spotlight:hover .spotlight-image img{
+    transform:scale(1.05);
+}
+
+.spotlight-image::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,
+    rgba(0,0,0,.75),
+    rgba(0,0,0,.1));
+}
+
+.image-text{
+    position:absolute;
+    left:30px;
+    bottom:30px;
+    color:#fff;
+    z-index:2;
+}
+
+.image-text h2{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.image-text p{
+    font-size:16px;
+    opacity:.9;
+}
+
+/* ===================================
+          Content
+=================================== */
+
+.spotlight-content{
+    padding:50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.spotlight-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.spotlight-tags span{
+    background:#F3EEFF;
+    color:var(--primary);
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.spotlight-content h1{
+    font-size:42px;
+    color:var(--text);
+    margin-bottom:20px;
+    line-height:1.2;
+}
+
+.spotlight-content p{
+    font-size:17px;
+    color:var(--text-light);
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+/* ===================================
+          Buttons
+=================================== */
+
+.spotlight-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.explore-btn{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+    border:none;
+    padding:15px 28px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.explore-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(139,92,246,.35);
+}
+
+.dismiss-btn{
+    background:#fff;
+    color:#555;
+    border:1px solid var(--border);
+    padding:15px 28px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.dismiss-btn:hover{
+    background:#F7F8FC;
+    border-color:var(--primary);
+    color:var(--primary);
+}
+
+/* ===================================
+        Laptop
+=================================== */
+
+@media(max-width:1200px){
+
+.spotlight{
+    grid-template-columns:350px 1fr;
+}
+
+.spotlight-content{
+    padding:35px;
+}
+
+.spotlight-content h1{
+    font-size:34px;
+}
+
+}
+
+/* ===================================
+        Tablet
+=================================== */
+
+@media(max-width:992px){
+
+.spotlight{
+    grid-template-columns:1fr;
+}
+
+.spotlight-image{
+    height:320px;
+}
+
+.spotlight-content{
+    padding:30px;
+}
+
+.spotlight-content h1{
+    font-size:30px;
+}
+
+.spotlight-content p{
+    font-size:16px;
+}
+
+}
+
+/* ===================================
+        Mobile
+=================================== */
+
+@media(max-width:768px){
+
+.spotlight{
+    border-radius:18px;
+}
+
+.spotlight-image{
+    height:260px;
+    min-height:auto;
+}
+
+.image-text{
+    left:20px;
+    bottom:20px;
+}
+
+.image-text h2{
+    font-size:24px;
+}
+
+.image-text p{
+    font-size:14px;
+}
+
+.spotlight-content{
+    padding:22px;
+}
+
+.spotlight-tags{
+    gap:10px;
+}
+
+.spotlight-tags span{
+    font-size:12px;
+    padding:7px 14px;
+}
+
+.spotlight-content h1{
+    font-size:26px;
+}
+
+.spotlight-content p{
+    font-size:15px;
+    margin-bottom:25px;
+}
+
+.spotlight-buttons{
+    flex-direction:column;
+}
+
+.explore-btn,
+.dismiss-btn{
+    width:100%;
+}
+
+}
+
+/* ===================================
+        Small Mobile
+=================================== */
+
+@media(max-width:480px){
+
+.spotlight-image{
+    height:220px;
+}
+
+.image-text h2{
+    font-size:22px;
+}
+
+.spotlight-content{
+    padding:18px;
+}
+
+.spotlight-content h1{
+    font-size:22px;
+}
+
+.spotlight-content p{
+    font-size:14px;
+}
+
+}
