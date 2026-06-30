@@ -123,7 +123,9 @@ const Sidebar = ({ open, closeSidebar }) => {
 
       {/* Logo */}
       <div className="sidebar-logo">
-        <div className="logo-circle"></div>
+        <div className="logo">
+           <img src="/logo.png" alt="Logo" />
+        </div>
 
         <div className="logo-text">
           <h2>SkillThread</h2>
@@ -143,7 +145,7 @@ const Sidebar = ({ open, closeSidebar }) => {
 
         <li>
           <FaSearch />
-          <Link to="/browse" onClick={closeSidebar}>
+          <Link to="/browser" onClick={closeSidebar}>
             <span>Browse Skills</span>
           </Link>
         </li>
