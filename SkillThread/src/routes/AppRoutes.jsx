@@ -8,7 +8,8 @@ import TeachSkill from "../Regi-com/TeachSkill";
 import ExperienceLevel from "../Regi-com/ExperienceLevel";
 import Login from "../Pages/Login";
 import Dashboard from "../Pages/Dashboard";
-import BrowserSkill from "../Pages/BrowseSkills"
+import BrowseSkills from "../Pages/BrowseSkills";
+
 
 const AppRoutes = () => {
   return (
@@ -25,7 +26,8 @@ const AppRoutes = () => {
       <Route path="/exp" element={<ExperienceLevel />} />
       <Route path="/login" element={<Login/>} />
       <Route path="/desh" element={<Dashboard/>} />
-      <Route path="/browser" element={<BrowserSkill/>} /> 
+      <Route path="/browser" element={<BrowseSkills/>} />
+   
       
 
      
