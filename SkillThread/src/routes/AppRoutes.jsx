@@ -10,6 +10,7 @@ import Login from "../Pages/Login";
 import Dashboard from "../Pages/Dashboard";
 import BrowseSkills from "../Pages/BrowseSkills";
 import RequestPage from "../Pages/RequestPage";
+import Favorites from "../Pages/Favorites";
 
 
 const AppRoutes = () => {
@@ -28,8 +29,7 @@ const AppRoutes = () => {
       <Route path="/login" element={<Login/>} />
       <Route path="/desh" element={<Dashboard/>} />
       <Route path="/browser" element={<BrowseSkills/>} />
-      <Route path="/requests" element={<RequestPage/>} />
-      
+      <Route path="/favorites" element={<Favorites/>} />
     </Routes>
   );
 };
