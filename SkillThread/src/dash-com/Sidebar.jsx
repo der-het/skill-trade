@@ -12,15 +12,26 @@
 //   FaSignOutAlt,
 //   FaQuestionCircle,
 //   FaPlus,
+//   FaTimes,
 // } from "react-icons/fa";
 
-// const Sidebar = () => {
+// const Sidebar = ({ open, closeSidebar }) => {
 //   return (
-//     <aside className="sidebar">
+//     <aside className={`sidebar ${open ? "show" : ""}`}>
+
+//       {/* Mobile Close Button */}
+//       <button
+//         className="close-sidebar"
+//         onClick={closeSidebar}
+//       >
+//         <FaTimes />
+//       </button>
 
 //       {/* Logo */}
 //       <div className="sidebar-logo">
-//         <div className="logo-circle"></div>
+//         <div className="logo">
+//            <img src="/logo.png" alt="Logo" />
+//         </div>
 
 //         <div className="logo-text">
 //           <h2>SkillThread</h2>
@@ -30,37 +41,49 @@
 
 //       {/* Menu */}
 //       <ul className="sidebar-menu">
+
 //         <li className="active">
 //           <FaThLarge />
-//           <Link to="/desh">
+//           <Link to="/desh" onClick={closeSidebar}>
 //             <span>Dashboard</span>
 //           </Link>
 //         </li>
 
 //         <li>
 //           <FaSearch />
-//           <span>Browse Skills</span>
+//           <Link to="/browser" onClick={closeSidebar}>
+//             <span>Browse Skills</span>
+//           </Link>
 //         </li>
 
 //         <li>
 //           <FaExchangeAlt />
-//           <span>Requests</span>
+//           <Link to="/requests" onClick={closeSidebar}>
+//             <span>Requests</span>
+//           </Link>
 //         </li>
 
 //         <li>
 //           <FaRegHeart />
-//           <span>Favorites</span>
+//           <Link to="/favorites" onClick={closeSidebar}>
+//             <span>Favorites</span>
+//           </Link>
 //         </li>
 
 //         <li>
 //           <FaRegBell />
-//           <span>Notifications</span>
+//           <Link to="/notifications" onClick={closeSidebar}>
+//             <span>Notifications</span>
+//           </Link>
 //         </li>
 
 //         <li>
 //           <FaCog />
-//           <span>Settings</span>
+//           <Link to="/settings" onClick={closeSidebar}>
+//             <span>Settings</span>
+//           </Link>
 //         </li>
+
 //       </ul>
 
 //       {/* Bottom */}
@@ -78,7 +101,7 @@
 
 //         <button className="logout-btn">
 //           <FaSignOutAlt />
-//           <Link to="/">
+//           <Link to="/" onClick={closeSidebar}>
 //             <span>Logout</span>
 //           </Link>
 //         </button>
@@ -92,9 +115,10 @@
 // export default Sidebar;
 
 
+
 import React from "react";
 import "./Sidebar.css";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 import {
   FaThLarge,
@@ -124,7 +148,7 @@ const Sidebar = ({ open, closeSidebar }) => {
       {/* Logo */}
       <div className="sidebar-logo">
         <div className="logo">
-           <img src="/logo.png" alt="Logo" />
+          <img src="/logo.png" alt="Logo" />
         </div>
 
         <div className="logo-text">
@@ -136,46 +160,83 @@ const Sidebar = ({ open, closeSidebar }) => {
       {/* Menu */}
       <ul className="sidebar-menu">
 
-        <li className="active">
-          <FaThLarge />
-          <Link to="/desh" onClick={closeSidebar}>
+        <li>
+          <NavLink
+            to="/desh"
+            end
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaThLarge />
             <span>Dashboard</span>
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <FaSearch />
-          <Link to="/browser" onClick={closeSidebar}>
+          <NavLink
+            to="/browser"
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaSearch />
             <span>Browse Skills</span>
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <FaExchangeAlt />
-          <Link to="/requests" onClick={closeSidebar}>
+          <NavLink
+            to="/requests"
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaExchangeAlt />
             <span>Requests</span>
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <FaRegHeart />
-          <Link to="/favorites" onClick={closeSidebar}>
+          <NavLink
+            to="/favorites"
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaRegHeart />
             <span>Favorites</span>
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <FaRegBell />
-          <Link to="/notifications" onClick={closeSidebar}>
+          <NavLink
+            to="/notifications"
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaRegBell />
             <span>Notifications</span>
-          </Link>
+          </NavLink>
         </li>
 
         <li>
-          <FaCog />
-          <Link to="/settings" onClick={closeSidebar}>
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaCog />
             <span>Settings</span>
-          </Link>
+          </NavLink>
         </li>
 
       </ul>
@@ -195,9 +256,9 @@ const Sidebar = ({ open, closeSidebar }) => {
 
         <button className="logout-btn">
           <FaSignOutAlt />
-          <Link to="/" onClick={closeSidebar}>
+          <NavLink to="/" onClick={closeSidebar}>
             <span>Logout</span>
-          </Link>
+          </NavLink>
         </button>
 
       </div>

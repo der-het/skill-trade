@@ -113,56 +113,54 @@
 =========================== */
 
 .sidebar-menu {
-    flex: 1;
-    padding: 0 18px;
-}
-
-.sidebar-menu {
     list-style: none;
+    padding: 0 18px;
+    flex: 1;
 }
 
 .sidebar-menu li {
+    margin-bottom: 10px;
+}
+
+.menu-link {
     display: flex;
     align-items: center;
     gap: 15px;
+    width: 100%;
     padding: 15px 18px;
-    margin-bottom: 10px;
     border-radius: 15px;
-    cursor: pointer;
-    transition: .3s;
+    text-decoration: none;
+    color: var(--text);
+    transition: .3s ease;
 }
 
-.sidebar-menu li svg {
+.menu-link svg {
     font-size: 19px;
     color: var(--text);
 }
 
-.sidebar-menu li span {
-    color: var(--text);
+.menu-link span {
     font-size: 15px;
     font-weight: 500;
 }
 
-.sidebar-menu li a {
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.sidebar-menu li:hover {
+.menu-link:hover {
     background: var(--hover);
     transform: translateX(4px);
 }
 
-.sidebar-menu li.active {
-    background: linear-gradient(135deg, #F3C8FF, #EAB5FF);
+.menu-link:hover svg,
+.menu-link:hover span {
+    color: var(--primary-dark);
 }
 
-.sidebar-menu li.active svg,
-.sidebar-menu li.active span {
+.menu-link.active {
+    background: linear-gradient(135deg, #F3C8FF, #EAB5FF);
+    box-shadow: 0 8px 20px rgba(160,32,240,.18);
+}
+
+.menu-link.active svg,
+.menu-link.active span {
     color: var(--primary-dark);
     font-weight: 600;
 }

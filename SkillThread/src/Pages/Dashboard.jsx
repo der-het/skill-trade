@@ -163,12 +163,7 @@ const Dashboard = () => {
     <div className="dashboard">
 
       {/* Mobile Menu Button */}
-      <button
-        className="mobile-menu-btn"
-        onClick={() => setSidebarOpen(true)}
-      >
-        <FaBars />
-      </button>
+     
 
       {/* Sidebar */}
       <Sidebar
