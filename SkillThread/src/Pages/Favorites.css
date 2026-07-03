@@ -1,0 +1,259 @@
+/* ===========================
+   Favorites.css
+=========================== */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f8fc;
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.favorites-page {
+  flex: 1;
+  padding: 30px;
+  background: #f7f8fc;
+  overflow-y: auto;
+}
+
+/* ===========================
+   Header
+=========================== */
+
+.favorites-header {
+  margin-bottom: 30px;
+}
+
+.favorites-header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #341542;
+  margin-bottom: 8px;
+}
+
+.favorites-header p {
+  font-size: 16px;
+  color: #777;
+}
+
+/* ===========================
+   Grid
+=========================== */
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* ===========================
+   Find More Mentors Card
+=========================== */
+
+.find-mentor-card {
+  width: 100%;
+  min-height: 420px;
+
+  background: #fdf8fd;
+
+  border: 2px dashed #d78ae7;
+  border-radius: 22px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.find-mentor-card:hover {
+  background: #faf2fb;
+  border-color: #c74bf3;
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(160, 32, 240, 0.15);
+}
+
+.find-mentor-card:active {
+  transform: scale(0.98);
+}
+
+.find-icon {
+  width: 82px;
+  height: 82px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #ff73d8, #d84cff);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #321942;
+  font-size: 32px;
+
+  margin-bottom: 25px;
+}
+
+.find-mentor-card h2 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #341542;
+  margin-bottom: 14px;
+}
+
+.find-mentor-card p {
+  font-size: 18px;
+  color: #7b7088;
+  line-height: 1.6;
+  max-width: 270px;
+}
+
+/* ===========================
+   Placeholder Mentor Card
+   (For future backend data)
+=========================== */
+
+.favorite-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  transition: .3s;
+}
+
+.favorite-card:hover {
+  transform: translateY(-5px);
+}
+
+.favorite-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.favorite-card h3 {
+  margin-top: 18px;
+  color: #341542;
+  font-size: 24px;
+}
+
+.favorite-card p {
+  color: #777;
+  margin-top: 8px;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width:1200px){
+
+.favorites-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media (max-width:992px){
+
+.favorites-page{
+padding:20px;
+}
+
+.find-mentor-card{
+min-height:360px;
+}
+
+.find-icon{
+width:75px;
+height:75px;
+font-size:28px;
+}
+
+.find-mentor-card h2{
+font-size:30px;
+}
+
+.find-mentor-card p{
+font-size:17px;
+}
+
+}
+
+@media (max-width:768px){
+
+.favorites-page{
+padding:15px;
+}
+
+.favorites-header h1{
+font-size:28px;
+}
+
+.favorites-header p{
+font-size:15px;
+}
+
+.favorites-grid{
+grid-template-columns:1fr;
+}
+
+.find-mentor-card{
+min-height:320px;
+border-radius:20px;
+}
+
+.find-icon{
+width:65px;
+height:65px;
+font-size:25px;
+}
+
+.find-mentor-card h2{
+font-size:24px;
+}
+
+.find-mentor-card p{
+font-size:15px;
+}
+
+}
+
+@media (max-width:480px){
+
+.favorites-page{
+padding:12px;
+}
+
+.find-mentor-card{
+min-height:280px;
+}
+
+.find-icon{
+width:60px;
+height:60px;
+font-size:22px;
+}
+
+.find-mentor-card h2{
+font-size:21px;
+}
+
+.find-mentor-card p{
+font-size:14px;
+}
+
+}

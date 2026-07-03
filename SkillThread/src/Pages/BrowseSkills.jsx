@@ -29,7 +29,6 @@
 //       <div className="browse-main">
 
 //         <Topbar/>
-        
 
 //         <div className="browse-content">
 
@@ -66,6 +65,7 @@ import MenCard from "../bro-com/MenCard";
 
 const BrowseSkills = () => {
   const [mentorList, setMentorList] = useState(mentors);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const nextCard = () => {
     setMentorList((prev) => prev.slice(1));
@@ -102,10 +102,10 @@ const BrowseSkills = () => {
 
   return (
     <div className="dashboard">
-      <Sidebar />
+      <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
 
       <div className="dashboard-main">
-        <Topbar />
+        <Topbar openSidebar={() => setSidebarOpen(true)} />
 
         <div className="browse-page">
           <div className="browse-center">
@@ -129,9 +129,7 @@ const BrowseSkills = () => {
 
                 <p>You've already viewed every mentor.</p>
 
-                <button onClick={() => setMentorList(mentors)}>
-                  Reload
-                </button>
+                <button onClick={() => setMentorList(mentors)}>Reload</button>
               </div>
             )}
           </div>

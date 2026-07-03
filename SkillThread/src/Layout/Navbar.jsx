@@ -20,11 +20,11 @@ const Navbar = () => {
  
       <div className="nav-buttons">
         <Link to="/login">
-          <button className="login-btn">Login</button>
+          <button className="login-btn1">Login</button>
         </Link>
 
         <Link to="/Register">
-          <button className="register-btn">Register</button>
+          <button className="register-btn1">Register</button>
         </Link>
       </div>
     </header>
