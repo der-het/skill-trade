@@ -10,9 +10,9 @@ const MentorCard = ({
   rating,
 }) => {
   return (
-    <div className="mentor-card">
+    <div className="mentor-card1">
 
-      <div className="mentor-image">
+      <div className="mentor-image1">
         <img src={image} alt={name} />
       </div>
 
@@ -33,7 +33,7 @@ const MentorCard = ({
 
       </div>
 
-      <button className="mentor-btn">
+      <button className="mentor-btn1">
         <FaEnvelope />
         Message
       </button>

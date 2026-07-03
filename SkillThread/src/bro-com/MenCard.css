@@ -1,0 +1,531 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:#f7f7fb;
+}
+
+/* ================= PAGE ================= */
+
+.mentor-page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* ================= CARD ================= */
+
+.mentor-card{
+    width:320px;
+    background:#ffffff;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 12px 35px rgba(0,0,0,.12);
+    transition:.3s ease;
+    height: auto;
+    padding: 15px;
+}
+
+.mentor-card:hover{
+    transform:translateY(-4px);
+}
+
+/* ================= IMAGE ================= */
+
+.mentor-image{
+    position:relative;
+    width:100%;
+    height:300px;
+    overflow:hidden;
+}
+
+.mentor-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.4s;
+    border-radius: 24px;
+}
+
+.mentor-card:hover .mentor-image img{
+    transform:scale(1.03);
+}
+
+/* ================= OVERLAY ================= */
+
+.mentor-overlay1{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:16px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.82),
+        rgba(0,0,0,.35),
+        transparent
+    );
+}
+
+/* ================= DETAILS ================= */
+
+.mentor-details1{
+    flex:1;
+}
+
+.mentor-details1 h2{
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:4px;
+}
+
+.verify-icon{
+    color:#ff4fd8;
+    font-size:12px;
+}
+
+.mentor-details1 p{
+    color:#ffffff;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    opacity:.95;
+}
+
+.dot{
+    margin:0 3px;
+}
+
+/* ================= MATCH BADGE ================= */
+
+.match-badge1{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#6d4dff;
+    color:#fff;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:0 8px 20px rgba(109,77,255,.45);
+}
+
+.match-badge1 span{
+    font-size:8px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:.5px;
+}
+
+.match-badge1 h3{
+    font-size:18px;
+    margin-top:2px;
+    font-weight:700;
+}
+
+/* ================= BODY ================= */
+
+.mentor-body{
+    padding:18px;
+    background:#fff;
+}
+
+/* ==========================================================
+   SKILLS
+========================================================== */
+
+.skill-wrapper1{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+}
+
+.skill-column1,
+.skill-column{
+    flex:1;
+}
+
+.skill-column1 h4,
+.skill-column h4{
+    font-size:10px;
+    color:#9b8ca8;
+    font-weight:700;
+    letter-spacing:.8px;
+    margin-bottom:10px;
+}
+
+.skill-tags1{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.skill-tags1 span{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:5px 12px;
+
+    background:#f5e8ff;
+    color:#b04dd9;
+
+    border-radius:50px;
+
+    font-size:11px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.skill-tags1 span:hover{
+    background:#b04dd9;
+    color:#fff;
+}
+
+/* ==========================================================
+   ACTION BUTTONS
+========================================================== */
+
+.mentor-actions{
+    margin-top:22px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+}
+
+.mentor-actions button{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+    transition:.25s ease;
+
+    outline:none;
+}
+
+/* ---------- Skip ---------- */
+
+.skip-btn{
+    width:48px;
+    height:48px;
+
+    border-radius:50%;
+
+    background:#fff;
+    border:2px solid #ff8ca2;
+
+    color:#ff5f7a;
+    font-size:18px;
+}
+
+.skip-btn:hover{
+    background:#ff5f7a;
+    color:#fff;
+    transform:scale(1.06);
+}
+
+/* ---------- Save ---------- */
+
+.save-btn{
+    width:44px;
+    height:44px;
+
+    border-radius:50%;
+
+    background:#fff;
+    border:2px solid #d8d8d8;
+
+    color:#8f8f8f;
+    font-size:16px;
+}
+
+.save-btn:hover{
+    background:#f5f5f5;
+    transform:scale(1.06);
+}
+
+/* ---------- Like ---------- */
+
+.like-btn{
+    width:56px;
+    height:56px;
+
+    border-radius:50%;
+
+    border:4px solid #ebe6ff;
+
+    background:#6d4dff;
+    color:#fff;
+
+    font-size:22px;
+
+    box-shadow:0 10px 22px rgba(109,77,255,.45);
+}
+
+.like-btn:hover{
+    transform:scale(1.08);
+}
+
+/* ==========================================================
+   FOOTER TEXT
+========================================================== */
+
+.mentor-footer{
+    margin-top:18px;
+
+    text-align:center;
+
+    color:#c5b8ca;
+
+    font-size:13px;
+    font-weight:500;
+    line-height:1.5;
+}
+
+/* ==========================================================
+   DEFAULTS
+========================================================== */
+
+button{
+    border:none;
+    background:none;
+}
+
+img{
+    user-select:none;
+    -webkit-user-drag:none;
+}
+
+/*==================================================
+TABLET
+==================================================*/
+
+@media (max-width:1024px){
+
+    .mentor-page{
+        padding:30px 20px;
+    }
+
+    .mentor-card{
+        width:320px;
+    }
+
+    .mentor-image{
+        height:300px;
+    }
+
+    .mentor-body{
+        padding:18px;
+    }
+
+    .mentor-actions{
+        gap:18px;
+    }
+
+}
+
+/*==================================================
+MOBILE
+==================================================*/
+
+@media (max-width:768px){
+
+    .mentor-page{
+        padding:20px;
+    }
+
+    .mentor-card{
+        width:100%;
+        max-width:320px;
+        border-radius:22px;
+    }
+
+    .mentor-image{
+        height:290px;
+    }
+
+    .mentor-overlay1{
+        padding:15px;
+    }
+
+    .mentor-details1 h2{
+        font-size:16px;
+    }
+
+    .mentor-details1 p{
+        font-size:12px;
+    }
+
+    .match-badge1{
+        width:54px;
+        height:54px;
+    }
+
+    .match-badge1 span{
+        font-size:7px;
+    }
+
+    .match-badge1 h3{
+        font-size:17px;
+    }
+
+    .skill-wrapper1{
+        gap:14px;
+    }
+
+    .skill-column1 h4,
+    .skill-column h4{
+        font-size:10px;
+    }
+
+    .skill-tags1 span{
+        font-size:10px;
+        padding:5px 10px;
+    }
+
+    .mentor-actions{
+        gap:16px;
+        margin-top:20px;
+    }
+
+    .skip-btn{
+        width:46px;
+        height:46px;
+    }
+
+    .save-btn{
+        width:42px;
+        height:42px;
+    }
+
+    .like-btn{
+        width:52px;
+        height:52px;
+        font-size:20px;
+    }
+
+    .mentor-footer{
+        font-size:12px;
+        margin-top:16px;
+    }
+
+}
+
+/*==================================================
+SMALL MOBILE
+==================================================*/
+
+@media (max-width:480px){
+
+    .mentor-card{
+        max-width:300px;
+    }
+
+    .mentor-image{
+        height:280px;
+    }
+
+    .mentor-overlay1{
+        padding:14px;
+    }
+
+    .mentor-details1 h2{
+        font-size:15px;
+    }
+
+    .mentor-details1 p{
+        font-size:11px;
+    }
+
+    .match-badge1{
+        width:48px;
+        height:48px;
+    }
+
+    .match-badge1 h3{
+        font-size:15px;
+    }
+
+    .skill-tags1{
+        gap:6px;
+    }
+
+    .skill-tags1 span{
+        font-size:9px;
+        padding:4px 8px;
+    }
+
+    .skip-btn,
+    .save-btn{
+        width:42px;
+        height:42px;
+        font-size:16px;
+    }
+
+    .like-btn{
+        width:48px;
+        height:48px;
+        font-size:18px;
+    }
+
+    .mentor-footer{
+        font-size:11px;
+        padding:0 10px;
+    }
+
+}
+
+/*==================================================
+SMOOTH EFFECTS
+==================================================*/
+
+.mentor-card,
+.match-badge1,
+.skill-tags1 span,
+.mentor-actions button{
+    transition:all .3s ease;
+}
+
+.mentor-image img{
+    transition:transform .35s ease;
+}
+
+.mentor-card:hover .mentor-image img{
+    transform:scale(1.03);
+}
+
+button:focus{
+    outline:none;
+}
+
+img{
+    user-select:none;
+    -webkit-user-drag:none;
+}
