@@ -29,6 +29,7 @@ const AppRoutes = () => {
       <Route path="/login" element={<Login/>} />
       <Route path="/desh" element={<Dashboard/>} />
       <Route path="/browser" element={<BrowseSkills/>} />
+      <Route path="/requests" element={<RequestPage/>} />
       <Route path="/favorites" element={<Favorites/>} />
     </Routes>
   );
