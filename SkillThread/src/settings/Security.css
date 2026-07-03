@@ -1,0 +1,163 @@
+.security-page{
+    width:100%;
+}
+
+.security-card{
+    background:#fff;
+    border-radius:18px;
+    padding:35px;
+    border:1px solid #eee;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.security-header h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#8e44ad;
+    margin-bottom:10px;
+}
+
+.security-header p{
+    color:#777;
+    margin-bottom:35px;
+}
+
+.security-section{
+    margin-bottom:45px;
+}
+
+.security-section h3{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#444;
+    margin-bottom:20px;
+}
+
+.security-form{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input{
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+}
+
+.form-group input:focus{
+    border-color:#8e44ad;
+}
+
+.full{
+    grid-column:1/3;
+}
+
+.save-security{
+    margin-top:25px;
+    background:#8e44ad;
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    border-radius:10px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.save-security:hover{
+    background:#6d28d9;
+}
+
+.twofa-box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#faf5ff;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #ead7ff;
+}
+
+.twofa-box p{
+    color:#666;
+    margin-top:6px;
+}
+
+.switch{
+    position:relative;
+    width:60px;
+    height:32px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    inset:0;
+    background:#ccc;
+    border-radius:40px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.slider:before{
+    content:"";
+    position:absolute;
+    width:24px;
+    height:24px;
+    left:4px;
+    top:4px;
+    background:#fff;
+    border-radius:50%;
+    transition:.3s;
+}
+
+.switch input:checked + .slider{
+    background:#8e44ad;
+}
+
+.switch input:checked + .slider:before{
+    transform:translateX(28px);
+}
+
+@media(max-width:768px){
+
+.security-card{
+padding:20px;
+}
+
+.security-form{
+grid-template-columns:1fr;
+}
+
+.full{
+grid-column:1;
+}
+
+.twofa-box{
+flex-direction:column;
+align-items:flex-start;
+gap:20px;
+}
+
+}
