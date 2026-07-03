@@ -2,7 +2,7 @@
   width: 100%;
   min-height: 100vh;
   padding: 80px 8%;
-  background: #f7f8fc;
+  background:linear-gradient(135deg,#f9cde9,#FFF7FC,#f9cde9);
 
   display: flex;
   justify-content: space-between;
