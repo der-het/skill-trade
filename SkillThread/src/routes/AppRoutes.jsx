@@ -11,6 +11,7 @@ import Dashboard from "../Pages/Dashboard";
 import BrowseSkills from "../Pages/BrowseSkills";
 import RequestPage from "../Pages/RequestPage";
 import Favorites from "../Pages/Favorites";
+import Notification from "../Pages/Notification";
 
 
 const AppRoutes = () => {
@@ -31,6 +32,7 @@ const AppRoutes = () => {
       <Route path="/browser" element={<BrowseSkills/>} />
       <Route path="/requests" element={<RequestPage/>} />
       <Route path="/favorites" element={<Favorites/>} />
+      <Route path="/notifications" element={<Notification/>} />
     </Routes>
   );
 };
