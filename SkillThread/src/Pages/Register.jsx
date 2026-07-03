@@ -55,6 +55,7 @@ const Register = () => {
 
       <nav className="top-navbar">
         <div className="logo">
+          <img src="/logo.png" alt="Logo" />
           <img src="logo.png" alt="" />
           Skill<span>Thread</span>
         </div>
