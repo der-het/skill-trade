@@ -6,15 +6,20 @@
 //   FaBell,
 //   FaEnvelope,
 //   FaCog,
+//   FaBars,
 // } from "react-icons/fa";
 
-// const Topbar = () => {
+// const Topbar = ({ openSidebar }) => {
 //   return (
 //     <header className="topbar">
 
 //       {/* Left */}
-
 //       <div className="topbar-left">
+
+//         {/* Mobile Menu Button */}
+//         <button className="menu-btn" onClick={openSidebar}>
+//           <FaBars />
+//         </button>
 
 //         <div className="search-box">
 //           <FaSearch />
@@ -28,7 +33,6 @@
 //       </div>
 
 //       {/* Right */}
-
 //       <div className="topbar-right">
 
 //         <div className="icon-btn">
@@ -77,30 +81,36 @@ import {
   FaBars,
 } from "react-icons/fa";
 
-const Topbar = ({ openSidebar }) => {
+const Topbar = ({ openSidebar, profile }) => {
   return (
     <header className="topbar">
 
       {/* Left */}
+
       <div className="topbar-left">
 
-        {/* Mobile Menu Button */}
-        <button className="menu-btn" onClick={openSidebar}>
+        <button
+          className="menu-btn"
+          onClick={openSidebar}
+        >
           <FaBars />
         </button>
 
         <div className="search-box">
+
           <FaSearch />
 
           <input
             type="text"
             placeholder="Search courses, mentors..."
           />
+
         </div>
 
       </div>
 
       {/* Right */}
+
       <div className="topbar-right">
 
         <div className="icon-btn">
@@ -119,13 +129,25 @@ const Topbar = ({ openSidebar }) => {
         <div className="profile">
 
           <img
-            src="https://i.pravatar.cc/150?img=12"
+            src={
+              profile?.image ||
+              "https://i.pravatar.cc/150?img=12"
+            }
             alt="Profile"
           />
 
           <div className="profile-info">
-            <h4>John Doe</h4>
-            <p>Frontend Developer</p>
+
+            <h4>
+              {profile
+                ? `${profile.firstName} ${profile.lastName}`
+                : "John Doe"}
+            </h4>
+
+            <p>
+              {profile?.headline}
+            </p>
+
           </div>
 
         </div>

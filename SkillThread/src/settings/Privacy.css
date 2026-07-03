@@ -1,0 +1,141 @@
+.privacy-page{
+    width:100%;
+}
+
+.privacy-card{
+    background:#fff;
+    border-radius:18px;
+    padding:35px;
+    border:1px solid #eee;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.privacy-header h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#8e44ad;
+    margin-bottom:10px;
+}
+
+.privacy-header p{
+    color:#777;
+    margin-bottom:35px;
+}
+
+.privacy-box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px;
+    margin-bottom:18px;
+    border:1px solid #ececec;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.privacy-box:hover{
+    background:#faf7ff;
+}
+
+.privacy-title{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.privacy-title svg{
+    font-size:26px;
+    color:#8e44ad;
+}
+
+.privacy-title h3{
+    margin-bottom:5px;
+    color:#333;
+}
+
+.privacy-title p{
+    color:#777;
+    font-size:14px;
+}
+
+select{
+    padding:12px 18px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+.switch{
+    position:relative;
+    width:60px;
+    height:32px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    inset:0;
+    background:#ccc;
+    border-radius:40px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.slider:before{
+    content:"";
+    position:absolute;
+    width:24px;
+    height:24px;
+    left:4px;
+    top:4px;
+    background:white;
+    border-radius:50%;
+    transition:.3s;
+}
+
+.switch input:checked + .slider{
+    background:#8e44ad;
+}
+
+.switch input:checked + .slider:before{
+    transform:translateX(28px);
+}
+
+.privacy-save{
+    margin-top:30px;
+    background:#8e44ad;
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    border-radius:10px;
+    font-size:15px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.privacy-save:hover{
+    background:#6d28d9;
+}
+
+@media(max-width:768px){
+
+.privacy-card{
+padding:20px;
+}
+
+.privacy-box{
+flex-direction:column;
+align-items:flex-start;
+gap:20px;
+}
+
+select{
+width:100%;
+}
+
+}
