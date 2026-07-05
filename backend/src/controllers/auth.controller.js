@@ -1,0 +1,53 @@
+const User = require("../model/User");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const dotenv = require("dotenv").config();
+
+const registerUser = async (req, res) => {
+  try {
+    const { fullName, email, phone, password } = req.body;
+
+    // user is already exists ot not
+    const existingUser = await User.findOne({ $or: [{ email }, { phone }] });
+    if (existingUser.email === email) {
+      return res.status(400).json({ message: "Email already exists" });
+    }
+    if (existingUser.phone === phone) {
+      return res.status(400).json({ message: "Phone number already exists" });
+    }
+
+    // make  the password unreadable the admin can not see the password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Create a new user
+    const newUser = new User({
+      fullName,
+      email,
+      phone,
+      password: hashedPassword,
+    });
+
+    // Save the user to the database
+    await newUser.save();
+
+    // Generate a JWT token
+    const token = jwt.sign(
+      { id: newUser._id, email: newUser.email },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" },
+    );
+
+    res
+      .status(201)
+      .json({ success: true, message: "User registered successfully", token });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+module.exports = {
+  registerUser,
+};
