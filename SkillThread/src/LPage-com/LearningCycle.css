@@ -51,14 +51,14 @@
 }
 
 .lc-active {
-  background: #4f46e5;
+  background: #d746e5;
   color: #fff;
   border: none;
 }
 
 .lc-filled {
-  background: #ececff;
-  color: #4f46e5;
+  background: #f4c8f8;
+  color: #d746e5;
   border: none;
 }
 
