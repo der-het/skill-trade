@@ -72,6 +72,7 @@
 
 import React from "react";
 import "./Topbar.css";
+import { useNavigate } from "react-router-dom";
 
 import {
   FaSearch,
@@ -81,7 +82,9 @@ import {
   FaBars,
 } from "react-icons/fa";
 
+
 const Topbar = ({ openSidebar, profile }) => {
+  const navigate = useNavigate();
   return (
     <header className="topbar">
 
@@ -113,20 +116,19 @@ const Topbar = ({ openSidebar, profile }) => {
 
       <div className="topbar-right">
 
-        <div className="icon-btn">
+        <div className="icon-btn" onClick={()=> navigate("/notifications")} >
           <FaBell />
-          <span className="notification-dot"></span>
+          <span className="notification-dot"  ></span>
+          
         </div>
 
-        <div className="icon-btn">
-          <FaEnvelope />
-        </div>
+        
 
-        <div className="icon-btn">
+        <div className="icon-btn" onClick={()=> navigate("/settings")}>
           <FaCog />
         </div>
 
-        <div className="profile">
+        <div className="profile" onClick={()=> navigate("/settings")}>
 
           <img
             src={
