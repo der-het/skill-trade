@@ -83,7 +83,7 @@ function ASidebar() {
           className={activeClass}
         >
           <FaSignOutAlt />
-          <span>Dashboard</span>
+          <span>Logout</span>
         </NavLink>
 
       </div>
