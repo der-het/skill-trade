@@ -28,7 +28,7 @@ function ASidebar() {
       <nav className="sidebar__nav">
 
         <NavLink
-          to="/admin/dashboard"
+          to="/ADesh"
           className={activeClass}
         >
           <FaTachometerAlt />
@@ -36,7 +36,7 @@ function ASidebar() {
         </NavLink>
 
         <NavLink
-          to="/admin/users"
+          to="/user"
           className={activeClass}
         >
           <FaUsers />
@@ -44,7 +44,7 @@ function ASidebar() {
         </NavLink>
 
         <NavLink
-          to="/admin/skills"
+          to="/askills"
           className={activeClass}
         >
           <FaBrain />
@@ -52,7 +52,7 @@ function ASidebar() {
         </NavLink>
 
         <NavLink
-          to="/admin/analytics"
+          to="/analytics"
           className={activeClass}
         >
           <FaChartBar />
@@ -60,7 +60,7 @@ function ASidebar() {
         </NavLink>
 
         <NavLink
-          to="/admin/settings"
+          to="/aset"
           className={activeClass}
         >
           <FaCog />
