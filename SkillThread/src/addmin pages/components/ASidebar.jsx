@@ -77,13 +77,12 @@ function ASidebar() {
           <p>Master Admin</p>
         </div>
 
-        
         <NavLink
-          to="/admin/dashboard"
-          className={activeClass}
+          to="/"
+          className="sidebar__logout"
         >
           <FaSignOutAlt />
-          <span>Dashboard</span>
+          <span>Logout</span>
         </NavLink>
 
       </div>
