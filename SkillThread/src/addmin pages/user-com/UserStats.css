@@ -1,0 +1,105 @@
+.user-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card,
+.growth-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  background: #f5e6fb;
+  color: #a2239c;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-icon svg {
+  font-size: 16px;
+}
+
+.card-status {
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+}
+
+.green {
+  color: #5d8b22;
+}
+
+.card-content {
+  margin-top: 65px;
+}
+
+.card-content h2 {
+  font-size: 42px;
+  margin: 0;
+  color: #2d2430;
+}
+
+.card-content p {
+  margin-top: 5px;
+  font-size: 16px;
+  color: #666;
+}
+
+/* Growth Card */
+
+.growth-card h3 {
+  margin: 0;
+  font-size: 34px;
+  color: #2d2430;
+}
+
+.growth-card p {
+  margin: 18px 0 30px;
+  color: #666;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.graph {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.graph span {
+  width: 6px;
+  background: #a2239c;
+  border-radius: 20px;
+  position: relative;
+}
+
+.graph span::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  background: #edd3f7;
+  border-radius: 20px;
+}
+
+@media (max-width: 992px) {
+  .user-stats {
+    grid-template-columns: 1fr;
+  }
+}
