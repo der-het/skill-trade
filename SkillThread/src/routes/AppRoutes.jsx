@@ -14,6 +14,7 @@ import Favorites from "../Pages/Favorites";
 import Notification from "../Pages/Notification";
 import Settings from "../Pages/Settings";
 import ADashbord from "../addmin pages/pages-a/ADashbord";
+import Users from "../addmin pages/pages-a/Users";
 
 
 
@@ -38,6 +39,7 @@ const AppRoutes = () => {
       <Route path="/notifications" element={<Notification/>} />
       <Route path="/settings" element={<Settings/>} />
       <Route path="/ADesh" element={<ADashbord/>} />
+      <Route path="/user" element={<Users/>} />
     </Routes>
   );
 };
