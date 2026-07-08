@@ -34,6 +34,37 @@ const userSchema = new mongoose.Schema(
       default: "user",
     },
 
+    bio: {
+      type: String,
+      default: "",
+    },
+
+    city: {
+      type: String,
+      default: "",
+    },
+
+    profileImage: {
+      type: String,
+      default: "",
+    },
+
+    teachSkills: {
+      type: [String],
+      default: [],
+    },
+
+    learnSkills: {
+      type: [String],
+      default: [],
+    },
+
+    experienceLevel: {
+      type: String,
+      enum: ["Beginner", "Intermediate", "Advanced"],
+      default: "Beginner",
+    },
+
     onboardingCompleted: {
       type: Boolean,
       default: false,
