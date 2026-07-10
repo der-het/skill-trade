@@ -160,7 +160,7 @@ const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="dashboard1">
+    <div className="dashboard2">
 
       {/* Mobile Menu Button */}
      
@@ -174,21 +174,21 @@ const Dashboard = () => {
       {/* Overlay */}
       {sidebarOpen && (
         <div
-          className="sidebar-overlay1"
+          className="sidebar-overlay2"
           onClick={() => setSidebarOpen(false)}
         ></div>
       )}
 
       {/* Main Content */}
-      <div className="dashboard-main1">
+      <div className="dashboard-main2">
 
         {/* Top Navbar */}
         <Topbar />
 
-        <div className="dashboard-content1">
+        <div className="dashboard-content2">
 
           {/* Welcome */}
-          <div className="welcome-section1">
+          <div className="welcome-section2">
 
             <div>
               <h1>Welcome Back 👋</h1>
@@ -197,14 +197,14 @@ const Dashboard = () => {
               </p>
             </div>
 
-            <button className="dashboard-btn1">
+            <button className="dashboard-btn2">
               Continue Learning
             </button>
 
           </div>
 
           {/* Statistics */}
-          <div className="stats-grid1">
+          <div className="stats-grid2">
 
             <StatCard
               icon={<FaBookOpen />}
@@ -233,14 +233,14 @@ const Dashboard = () => {
           </div>
 
           {/* Mentors */}
-          <div className="section1">
+          <div className="section2">
 
-            <div className="section-title1">
+            <div className="section-title2">
               <h2>Top Mentors</h2>
               <button>View All</button>
             </div>
 
-            <div className="mentor-grid1">
+            <div className="mentor-grid2">
 
               <MentorCard
                 image="https://i.pravatar.cc/150?img=11"
