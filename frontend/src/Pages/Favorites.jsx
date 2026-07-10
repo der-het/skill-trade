@@ -15,27 +15,27 @@ const Favorites = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="dashboard-container">
+    <div className="dashboard-container4">
       <Sidebar
         open={sidebarOpen}
         closeSidebar={() => setSidebarOpen(false)}
       />
 
-      <div className="dashboard-main">
+      <div className="dashboard-main4">
         <Topbar openSidebar={() => setSidebarOpen(true)} />
 
-        <div className="favorites-page">
-          <div className="favorites-header">
+        <div className="favorites-page4">
+          <div className="favorites-header4">
             <h1>My Favorites</h1>
             <p>Your saved mentors will appear here.</p>
           </div>
 
-          <div className="favorites-grid">
+          <div className="favorites-grid4">
             <div
-              className="find-mentor-card"
+              className="find-mentor-card4"
               onClick={() => navigate("/browser")}
             >
-              <div className="find-icon">
+              <div className="find-icon4">
                 <FaUserPlus />
               </div>
 
