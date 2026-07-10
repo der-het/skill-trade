@@ -1,12 +1,7 @@
 import React from "react";
 import "./UsersTable.css";
 
-import {
-  FaEye,
-  FaEdit,
-  FaTrash,
-  FaEllipsisV,
-} from "react-icons/fa";
+import { FaEye, FaEdit, FaTrash, FaEllipsisV } from "react-icons/fa";
 
 export default function UsersTable({ users }) {
   const getStatusClass = (status) => {
@@ -23,8 +18,8 @@ export default function UsersTable({ users }) {
   };
 
   return (
-    <div className="table-card">
-      <table className="users-table">
+    <div className="table-card1">
+      <table className="users-table1">
         <thead>
           <tr>
             <th>
@@ -56,7 +51,7 @@ export default function UsersTable({ users }) {
                 </td>
 
                 <td>
-                  <div className="profile">
+                  <div className="profile1">
                     <img src={user.image} alt={user.name} />
 
                     <div>
@@ -72,7 +67,7 @@ export default function UsersTable({ users }) {
                 </td>
 
                 <td>
-                  <div className="skills">
+                  <div className="skills1">
                     {user.skills.map((skill, index) => (
                       <span key={index}>{skill}</span>
                     ))}
@@ -90,20 +85,20 @@ export default function UsersTable({ users }) {
                 <td>{user.joinDate}</td>
 
                 <td>
-                  <div className="actions">
+                  <div className="actions1">
                     <button title="View">
                       <FaEye />
                     </button>
 
-                    <button title="Edit">
+                    <button title="Edit1">
                       <FaEdit />
                     </button>
 
-                    <button className="delete" title="Delete">
+                    <button className="delete1" title="Delete">
                       <FaTrash />
                     </button>
 
-                    <button title="More">
+                    <button title="More1">
                       <FaEllipsisV />
                     </button>
                   </div>
@@ -122,4 +117,3 @@ export default function UsersTable({ users }) {
     </div>
   );
 }
-
