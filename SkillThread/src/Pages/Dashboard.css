@@ -16,7 +16,7 @@ body{
         Dashboard Layout
 ========================= */
 
-.dashboard{
+.dashboard1{
     display:flex;
     width:100%;
     min-height:100vh;
@@ -27,7 +27,7 @@ body{
         Main Content
 ========================= */
 
-.dashboard-main{
+.dashboard-main1{
     flex:1;
     margin-left:270px;
     min-height:100vh;
@@ -40,7 +40,7 @@ body{
       Dashboard Content
 ========================= */
 
-.dashboard-content{
+.dashboard-content1{
     padding:30px;
 }
 
@@ -48,7 +48,7 @@ body{
       Welcome Section
 ========================= */
 
-.welcome-section{
+.welcome-section1{
     background:#fff;
     border-radius:20px;
     padding:30px;
@@ -59,18 +59,18 @@ body{
     box-shadow:0 10px 25px rgba(0,0,0,.05);
 }
 
-.welcome-section h1{
+.welcome-section1 h1{
     font-size:32px;
     color:#2D2D42;
     margin-bottom:10px;
 }
 
-.welcome-section p{
+.welcome-section1 p{
     color:#777;
     font-size:15px;
 }
 
-.dashboard-btn{
+.dashboard-btn1{
     border:none;
     background:#8B5CF6;
     color:#fff;
@@ -82,7 +82,7 @@ body{
     transition:.3s;
 }
 
-.dashboard-btn:hover{
+.dashboard-btn1:hover{
     background:#7442ef;
     transform:translateY(-3px);
 }
@@ -91,7 +91,7 @@ body{
       Statistics
 ========================= */
 
-.stats-grid{
+.stats-grid1{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:25px;
@@ -102,23 +102,23 @@ body{
       Sections
 ========================= */
 
-.section{
+.section1{
     margin-top:20px;
 }
 
-.section-title{
+.section-title1{
     display:flex;
     justify-content:space-between;
     align-items:center;
     margin-bottom:20px;
 }
 
-.section-title h2{
+.section-title1 h2{
     font-size:26px;
     color:#2d2d42;
 }
 
-.section-title button{
+.section-title1 button{
     border:none;
     background:#8B5CF6;
     color:#fff;
@@ -128,7 +128,7 @@ body{
     transition:.3s;
 }
 
-.section-title button:hover{
+.section-title1 button:hover{
     background:#7442ef;
 }
 
@@ -136,7 +136,7 @@ body{
       Mentor Grid
 ========================= */
 
-.mentor-grid{
+.mentor-grid1{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
     gap:25px;
@@ -149,11 +149,11 @@ body{
 
 @media(max-width:1400px){
 
-.dashboard-main{
+.dashboard-main1{
     margin-left:245px;
 }
 
-.stats-grid{
+.stats-grid1{
     gap:20px;
 }
 
@@ -168,23 +168,23 @@ body{
 
 @media(max-width:1024px){
 
-.dashboard-main{
+.dashboard-main1{
     margin-left:220px;
 }
 
-.dashboard-content{
+.dashboard-content1 {
     padding:25px;
 }
 
-.welcome-section{
+.welcome-section1{
     padding:25px;
 }
 
-.welcome-section h1{
+.welcome-section1 h1{
     font-size:28px;
 }
 
-.stats-grid{
+.stats-grid1{
     grid-template-columns:repeat(2,1fr);
 }
 
@@ -196,33 +196,33 @@ body{
 
 @media(max-width:768px){
 
-.dashboard-main{
+.dashboard-main1{
     margin-left:80px;
 }
 
-.dashboard-content{
+.dashboard-content1{
     padding:20px;
 }
 
-.welcome-section{
+.welcome-section1{
     flex-direction:column;
     align-items:flex-start;
     gap:20px;
 }
 
-.welcome-section h1{
+.welcome-section1 h1{
     font-size:24px;
 }
 
-.dashboard-btn{
+.dashboard-btn1{
     width:100%;
 }
 
-.stats-grid{
+.stats-grid1{
     grid-template-columns:1fr;
 }
 
-.mentor-grid{
+.mentor-grid1{
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
 }
 
@@ -234,48 +234,48 @@ body{
 
 @media(max-width:576px){
 
-.dashboard-main{
+.dashboard-main1{
     margin-left:0;
     width:100%;
 }
 
-.dashboard-content{
+.dashboard-content1{
     padding:15px;
     padding-bottom:100px;
 }
 
-.welcome-section{
+.welcome-section1{
     padding:20px;
 }
 
-.welcome-section h1{
+.welcome-section1 h1{
     font-size:22px;
 }
 
-.welcome-section p{
+.welcome-section1 p{
     font-size:14px;
 }
 
-.dashboard-btn{
+.dashboard-btn1{
     width:100%;
     font-size:14px;
 }
 
-.section-title{
+.section-title1{
     flex-direction:column;
     align-items:flex-start;
     gap:15px;
 }
 
-.section-title h2{
+.section-title1 h2{
     font-size:22px;
 }
 
-.section-title button{
+.section-title1  button{
     width:100%;
 }
 
-.mentor-grid{
+.mentor-grid1 {
     grid-template-columns:1fr;
 }
 
@@ -288,16 +288,16 @@ body{
 
 @media(max-width:380px){
 
-.dashboard-content{
+.dashboard-content1 {
     padding:12px;
     padding-bottom:100px;
 }
 
-.welcome-section{
+.welcome-section1{
     padding:16px;
 }
 
-.welcome-section h1{
+.welcome-section1 h1{
     font-size:20px;
 }
 
@@ -352,7 +352,7 @@ body{
         width:100%;
     }
 
-    .dashboard-content{
+    .dashboard-content1{
         padding-top:85px;
     }
 
