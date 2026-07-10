@@ -101,14 +101,14 @@ const BrowseSkills = () => {
   };
 
   return (
-    <div className="dashboard">
+    <div className="dashboard3">
       <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
 
-      <div className="dashboard-main">
+      <div className="dashboard-main3">
         <Topbar openSidebar={() => setSidebarOpen(true)} />
 
-        <div className="browse-page">
-          <div className="browse-center">
+        <div className="browse-page3">
+          <div className="browse-center3">
             {mentorList.length > 0 ? (
               <MenCard
                 mentor={mentorList[0]}
@@ -119,7 +119,7 @@ const BrowseSkills = () => {
                 onSwipeLeft={handleSwipeLeft}
               />
             ) : (
-              <div className="empty-card">
+              <div className="empty-card3">
                 <img
                   src="https://cdn-icons-png.flaticon.com/512/7486/7486740.png"
                   alt=""
