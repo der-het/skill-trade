@@ -13,7 +13,8 @@ import RequestPage from "../Pages/RequestPage";
 import Favorites from "../Pages/Favorites";
 import Notification from "../Pages/Notification";
 import Settings from "../Pages/Settings";
-
+import ADashbord from "../addmin pages/pages-a/ADashbord";
+import Users from "../addmin pages/pages-a/Users";
 
 const AppRoutes = () => {
   return (
@@ -28,13 +29,15 @@ const AppRoutes = () => {
 
       <Route path="/learn" element={<LearnSkill />} />
       <Route path="/exp" element={<ExperienceLevel />} />
-      <Route path="/login" element={<Login/>} />
-      <Route path="/desh" element={<Dashboard/>} />
-      <Route path="/browser" element={<BrowseSkills/>} />
-      <Route path="/requests" element={<RequestPage/>} />
-      <Route path="/favorites" element={<Favorites/>} />
-      <Route path="/notifications" element={<Notification/>} />
-      <Route path="/settings" element={<Settings/>} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/desh" element={<Dashboard />} />
+      <Route path="/browser" element={<BrowseSkills />} />
+      <Route path="/requests" element={<RequestPage />} />
+      <Route path="/favorites" element={<Favorites />} />
+      <Route path="/notifications" element={<Notification />} />
+      <Route path="/settings" element={<Settings />} />
+      <Route path="/ADesh" element={<ADashbord />} />
+      <Route path="/user" element={<Users />} />
     </Routes>
   );
 };
