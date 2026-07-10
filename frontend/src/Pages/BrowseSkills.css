@@ -22,7 +22,7 @@
         PAGE
 =========================== */
 
-.browse-page{
+.browse-page3{
     flex:1;
     background:var(--bg);
     padding:35px;
@@ -33,7 +33,7 @@
         HEADER
 =========================== */
 
-.browse-header{
+.browse-header3{
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -41,19 +41,19 @@
     gap:20px;
 }
 
-.browse-header h1{
+.browse-header3 h1{
     font-size:34px;
     font-weight:700;
     color:var(--text);
 }
 
-.browse-header p{
+.browse-header3 p{
     margin-top:8px;
     color:var(--text-light);
     font-size:15px;
 }
 
-.filter-btn{
+.filter-btn3{
     display:flex;
     align-items:center;
     gap:10px;
@@ -90,7 +90,7 @@
         CARD AREA
 =========================== */
 
-.browse-center{
+.browse-center3{
 
     display:flex;
 
@@ -108,7 +108,7 @@
         EMPTY
 =========================== */
 
-.empty-card{
+.empty-card3{
 
     width:480px;
 
@@ -124,13 +124,13 @@
 
 }
 
-.empty-card img{
+.empty-card3 img{
 
     width:160px;
 
 }
 
-.empty-card h2{
+.empty-card3 h2{
 
     margin-top:25px;
 
@@ -138,7 +138,7 @@
 
 }
 
-.empty-card p{
+.empty-card3 p{
 
     margin-top:10px;
 
@@ -148,7 +148,7 @@
 
 }
 
-.empty-card button{
+.empty-card3 button{
 
     margin-top:30px;
 
@@ -170,7 +170,7 @@
 
 }
 
-.empty-card button:hover{
+.empty-card3 button:hover{
 
     background:var(--primary-dark);
 
@@ -182,13 +182,13 @@
 
 @media(max-width:992px){
 
-.browse-page{
+.browse-page3{
 
     padding:25px;
 
 }
 
-.browse-header{
+.browse-header3{
 
     flex-direction:column;
 
@@ -196,7 +196,7 @@
 
 }
 
-.filter-btn{
+.filter-btn3{
 
     align-self:flex-start;
 
@@ -210,31 +210,31 @@
 
 @media(max-width:768px){
 
-.browse-page{
+.browse-page3{
 
     padding:20px;
 
 }
 
-.browse-header h1{
+.browse-header3 h1{
 
     font-size:28px;
 
 }
 
-.browse-header p{
+.browse-header3 p{
 
     font-size:14px;
 
 }
 
-.browse-center{
+.browse-center3{
 
     min-height:500px;
 
 }
 
-.empty-card{
+.empty-card3{
 
     width:100%;
 
@@ -242,13 +242,13 @@
 
 }
 
-.empty-card img{
+.empty-card3 img{
 
     width:120px;
 
 }
 
-.filter-btn{
+.filter-btn3{
 
     width:100%;
 
@@ -264,19 +264,19 @@
 
 @media(max-width:480px){
 
-.browse-page{
+.browse-page3{
 
     padding:15px;
 
 }
 
-.browse-header h1{
+.browse-header3 h1{
 
     font-size:24px;
 
 }
 
-.browse-header{
+.browse-header3{
 
     margin-bottom:20px;
 
