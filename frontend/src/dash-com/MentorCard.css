@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --primary:#8B5CF6;
+    --secondary:#A855F7;
+    --card:#ffffff;
+    --bg:#F7F8FC;
+    --text:#2D2D42;
+    --text-light:#777;
+    --border:#ECECF4;
+    --star:#F4B400;
+}
+
+/* ===========================
+        Mentor Card
+=========================== */
+
+.mentor-card1{
+    background:var(--card);
+    border-radius:22px;
+    padding:28px 24px;
+    text-align:center;
+    border:1px solid var(--border);
+    box-shadow:0 12px 30px rgba(0,0,0,.05);
+    transition:.35s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.mentor-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+    border-color:var(--primary);
+}
+
+/* ===========================
+        Image
+=========================== */
+
+.mentor-image1{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    overflow:hidden;
+    border:4px solid var(--primary);
+    margin-bottom:18px;
+    transition:.35s;
+}
+
+.mentor-card:hover .mentor-image1{
+    transform:scale(1.05);
+}
+
+.mentor-image1 img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ===========================
+        Name
+=========================== */
+
+.mentor-card1 h3{
+    font-size:22px;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:8px;
+}
+
+.mentor-role{
+    font-size:15px;
+    color:var(--text-light);
+    margin-bottom:22px;
+}
+
+/* ===========================
+        Stats
+=========================== */
+
+.mentor-stats{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+}
+
+.mentor-rating{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-weight:600;
+    color:var(--star);
+}
+
+.mentor-rating svg{
+    font-size:16px;
+}
+
+.mentor-rating span{
+    color:var(--text);
+}
+
+.mentor-students{
+    font-size:14px;
+    color:var(--text-light);
+    font-weight:500;
+}
+
+/* ===========================
+        Button
+=========================== */
+
+.mentor-btn1{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.mentor-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(139,92,246,.35);
+}
+
+/* ===========================
+      Large Desktop
+=========================== */
+
+@media(max-width:1400px){
+
+.mentor-card1{
+    padding:24px;
+}
+
+}
+
+/* ===========================
+        Laptop
+=========================== */
+
+@media(max-width:1024px){
+
+.mentor-image1{
+    width:95px;
+    height:95px;
+}
+
+.mentor-card h3{
+    font-size:20px;
+}
+
+.mentor-role{
+    font-size:14px;
+}
+
+}
+
+/* ===========================
+        Tablet
+=========================== */
+
+@media(max-width:768px){
+
+.mentor-card1{
+    padding:22px;
+}
+
+.mentor-image1{
+    width:90px;
+    height:90px;
+}
+
+.mentor-card h3{
+    font-size:19px;
+}
+
+.mentor-stats{
+    flex-direction:column;
+    gap:12px;
+}
+
+.mentor-btn1{
+    padding:13px;
+}
+
+}
+
+/* ===========================
+        Mobile
+=========================== */
+
+@media(max-width:576px){
+
+.mentor-card1{
+    padding:20px;
+}
+
+.mentor-image1{
+    width:85px;
+    height:85px;
+}
+
+.mentor-card h3{
+    font-size:18px;
+}
+
+.mentor-role{
+    font-size:13px;
+}
+
+.mentor-rating{
+    font-size:14px;
+}
+
+.mentor-students{
+    font-size:13px;
+}
+
+.mentor-btn1{
+    font-size:14px;
+    padding:12px;
+}
+
+}
+
+/* ===========================
+      Small Mobile
+=========================== */
+
+@media(max-width:400px){
+
+.mentor-card1{
+    padding:18px;
+}
+
+.mentor-image1{
+    width:75px;
+    height:75px;
+}
+
+.mentor-card h3{
+    font-size:17px;
+}
+
+.mentor-role{
+    font-size:12px;
+}
+
+.mentor-btn1{
+    font-size:13px;
+}
+
+}

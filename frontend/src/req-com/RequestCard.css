@@ -1,0 +1,546 @@
+.request-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.35s;
+    border: 1px solid #ececec;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 650px;
+}
+
+.request-actions {
+    margin-top: auto;
+}
+
+.request-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= BADGE ================= */
+
+.request-badge {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.request-badge.pending {
+    background: #fff5db;
+    color: #d97706;
+}
+
+.request-badge.accepted {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.request-badge.rejected {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ================= PROFILE ================= */
+
+.request-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.request-profile img {
+    width: 85px;
+    height: 85px;
+    border-radius: 18px;
+    object-fit: cover;
+    border: 4px solid #f3f4f6;
+}
+
+.request-info {
+    flex: 1;
+}
+
+.request-info h3 {
+    font-size: 22px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.request-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.request-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.request-rating span {
+    color: #7c3aed;
+    font-size: 14px;
+}
+
+.star {
+    color: #fbbf24;
+}
+
+/* ================= SKILLS ================= */
+
+.request-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+    min-height: 135px;
+}
+
+.teach-box,
+.learn-box {
+    background: #f8f9fd;
+    border-radius: 14px;
+    padding: 15px;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+}
+
+.teach-box h5,
+.learn-box h5 {
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 14px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-list span {
+    background: #8b5cf6;
+    color: white;
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 30px;
+}
+
+.learn-box .skill-list span {
+    background: #06b6d4;
+}
+
+/* ================= MESSAGE ================= */
+
+.request-message {
+    background: #fafafa;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 22px;
+    min-height: 135px;
+}
+
+.request-message h4 {
+    color: #444;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.request-message p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ================= BUTTONS ================= */
+
+.request-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.accept-btn {
+    flex: 1;
+    height: 52px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #b120a7, #7c3aed);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.accept-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(123, 58, 237, .35);
+}
+
+.reject-btn {
+    width: 110px;
+    height: 52px;
+    border: 2px solid #d9b5e8;
+    background: #fff;
+    color: #7b5d7e;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reject-btn:hover {
+    background: #faf5ff;
+}
+
+.accept-btn svg,
+.reject-btn svg {
+    display: none;
+}
+
+/* ================= STATUS ================= */
+
+.request-status {
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.accepted-status {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.rejected-status {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* ========================= 1400px ========================= */
+
+@media (max-width:1400px){
+
+.request-grid{
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+}
+
+}
+
+/* ========================= 1200px ========================= */
+
+@media (max-width:1200px){
+
+.request-page{
+    padding:25px;
+}
+
+.request-grid{
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+}
+
+.request-header h2{
+    font-size:30px;
+}
+
+}
+
+/* ========================= 992px (Laptop) ========================= */
+
+@media (max-width:992px){
+
+.request-page{
+    padding:20px;
+}
+
+.request-grid{
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.request-header{
+    gap:15px;
+}
+
+.request-search{
+    width:300px;
+}
+
+.request-card{
+    padding:20px;
+}
+
+.request-profile img{
+    width:80px;
+    height:80px;
+}
+
+.request-info h3{
+    font-size:22px;
+}
+
+.request-actions{
+    gap:12px;
+}
+
+.reject-btn{
+    width:110px;
+}
+
+}
+
+/* ========================= 768px (Tablet) ========================= */
+
+@media (max-width:768px){
+
+.request-page{
+    padding:18px;
+}
+
+.request-header{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.request-search{
+    width:100%;
+}
+
+.request-tabs{
+    width:100%;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:5px;
+}
+
+.request-tabs button{
+    white-space:nowrap;
+}
+
+.request-grid{
+    grid-template-columns:1fr;
+}
+
+.request-card{
+    padding:18px;
+    height:auto;
+}
+
+.request-profile{
+    gap:15px;
+}
+
+.request-profile img{
+    width:80px;
+    height:80px;
+}
+
+.request-skills{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.request-message{
+    min-height:auto;
+}
+
+}
+
+/* ========================= 600px ========================= */
+
+@media (max-width:600px){
+
+.request-profile{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.request-location,
+.request-rating{
+    justify-content:center;
+}
+
+.request-badge{
+    position:static;
+    margin:0 auto 15px;
+    width:fit-content;
+}
+
+.request-skills{
+    grid-template-columns:1fr;
+}
+
+.request-actions{
+    flex-direction:column;
+}
+
+.accept-btn,
+.reject-btn{
+    width:100%;
+    height:48px;
+}
+
+.reject-btn{
+    border-width:1px;
+}
+
+}
+
+/* ========================= 480px (Mobile) ========================= */
+
+@media (max-width:480px){
+
+.request-page{
+    padding:15px;
+}
+
+.request-header h2{
+    font-size:24px;
+}
+
+.request-header p{
+    font-size:14px;
+}
+
+.request-tabs{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+}
+
+.request-tabs button{
+    width:100%;
+}
+
+.request-card{
+    padding:15px;
+    border-radius:16px;
+}
+
+.request-profile img{
+    width:70px;
+    height:70px;
+}
+
+.request-info h3{
+    font-size:18px;
+}
+
+.request-location{
+    font-size:13px;
+}
+
+.request-rating{
+    font-size:14px;
+}
+
+.request-message{
+    padding:12px;
+}
+
+.request-message p{
+    font-size:13px;
+    line-height:1.5;
+}
+
+.skill-list span{
+    font-size:11px;
+    padding:6px 10px;
+}
+
+.accept-btn,
+.reject-btn{
+    height:45px;
+    font-size:15px;
+}
+
+}
+
+/* ========================= 360px ========================= */
+
+@media (max-width:360px){
+
+.request-page{
+    padding:10px;
+}
+
+.request-card{
+    padding:12px;
+}
+
+.request-profile img{
+    width:60px;
+    height:60px;
+}
+
+.request-info h3{
+    font-size:16px;
+}
+
+.request-location,
+.request-rating{
+    font-size:12px;
+}
+
+.skill-list{
+    gap:6px;
+}
+
+.skill-list span{
+    font-size:10px;
+    padding:5px 8px;
+}
+
+.request-message h4{
+    font-size:13px;
+}
+
+.request-message p{
+    font-size:12px;
+}
+
+.accept-btn,
+.reject-btn{
+    height:42px;
+    font-size:14px;
+}
+
+}
