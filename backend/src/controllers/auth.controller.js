@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const fs = require("fs/promises");
 const path = require("path");
 const dotenv = require("dotenv").config();
+
 const registerUser = async (req, res) => {
   try {
     const { fullName, email, phone, password } = req.body;
