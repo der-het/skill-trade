@@ -53,4 +53,34 @@ const getAllUser = async (req, res) => {
   }
 };
 
-module.exports = { getAllUser };
+const getUserProfile = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = await User.findById(id).select(
+      "_id fullName profileImage city bio teachSkills learnSkills experienceLevel",
+    );
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "User profile fetched successfully.",
+      data: user,
+    });
+  } catch (error) {
+    console.log("Get User Profile Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
+module.exports = { getAllUser, getUserProfile };
