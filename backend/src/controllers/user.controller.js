@@ -1,11 +1,10 @@
 const express = require("express");
-const mongoose = require("mongoose");
 const User = require("../model/User");
-const { completeOnboarding } = require("./profile.controller");
 const getAllUser = async (req, res) => {
   try {
     const userId = req.user.userId;
-    const { search, city, experienceLevel } = req.query;
+    const { search, city, experienceLevel, teachSkills, learnSkills } =
+      req.query;
     const query = {
       _id: { $ne: userId },
       onboardingCompleted: true,
@@ -27,6 +26,13 @@ const getAllUser = async (req, res) => {
       query.experienceLevel = experienceLevel;
     }
 
+    if (teachSkills) {
+      query.teachSkills = teachSkills;
+    }
+
+    if (learnSkills) {
+      query.learnSkills = learnSkills;
+    }
     const users = await User.find(query).select(
       "_id fullName profileImage city bio teachSkills learnSkills experienceLevel",
     );
