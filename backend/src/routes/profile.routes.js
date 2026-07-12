@@ -5,11 +5,12 @@ const {
   updateTeachSkills,
   updateLearnSkills,
   updateExperienceLevel,
+  completeOnboarding,
 } = require("../controllers/profile.controller");
 const verifyToken = require("../middleware/auth.middleware");
 const upload = require("../config/multer");
 router.patch(
-  "/profile",
+  "/Profile-photo",
   verifyToken,
   upload.single("profileImage"),
   updateProfile,
@@ -17,5 +18,6 @@ router.patch(
 router.patch("/teach-skills", verifyToken, updateTeachSkills);
 router.put("/learn-skills", verifyToken, updateLearnSkills);
 router.put("/experience-level", verifyToken, updateExperienceLevel);
+router.patch("/complete-onboarding", verifyToken, completeOnboarding);
 
 module.exports = router;

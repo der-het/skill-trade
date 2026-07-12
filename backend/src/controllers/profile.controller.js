@@ -182,9 +182,46 @@ const updateExperienceLevel = async (req, res) => {
   }
 };
 
+const completeOnboarding = async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
+    if (!user.onboardingCompleted) {
+      user.onboardingCompleted = true;
+      await user.save();
+      return res.status(200).json({
+        success: true,
+        message: "Onboarding completed successfully.",
+        user,
+      });
+    } else {
+      console.log("on Boarding is completed");
+      return res.status(200).json({
+        success: true,
+        message: "Onboarding already completed.",
+      });
+    }
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   updateProfile,
   updateTeachSkills,
   updateLearnSkills,
   updateExperienceLevel,
+  completeOnboarding,
 };
