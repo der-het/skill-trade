@@ -4,6 +4,9 @@ const app = express();
 const authRoutes = require("./routes/auth.routes");
 const profileRoutes = require("./routes/profile.routes");
 const userRoutes = require("./routes/user.routes");
+const requestRoutes = require("./routes/request.routes");
+const dashboardRoutes = require("./routes/dashboard.routes");
+
 // Middleware to parse JSON requests
 
 app.use(express.json());
@@ -12,5 +15,7 @@ app.use(cors());
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/requests", requestRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 module.exports = app;
