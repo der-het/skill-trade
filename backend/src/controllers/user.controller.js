@@ -154,6 +154,15 @@ const removeFavoriteUser = async (req, res) => {
       });
     }
 
+    const targetUser = await User.findById(id);
+
+    if (!targetUser) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
     if (!currentUser.favorites.includes(id)) {
       return res.status(400).json({
         success: false,
@@ -179,9 +188,43 @@ const removeFavoriteUser = async (req, res) => {
   }
 };
 
+const getFavoriteUsers = async (req, res) => {
+  try {
+    const currentUserId = req.user.userId;
+
+    const currentUser = await User.findById(currentUserId).populate({
+      path: "favorites",
+      select:
+        "_id fullName profileImage city bio teachSkills learnSkills experienceLevel",
+    });
+
+    if (!currentUser) {
+      return res.status(404).json({
+        success: false,
+        message: "Current user not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      count: currentUser.favorites.length,
+      message: "Favorite users fetched successfully.",
+      data: currentUser.favorites,
+    });
+  } catch (error) {
+    console.log("Get Favorite Users Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   getAllUser,
   getUserProfile,
   addFavoriteUser,
   removeFavoriteUser,
+  getFavoriteUsers,
 };
