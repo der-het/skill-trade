@@ -1,30 +1,68 @@
-.settings-page{
+/* ===========================
+   Dashboard Layout
+=========================== */
+
+.dashboard-layout6 {
+    display: flex;
+    min-height: 100vh;
+    background: #f6f7fb;
+}
+
+.dashboard-main6 {
+    flex: 1;
+    margin-left: 260px;      /* Sidebar width */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+@media (max-width: 1400px) {
+    .dashboard-main6 {
+        margin-left: 240px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-main6 {
+        margin-left: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-main6 {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+
+.settings-page6{
     padding:30px;
     background:#f8f9fc;
     min-height:100vh;
 }
 
-.settings-header{
+.settings-header6{
     margin-bottom:35px;
 }
 
-.settings-header h1{
+.settings-header6 h1{
     font-size:34px;
     color:#5b2ca3;
     margin-bottom:8px;
 }
 
-.settings-header p{
+.settings-header6 p{
     color:#777;
 }
 
-.settings-wrapper{
+.settings-wrapper6{
     display:grid;
     grid-template-columns:280px 1fr;
     gap:30px;
 }
 
-.settings-sidebar{
+.settings-sidebar6{
     background:#fff;
     border-radius:18px;
     padding:20px;
@@ -35,7 +73,7 @@
     top:100px;
 }
 
-.settings-sidebar button{
+.settings-sidebar6 button{
     width:100%;
     border:none;
     background:none;
@@ -52,17 +90,17 @@
     transition:.3s;
 }
 
-.settings-sidebar button:hover{
+.settings-sidebar6 button:hover{
     background:#f4ebff;
     color:#8e44ad;
 }
 
-.settings-sidebar button.active{
+.settings-sidebar6 button.active{
     background:#8e44ad;
     color:#fff;
 }
 
-.settings-content{
+.settings-content6{
     display:flex;
     flex-direction:column;
     gap:30px;
@@ -70,11 +108,11 @@
 
 @media(max-width:992px){
 
-.settings-wrapper{
+.settings-wrapper6{
     grid-template-columns:1fr;
 }
 
-.settings-sidebar{
+.settings-sidebar6{
     position:static;
 }
 
@@ -82,17 +120,17 @@
 
 @media(max-width:768px){
 
-.settings-page{
+.settings-page6{
     padding:15px;
 }
 
-.settings-sidebar{
+.settings-sidebar6{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:10px;
 }
 
-.settings-sidebar button{
+.settings-sidebar6 button{
     margin:0;
     justify-content:center;
     font-size:14px;
@@ -103,11 +141,11 @@
 
 @media(max-width:480px){
 
-.settings-sidebar{
+.settings-sidebar6{
     grid-template-columns:1fr;
 }
 
-.settings-header h1{
+.settings-header6 h1{
     font-size:28px;
 }
 

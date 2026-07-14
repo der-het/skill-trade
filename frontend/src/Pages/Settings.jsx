@@ -34,17 +34,17 @@ const Settings = () => {
   });
 
   return (
-    <div className="dashboard-layout">
+    <div className="dashboard-layout6">
       <Sidebar />
 
-      <div className="dashboard-main">
+      <div className="dashboard-main6">
 
         {/* Pass profile to Topbar */}
         <Topbar profile={profile} />
 
-        <div className="settings-page">
+        <div className="settings-page6">
 
-          <div className="settings-header">
+          <div className="settings-header6">
             <h1>Settings</h1>
 
             <p>
@@ -52,11 +52,11 @@ const Settings = () => {
             </p>
           </div>
 
-          <div className="settings-wrapper">
+          <div className="settings-wrapper6">
 
             {/* Left Sidebar */}
 
-            <div className="settings-sidebar">
+            <div className="settings-sidebar6">
 
               <button
                 className={activeTab === "profile" ? "active" : ""}
@@ -94,7 +94,7 @@ const Settings = () => {
 
             {/* Right Content */}
 
-            <div className="settings-content">
+            <div className="settings-content6">
 
               {activeTab === "profile" && (
                 <EditProfile
