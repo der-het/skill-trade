@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ProgressHeader from "./ProgressHeader";
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -43,31 +44,7 @@ export default function LearnSkill() {
 
       {/* Progress */}
 
-      <div className="progress">
-
-        <div className="step completed">
-          <FaCheck />
-        </div>
-
-        <div className="line active"></div>
-
-        <div className="step completed">
-          <FaCheck />
-        </div>
-
-        <div className="line active"></div>
-
-        <div className="step current">3</div>
-
-        <div className="line"></div>
-
-        <div className="step">4</div>
-
-      </div>
-
-      <p className="progress-title">
-        WHAT YOU'RE SEEKING
-      </p>
+      <ProgressHeader step={3} title="WHAT YOU'RE SEEKING" />
 
       <div className="card">
 

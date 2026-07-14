@@ -1,63 +1,86 @@
-.logo{
-    font-size:42px;
-    font-weight:700;
-    color:#a12fd3;
-    text-align:center;
+.progress-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 35px;
 }
 
-.subtitle{
-    margin-top:8px;
-    color:#777;
-    text-align:center;
+.progress-steps {
+    display: flex;
+    align-items: center;
 }
 
-.progress{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin-top:30px;
+.step-wrapper {
+    display: flex;
+    align-items: center;
 }
 
-.step{
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    border:2px solid #ddb9ef;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#fff;
-    color:#a12fd3;
-    font-weight:600;
-    font-size:14px;
+.step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #d5b0ef;
+    color: #a12fd3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
 }
 
-.current{
-    border:2px solid #a12fd3;
+.step-circle.active {
+    background: #a12fd3;
+    color: #fff;
+    border-color: #a12fd3;
+    transform: scale(1.08);
 }
 
-.completed{
-    background:#a12fd3;
-    border:none;
-    color:#fff;
+.step-circle.completed {
+    background: #a12fd3;
+    color: #fff;
+    border-color: #a12fd3;
 }
 
-.line{
-    width:60px;
-    height:2px;
-    background:#eadcf4;
+.step-line {
+    width: 65px;
+    height: 3px;
+    background: #ead8f7;
+    margin: 0 8px;
+    border-radius: 20px;
+    transition: .3s;
 }
 
-.line.active{
-    background:#a12fd3;
+.step-line.completed {
+    background: #a12fd3;
 }
 
-.progress-title{
-    text-align:center;
-    margin-top:15px;
-    margin-bottom:35px;
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:2px;
-    color:#a12fd3;
+.progress-title {
+    margin-top: 18px;
+    color: #a12fd3;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+@media (max-width:768px) {
+
+    .step-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .step-line {
+        width: 35px;
+        margin: 0 6px;
+    }
+
+    .progress-title {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
 }
