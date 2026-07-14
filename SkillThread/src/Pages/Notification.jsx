@@ -37,24 +37,24 @@ const Notification = () => {
   };
 
   return (
-    <div className="dashboard-layout">
+    <div className="dashboard-layout5">
       <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
 
-      <div className="dashboard-main">
+      <div className="dashboard-main5">
         <Topbar openSidebar={() => setSidebarOpen(true)} />
 
-        <div className="notification-page">
+        <div className="notification-page5">
           {/* Header */}
-          <div className="notification-header">
+          <div className="notification-header5">
             <div>
               <h1>Activity Timeline</h1>
               <p>Track your skill swaps, requests and community engagement.</p>
             </div>
 
-            <div className="notification-actions">
-              <button className="mark-btn">Mark all as read</button>
+            <div className="notification-actions5">
+              <button className="mark-btn5">Mark all as read</button>
 
-              <button className="filter-btn">
+              <button className="filter-btn5">
                 <FaFilter />
                 <span>Filter</span>
               </button>
@@ -65,8 +65,8 @@ const Notification = () => {
           {/* Timeline */}
 
           {notifications.length === 0 ? (
-            <div className="notification-empty">
-              <div className="empty-icon">
+            <div className="notification-empty5">
+              <div className="empty-icon5">
                 <FaBell />
               </div>
 
@@ -80,18 +80,18 @@ const Notification = () => {
             </div>
           ) : (
             <>
-              <div className="timeline">
+              <div className="timeline5">
                 {notifications.map((item) => (
-                  <div className="timeline-item" key={item.id}>
-                    <div className="timeline-icon">{getIcon(item.type)}</div>
+                  <div className="timeline-item5" key={item.id}>
+                    <div className="timeline-icon5">{getIcon(item.type)}</div>
 
-                    <div className="notification-card">
-                      <div className="card-top">
-                        <span className={`badge ${item.type}`}>
+                    <div className="notification-card5">
+                      <div className="card-top5">
+                        <span className={`badge5 ${item.type}`}>
                           {item.badge}
                         </span>
 
-                        <span className="time">{item.time}</span>
+                        <span className="time5">{item.time}</span>
                       </div>
 
                       <h3>{item.title}</h3>
@@ -99,26 +99,26 @@ const Notification = () => {
                       <p>{item.message}</p>
 
                       {item.type === "match" && (
-                        <div className="card-buttons">
-                          <button className="primary-btn">View Profile</button>
+                        <div className="card-buttons5">
+                          <button className="primary-btn5">View Profile</button>
 
-                          <button className="secondary-btn">Dismiss</button>
+                          <button className="secondary-btn5">Dismiss</button>
                         </div>
                       )}
 
                       {item.type === "request" && (
-                        <div className="card-buttons">
-                          <button className="primary-btn">
+                        <div className="card-buttons5">
+                          <button className="primary-btn5">
                             Accept Request
                           </button>
 
-                          <button className="secondary-btn">Decline</button>
+                          <button className="secondary-btn5">Decline</button>
                         </div>
                       )}
 
                       {item.type === "accepted" && (
-                        <div className="card-buttons">
-                          <button className="primary-btn">
+                        <div className="card-buttons5">
+                          <button className="primary-btn5">
                             <FaCalendarAlt />
                             Schedule Session
                           </button>
@@ -129,7 +129,7 @@ const Notification = () => {
                 ))}
               </div>
 
-              <div className="load-more">
+              <div className="load-more5">
                 <button>
                   View Older Activity
                   <FaChevronDown />

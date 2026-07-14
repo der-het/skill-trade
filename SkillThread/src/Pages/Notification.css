@@ -2,18 +2,59 @@
    Notification.css
 =========================== */
 
-.notification-page {
-    padding: 30px;
+.notification-page5 {
     background: #f6f7fb;
     min-height: calc(100vh - 70px);
     font-family: "Poppins", sans-serif;
+
+    padding: 30px;
+    width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* ===========================
+   Dashboard Layout
+=========================== */
+
+.dashboard-layout5 {
+    display: flex;
+    min-height: 100vh;
+    background: #f6f7fb;
+}
+
+.dashboard-main5 {
+    flex: 1;
+    margin-left: 260px;      /* Sidebar width */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+@media (max-width: 1400px) {
+    .dashboard-main5 {
+        margin-left: 240px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-main5 {
+        margin-left: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-main5 {
+        margin-left: 0;
+        width: 100%;
+    }
 }
 
 /* ===========================
    Header
 =========================== */
 
-.notification-header {
+.notification-header5 {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -22,25 +63,25 @@
     flex-wrap: wrap;
 }
 
-.notification-header h1 {
+.notification-header5 h1 {
     font-size: 34px;
     color: #2d1457;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
-.notification-header p {
+.notification-header5 p {
     color: #777;
     font-size: 15px;
 }
 
-.notification-actions {
+.notification-actions5 {
     display: flex;
     gap: 15px;
 }
 
-.mark-btn,
-.filter-btn {
+.mark-btn5,
+.filter-btn5 {
     border: none;
     cursor: pointer;
     border-radius: 10px;
@@ -50,17 +91,17 @@
     transition: .3s;
 }
 
-.mark-btn {
+.mark-btn5 {
     background: white;
     color: #555;
     box-shadow: 0 5px 15px rgba(0,0,0,.08);
 }
 
-.mark-btn:hover {
+.mark-btn5:hover {
     transform: translateY(-2px);
 }
 
-.filter-btn {
+.filter-btn5 {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -68,7 +109,7 @@
     background: linear-gradient(135deg,#8b5cf6,#d946ef);
 }
 
-.filter-btn:hover {
+.filter-btn5:hover {
     transform: translateY(-2px);
 }
 
@@ -76,15 +117,15 @@
    Timeline
 =========================== */
 
-.timeline {
+.timeline5 {
     position: relative;
-    padding-left: 50px;
+    padding-left: 70px;
 }
 
-.timeline::before {
+.timeline5::before {
     content: "";
     position: absolute;
-    left: 18px;
+    left: 30px;
     top: 0;
     width: 3px;
     height: 100%;
@@ -92,14 +133,14 @@
     border-radius: 50px;
 }
 
-.timeline-item {
+.timeline-item5 {
     position: relative;
     margin-bottom: 35px;
 }
 
-.timeline-icon {
+.timeline-icon5 {
     position: absolute;
-    left: -2px;
+    left: 10px;
     top: 15px;
     width: 42px;
     height: 42px;
@@ -118,8 +159,8 @@
    Card
 =========================== */
 
-.notification-card {
-    margin-left: 35px;
+.notification-card5 {
+    margin-left: 60px;
     background: rgba(255,255,255,.82);
     backdrop-filter: blur(15px);
     border-radius: 20px;
@@ -129,12 +170,12 @@
     border: 1px solid rgba(255,255,255,.5);
 }
 
-.notification-card:hover {
+.notification-card5:hover {
     transform: translateY(-6px);
     box-shadow: 0 20px 45px rgba(0,0,0,.12);
 }
 
-.card-top {
+.card-top5 {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -143,18 +184,18 @@
     gap: 10px;
 }
 
-.time {
+.time5 {
     color: #888;
     font-size: 14px;
 }
 
-.notification-card h3 {
+.notification-card5 h3 {
     font-size: 22px;
     margin-bottom: 12px;
     color: #2d1457;
 }
 
-.notification-card p {
+.notification-card5 p {
     color: #666;
     line-height: 1.7;
     font-size: 15px;
@@ -166,7 +207,7 @@
    Badge
 =========================== */
 
-.badge {
+.badge5 {
     padding: 8px 16px;
     border-radius: 40px;
     font-size: 12px;
@@ -174,22 +215,22 @@
     letter-spacing: .4px;
 }
 
-.badge.match {
+.badge5.match{
     background: #ede9fe;
     color: #6d28d9;
 }
 
-.badge.request {
+.badge5.request {
     background: #dbeafe;
     color: #2563eb;
 }
 
-.badge.accepted {
+.badge5.accepted {
     background: #dcfce7;
     color: #16a34a;
 }
 
-.badge.message {
+.badge5.message {
     background: #ffe4e6;
     color: #e11d48;
 }
@@ -198,14 +239,14 @@
    Buttons
 =========================== */
 
-.card-buttons {
+.card-buttons5 {
     display: flex;
     gap: 12px;
     margin-top: 25px;
     flex-wrap: wrap;
 }
 
-.primary-btn {
+.primary-btn5 {
     background: linear-gradient(135deg,#8b5cf6,#d946ef);
     color: white;
     border: none;
@@ -219,11 +260,11 @@
     font-weight: 600;
 }
 
-.primary-btn:hover {
+.primary-btn5:hover {
     transform: translateY(-2px);
 }
 
-.secondary-btn {
+.secondary-btn5 {
     background: white;
     border: 1px solid #ddd;
     padding: 12px 22px;
@@ -232,11 +273,11 @@
     transition: .3s;
 }
 
-.secondary-btn:hover {
+.secondary-btn5:hover {
     background: #f5f5f5;
 }
 
-.reply-btn {
+.reply-btn5{
     width: 100%;
     padding: 14px;
     border: none;
@@ -247,7 +288,7 @@
     transition: .3s;
 }
 
-.reply-btn:hover {
+.reply-btn5:hover {
     background: #ececec;
 }
 
@@ -255,12 +296,12 @@
    Load More
 =========================== */
 
-.load-more {
+.load-more5 {
     margin-top: 45px;
     text-align: center;
 }
 
-.load-more button {
+.load-more5 button {
     border: none;
     background: white;
     color: #8b5cf6;
@@ -276,7 +317,7 @@
     transition: .3s;
 }
 
-.load-more button:hover {
+.load-more5 button:hover {
     background: #8b5cf6;
     color: white;
     transform: translateY(-3px);
@@ -286,7 +327,7 @@
    Empty Notification
 =========================== */
 
-.notification-empty{
+.notification-empty5{
     max-width:700px;
     margin:70px auto;
     padding:70px 30px;
@@ -296,7 +337,7 @@
     border-radius:25px;
 }
 
-.empty-icon{
+.empty-icon5{
     width:95px;
     height:95px;
     margin:0 auto 30px;
@@ -309,14 +350,14 @@
     font-size:40px;
 }
 
-.notification-empty h2{
+.notification-empty5 h2{
     font-size:46px;
     color:#2d1457;
     margin-bottom:18px;
     font-weight:700;
 }
 
-.notification-empty p{
+.notification-empty5 p{
     font-size:20px;
     color:#7d7d7d;
     line-height:1.8;
@@ -326,20 +367,20 @@
 
 @media (max-width:768px){
 
-.notification-empty{
+.notification-empty5{
     margin:40px auto;
     padding:50px 20px;
 }
 
-.notification-empty h2{
+.notification-empty5 h2{
     font-size:32px;
 }
 
-.notification-empty p{
+.notification-empty5 p{
     font-size:16px;
 }
 
-.empty-icon{
+.empty-icon5{
     width:80px;
     height:80px;
     font-size:32px;
@@ -353,15 +394,15 @@
 
 @media (max-width:1024px){
 
-.notification-page{
+.notification-page5{
 padding:20px;
 }
 
-.notification-header h1{
+.notification-header5 h1{
 font-size:28px;
 }
 
-.notification-card{
+.notification-card5{
 margin-left:25px;
 padding:20px;
 }
@@ -374,68 +415,68 @@ padding:20px;
 
 @media(max-width:768px){
 
-.notification-page{
+.notification-page5{
 padding:18px;
 padding-bottom:100px;
 }
 
-.notification-header{
+.notification-header5{
 flex-direction:column;
 align-items:flex-start;
 }
 
-.notification-actions{
+.notification-actions5{
 width:100%;
 flex-direction:column;
 }
 
-.mark-btn,
-.filter-btn{
+.mark-btn5,
+.filter-btn5{
 width:100%;
 justify-content:center;
 }
 
-.timeline{
+.timeline5{
 padding-left:35px;
 }
 
-.timeline::before{
+.timeline5::before{
 left:14px;
 }
 
-.timeline-icon{
+.timeline-icon5{
 width:34px;
 height:34px;
 font-size:14px;
 left:-2px;
 }
 
-.notification-card{
+.notification-card5{
 margin-left:20px;
 padding:18px;
 }
 
-.notification-card h3{
+.notification-card5 h3{
 font-size:18px;
 }
 
-.card-top{
+.card-top5{
 flex-direction:column;
 align-items:flex-start;
 }
 
-.card-buttons{
+.card-buttons5{
 flex-direction:column;
 }
 
-.primary-btn,
-.secondary-btn,
-.reply-btn{
+.primary-btn5,
+.secondary-btn5,
+.reply-btn5{
 width:100%;
 justify-content:center;
 }
 
-.load-more button{
+.load-more5 button{
 width:100%;
 justify-content:center;
 }
@@ -448,7 +489,7 @@ justify-content:center;
 
 @media(max-width:480px){
 
-.notification-page{
+.notification-page5{
 padding:15px;
 }
 
@@ -456,15 +497,15 @@ padding:15px;
 font-size:24px;
 }
 
-.notification-card{
+.notification-card5{
 padding:16px;
 }
 
-.notification-card h3{
+.notification-card5 h3{
 font-size:17px;
 }
 
-.notification-card p{
+.notification-card5 p{
 font-size:14px;
 }
 
