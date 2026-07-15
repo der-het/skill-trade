@@ -8,7 +8,7 @@
 }
 
 body {
-    background: #F7F8FC;
+    background: rgba(255, 247, 249, .82);
     overflow-x: hidden;
 }
 
@@ -20,7 +20,7 @@ body {
     display: flex;
     width: 100%;
     min-height: 100vh;
-    background: #F7F8FC;
+    background: rgba(255, 247, 249, .82);
 }
 
 /* =========================

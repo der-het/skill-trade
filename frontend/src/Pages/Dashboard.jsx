@@ -151,7 +151,7 @@ import {
 
 import Sidebar from "../dash-com/Sidebar";
 import Topbar from "../dash-com/Topbar";
-import StatCard from "../dash-com/StatCard";
+
 import MentorCard from "../dash-com/MentorCard";
 import Footer1 from "../Layout/Footer1";
 import SpotlightCard from "../dash-com/SpotlightCard";
@@ -197,38 +197,7 @@ const Dashboard = () => {
               </p>
             </div>
 
-            <button className="dashboard-btn2">
-              Continue Learning
-            </button>
-
-          </div>
-
-          {/* Statistics */}
-          <div className="stats-grid2">
-
-            <StatCard
-              icon={<FaBookOpen />}
-              title="Courses"
-              value="24"
-              growth="12%"
-              color="#6C63FF"
-            />
-
-            <StatCard
-              icon={<FaGraduationCap />}
-              title="Completed"
-              value="18"
-              growth="8%"
-              color="#2ECC71"
-            />
-
-            <StatCard
-              icon={<FaUsers />}
-              title="Mentors"
-              value="14"
-              growth="15%"
-              color="#FF9F43"
-            />
+            
 
           </div>
 
@@ -237,7 +206,7 @@ const Dashboard = () => {
 
             <div className="section-title2">
               <h2>Top Mentors</h2>
-              <button>View All</button>
+          
             </div>
 
             <div className="mentor-grid2">
