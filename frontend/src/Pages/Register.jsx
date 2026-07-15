@@ -15,13 +15,6 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 
-await registerUser({
-  fullName: form.name,
-  email: form.email,
-  phone: form.phone,
-  password: form.password,
-});
-
 const Register = () => {
   const navigate = useNavigate();
 
@@ -43,7 +36,7 @@ const Register = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (form.password !== form.confirmPassword) {
@@ -51,9 +44,23 @@ const Register = () => {
       return;
     }
 
-    // You can save data here later
+    try {
+      const response = await registerUser({
+        fullName: form.name,
+        email: form.email,
+        phone: form.phone,
+        password: form.password,
+      });
 
-    navigate("/role");
+      console.log(response.data);
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      navigate("/role");
+    } catch (error) {
+      console.error(error.response?.data);
+
+      alert(error.response?.data?.message || "Registration failed");
+    }
   };
 
   return (
