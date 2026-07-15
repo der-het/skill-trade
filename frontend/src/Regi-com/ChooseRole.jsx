@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { updateProfile } from "../api/profile.api";
 import {
   FaArrowLeft,
   FaCamera,
@@ -17,6 +18,7 @@ export default function ChooseRole() {
 
   const [profile, setProfile] = useState({
     image: "",
+    imageFile: null,
     bio: "",
     city: "",
   });
@@ -29,6 +31,11 @@ export default function ChooseRole() {
     const file = e.target.files[0];
 
     if (!file) return;
+
+    setProfile((prev) => ({
+      ...prev,
+      imageFile: file,
+    }));
 
     const reader = new FileReader();
 
@@ -56,10 +63,24 @@ export default function ChooseRole() {
     }));
   };
 
-  const handleNext = () => {
-    localStorage.setItem("profile", JSON.stringify(profile));
+  const handleNext = async () => {
+    try {
+      const formData = new FormData();
 
-    navigate("/teach");
+      formData.append("bio", profile.bio);
+      formData.append("city", profile.city);
+
+      if (profile.imageFile) {
+        formData.append("profileImage", profile.imageFile);
+      }
+
+      await updateProfile(formData);
+
+      navigate("/teach");
+    } catch (error) {
+      console.error(error.response?.data);
+      alert(error.response?.data?.message || "Failed to update profile");
+    }
   };
 
   return (

@@ -1,6 +1,6 @@
-
 import React, { useState } from "react";
 import "./Register.css";
+import { registerUser } from "../api/auth.api";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -36,7 +36,7 @@ const Register = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (form.password !== form.confirmPassword) {
@@ -44,9 +44,23 @@ const Register = () => {
       return;
     }
 
-    // You can save data here later
+    try {
+      const response = await registerUser({
+        fullName: form.name,
+        email: form.email,
+        phone: form.phone,
+        password: form.password,
+      });
 
-    navigate("/role");
+      console.log(response.data);
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      navigate("/role");
+    } catch (error) {
+      console.error(error.response?.data);
+
+      alert(error.response?.data?.message || "Registration failed");
+    }
   };
 
   return (
@@ -56,7 +70,6 @@ const Register = () => {
       <nav className="top-navbar">
         <div className="logo">
           <img src="/logo.png" alt="Logo" />
-          
           Skill<span>Thread</span>
         </div>
 
