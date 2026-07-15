@@ -67,6 +67,7 @@ export default function ChooseRole() {
       <h1 className="logo">SkillThread</h1>
 
       <p className="subtitle">Let's craft your unique journey</p>
+      <br />
 
       <ProgressHeader step={1} title="PROFILE SETUP" />
 

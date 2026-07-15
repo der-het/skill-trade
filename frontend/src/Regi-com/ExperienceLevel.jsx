@@ -71,7 +71,6 @@ export default function ExperienceLevel() {
             Back
           </button>
 
-         
           <button className="next-btn" onClick={() => navigate("/desh")}>
             Complete Setup
             <FaMagic />
