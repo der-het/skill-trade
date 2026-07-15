@@ -327,46 +327,65 @@ label{
 }
 
 /* =======================
-     PASSWORD ROW
+      PASSWORD ROW
 ======================= */
 
 .password-row{
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:16px;
-
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
 }
 
 .password-column{
+    width: 100%;
+    min-width: 0;
+}
 
-    width:100%;
-
+.password-column label{
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #444;
 }
 
 /* =======================
-      EYE BUTTON
+   PASSWORD INPUT ONLY
 ======================= */
 
-.eye-btn{
+.password-column .input-box{
+    width: 100%;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    border: 1.6px solid #e6dcf6;
+    border-radius: 14px;
+    background: #fff;
+    box-sizing: border-box;
+}
 
-    border:none;
+.password-column .input-box input{
+    flex: 1;
+    min-width: 0;
+}
 
-    background:none;
+.password-column .eye-btn{
+    margin-left: 10px;
+    flex-shrink: 0;
+}
 
-    cursor:pointer;
+/* =======================
+      RESPONSIVE
+======================= */
 
-    color:#777;
+@media (max-width:768px){
 
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:17px;
+    .password-row{
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
 
 }
 
