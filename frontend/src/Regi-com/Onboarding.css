@@ -1,272 +1,306 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-    background:#f7f4fb;
+body {
+    background: #f7f4fb;
 }
 
 
 
-.edit-icon{
-    cursor:pointer;
+.edit-icon {
+    cursor: pointer;
 }
+
 /* Main Page */
 
-.onboarding-page{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    padding:40px 20px;
+.onboarding-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 40px 20px;
 }
 
 /* Back Button */
 
-.top-back{
-    position:absolute;
-    top:30px;
-    left:40px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    cursor:pointer;
-    color:#a12fd3;
-    font-size:16px;
-    font-weight:500;
+.top-back {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #a12fd3;
+    font-size: 16px;
+    font-weight: 500;
 }
 
-.top-back svg{
-    font-size:15px;
+.top-back svg {
+    font-size: 15px;
 }
 
 /* Logo */
 
-.logo{
-    font-size:42px;
-    font-weight:700;
-    color:#a12fd3;
+.logo {
+    font-size: 42px;
+    font-weight: 700;
+    color: #a12fd3;
 }
 
-.subtitle{
-    margin-top:6px;
-    color:#777;
-    font-size:15px;
+.subtitle {
+    margin-top: 6px;
+    color: #777;
+    font-size: 15px;
 }
 
 /* Card */
 
-.card{
-    width:700px;
-    background:#fff;
-    border-radius:18px;
-    padding:45px;
-    box-shadow:0 8px 25px rgba(0,0,0,.08);
+.card {
+    width: 700px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 45px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
 }
 
 /* Upload */
 
 /* Upload */
 
-.profile-upload{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    margin-bottom:30px;
+.profile-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
 }
 
-.upload-wrapper{
-    position:relative;
-    width:100px;
-    height:100px;
+.upload-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
 }
 
-.upload-circle{
-    width:100%;
-    height:100%;
-    border-radius:50%;
-    background:#faedff;
-    border:2px dashed #d8a6eb;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow:hidden;
-    cursor:pointer;
+.upload-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #faedff;
+    border: 2px dashed #d8a6eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
 }
 
-.camera-icon{
-    font-size:34px;
-    color:#a12fd3;
+.camera-icon {
+    font-size: 34px;
+    color: #a12fd3;
 }
 
-.profile-preview{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center;
-    border-radius:50%;
+.profile-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
 }
 
-.edit-icon{
-    position:absolute;
-    right:-2px;
-    bottom:-2px;
+.edit-icon {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
 
-    width:30px;
-    height:30px;
+    width: 30px;
+    height: 30px;
 
-    border-radius:50%;
-    background:#a12fd3;
-    color:#fff;
+    border-radius: 50%;
+    background: #a12fd3;
+    color: #fff;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    font-size:13px;
-    font-weight:bold;
+    font-size: 13px;
+    font-weight: bold;
 
-    border:3px solid #fff;
+    border: 3px solid #fff;
 
-    cursor:pointer;
+    cursor: pointer;
 
-    z-index:1000;
+    z-index: 1000;
 
-    box-shadow:0 2px 10px rgba(0,0,0,.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
 }
 
-.profile-upload p{
-    margin-top:15px;
-    color:#777;
-    font-size:14px;
+.profile-upload p {
+    margin-top: 15px;
+    color: #777;
+    font-size: 14px;
 }
+
 /* Inputs */
 
-.input-group{
-    margin-bottom:22px;
+.input-group {
+    margin-bottom: 22px;
 }
 
-.input-group label{
-    display:block;
-    margin-bottom:8px;
-    color:#555;
-    font-size:14px;
-    font-weight:600;
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-textarea{
-    width:100%;
-    height:110px;
-    border:2px solid #ecd8f6;
-    border-radius:10px;
-    padding:15px;
-    resize:none;
-    outline:none;
-    font-size:15px;
+textarea {
+    width: 100%;
+    height: 110px;
+    border: 2px solid #ecd8f6;
+    border-radius: 10px;
+    padding: 15px;
+    resize: none;
+    outline: none;
+    font-size: 15px;
 }
 
-.input-icon{
-    display:flex;
-    align-items:center;
-    border:2px solid #ecd8f6;
-    border-radius:10px;
-    padding:0 15px;
+/* Input Group */
+.input-group {
+    width: 100%;
+    margin-bottom: 20px;
 }
 
-.input-icon svg{
-    color:#999;
+.input-group label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 8px;
 }
 
-.input-icon input{
-    width:100%;
-    padding:15px 10px;
-    border:none;
-    outline:none;
-    font-size:15px;
-    background:none;
+/* Input with Icon */
+.input-icon {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 2px solid #ecd8f6;
+    border-radius: 10px;
+    background: #fff;
+    padding: 0 15px;
+    transition: border-color 0.3s ease;
+}
+
+.input-icon:focus-within {
+    border-color: #b56eff;
+}
+
+.input-icon svg {
+    color: #999;
+    font-size: 18px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.input-icon input {
+    flex: 1;
+    width: 100%;
+    height: 52px;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 15px;
+    color: #333;
+}
+
+.input-icon input::placeholder {
+    color: #999;
 }
 
 /* Button */
 
-.button-area{
-    display:flex;
-    justify-content:flex-end;
-    margin-top:30px;
+.button-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
 }
 
-.next-btn{
-    background:#a12fd3;
-    color:#fff;
-    border:none;
-    border-radius:10px;
-    padding:14px 28px;
-    font-size:15px;
-    font-weight:600;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    cursor:pointer;
-    box-shadow:0 6px 18px rgba(161,47,211,.25);
+.next-btn {
+    background: #a12fd3;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(161, 47, 211, .25);
 }
 
 /* Login */
 
-.login{
-    margin-top:25px;
-    color:#777;
-    font-size:14px;
+.login {
+    margin-top: 25px;
+    color: #777;
+    font-size: 14px;
 }
 
-.login span{
-    color:#a12fd3;
-    font-weight:600;
-    cursor:pointer;
+.login span {
+    color: #a12fd3;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 /* Responsive */
 
-@media(max-width:768px){
+@media(max-width:768px) {
 
-.card{
-    width:100%;
-    padding:25px;
-}
+    .card {
+        width: 100%;
+        padding: 25px;
+    }
 
-.logo{
-    font-size:34px;
-}
+    .logo {
+        font-size: 34px;
+    }
 
-.subtitle{
-    text-align:center;
-}
+    .subtitle {
+        text-align: center;
+    }
 
-.line{
-    width:35px;
-}
+    .line {
+        width: 35px;
+    }
 
-.top-back{
-    left:20px;
-    top:20px;
-}
+    .top-back {
+        left: 20px;
+        top: 20px;
+    }
 
-.progress-text{
-    font-size:12px;
-}
+    .progress-text {
+        font-size: 12px;
+    }
 
-.button-area{
-    justify-content:center;
-}
+    .button-area {
+        justify-content: center;
+    }
 
-.next-btn{
-    width:100%;
-    justify-content:center;
-}
+    .next-btn {
+        width: 100%;
+        justify-content: center;
+    }
 
 }
