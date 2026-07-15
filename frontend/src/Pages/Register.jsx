@@ -1,6 +1,6 @@
-
 import React, { useState } from "react";
 import "./Register.css";
+import { registerUser } from "../api/auth.api";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -14,6 +14,13 @@ import {
   FaGithub,
   FaArrowRight,
 } from "react-icons/fa";
+
+await registerUser({
+  fullName: form.name,
+  email: form.email,
+  phone: form.phone,
+  password: form.password,
+});
 
 const Register = () => {
   const navigate = useNavigate();
@@ -56,7 +63,6 @@ const Register = () => {
       <nav className="top-navbar">
         <div className="logo">
           <img src="/logo.png" alt="Logo" />
-          
           Skill<span>Thread</span>
         </div>
 
