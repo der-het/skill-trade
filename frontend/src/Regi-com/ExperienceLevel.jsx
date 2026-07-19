@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { updateExperienceLevel, completeOnboarding } from "../API/profile.api";
 import ProgressHeader from "./ProgressHeader";
 import { FaArrowLeft, FaBolt, FaCheck, FaMagic } from "react-icons/fa";
 
@@ -8,7 +9,7 @@ import "./ExperienceLevel.css";
 export default function ExperienceLevel() {
   const navigate = useNavigate();
 
-  const [selected, setSelected] = useState("Advanced");
+  const [selected, setSelected] = useState("Intermediate");
 
   const levels = [
     {
@@ -17,13 +18,26 @@ export default function ExperienceLevel() {
     },
     {
       title: "Intermediate",
-      desc: "Know the basics, want to refine skills.",
+      desc: "Know the basics, want to refine skills ",
     },
     {
       title: "Advanced",
-      desc: "Expert level, seeking nuanced mastery.",
+      desc: "Expert level, seeking nuanced mastery and can teach other",
     },
   ];
+
+  const handleComplete = async () => {
+    console.log("Selected Level:", selected);
+
+    try {
+      await updateExperienceLevel(selected);
+      await completeOnboarding();
+
+      navigate("/desh");
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <div className="experience-page">
@@ -71,7 +85,7 @@ export default function ExperienceLevel() {
             Back
           </button>
 
-          <button className="next-btn" onClick={() => navigate("/desh")}>
+          <button className="next-btn" onClick={handleComplete}>
             Complete Setup
             <FaMagic />
           </button>

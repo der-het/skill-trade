@@ -52,11 +52,15 @@ const userSchema = new mongoose.Schema(
     teachSkills: {
       type: [String],
       default: [],
+      trim: true,
+      lowercase: true,
     },
 
     learnSkills: {
       type: [String],
       default: [],
+      trim: true,
+      lowercase: true,
     },
 
     experienceLevel: {

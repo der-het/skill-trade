@@ -7,3 +7,25 @@ export const updateProfile = (formData) => {
     },
   });
 };
+
+export const updateTeachSkills = (teachSkills) => {
+  return api.patch("/profile/teach-skills", {
+    teachSkills,
+  });
+};
+
+export const updateLearnSkills = (learnSkills) => {
+  return api.patch("/profile/learn-skills", {
+    learnSkills,
+  });
+};
+
+export const updateExperienceLevel = (experienceLevel) => {
+  return api.patch("/profile/experience-level", {
+    experienceLevel,
+  });
+};
+
+export const completeOnboarding = () => {
+  return api.patch("/profile/complete-onboarding");
+};

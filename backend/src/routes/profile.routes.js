@@ -17,8 +17,8 @@ router.patch(
   updateProfile,
 );
 router.patch("/teach-skills", verifyToken, updateTeachSkills);
-router.put("/learn-skills", verifyToken, updateLearnSkills);
-router.put("/experience-level", verifyToken, updateExperienceLevel);
+router.patch("/learn-skills", verifyToken, updateLearnSkills);
+router.patch("/experience-level", verifyToken, updateExperienceLevel);
 router.patch("/complete-onboarding", verifyToken, completeOnboarding);
 router.delete("/", verifyToken, deleteOwnAccount);
 module.exports = router;

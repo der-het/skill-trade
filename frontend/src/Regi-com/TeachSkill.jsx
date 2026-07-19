@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { updateTeachSkills } from "../API/profile.api";
 import { useNavigate } from "react-router-dom";
 import ProgressHeader from "./ProgressHeader";
 import { FaArrowLeft, FaArrowRight, FaCheck, FaCube } from "react-icons/fa";
@@ -26,6 +27,19 @@ export default function TeachSkill() {
 
   const removeSkill = (skill) => {
     setSkills(skills.filter((s) => s !== skill));
+  };
+  const handleNext = async () => {
+    try {
+      await updateTeachSkills(skills);
+
+      console.log("Teach skills updated successfully");
+
+      navigate("/learn");
+    } catch (error) {
+      console.error(error);
+
+      alert(error.response?.data?.message || "Failed to update teach skills");
+    }
   };
 
   return (
@@ -94,7 +108,7 @@ export default function TeachSkill() {
             Back
           </button>
 
-          <button className="next-btn" onClick={() => navigate("/learn")}>
+          <button className="next-btn" onClick={handleNext}>
             Next Step
             <FaArrowRight />
           </button>
