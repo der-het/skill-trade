@@ -27,3 +27,7 @@ export const searchUsers = (search) => {
 export const getUserProfile = (id) => {
   return api.get(`/users/${id}`);
 };
+
+export const changePassword = (data) => {
+  return api.patch("/profile/change-password", data);
+};

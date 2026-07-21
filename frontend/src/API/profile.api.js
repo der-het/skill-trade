@@ -37,3 +37,7 @@ export const updateSettingsProfile = (formData) => {
     },
   });
 };
+
+export const changePassword = (data) => {
+  return api.patch("/auth/change-password", data);
+};
