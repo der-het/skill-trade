@@ -1,61 +1,5 @@
-// import React, { useState } from "react";
-
-// import mentors from "../data/mentors";
-// import "./BrowseSkills.css";
-// import Sidebar from "../dash-com/Sidebar";
-// import Topbar from "../dash-com/Topbar";
-// import MenCard from "../bro-com/MenCard";
-
-// const BrowseSkills = () => {
-//   const [mentorList, setMentorList] = useState(mentors);
-
-//   const handleSkip = () => {
-//     setMentorList(prev => prev.slice(1));
-//   };
-
-//   const handleApprove = () => {
-//     setMentorList(prev => prev.slice(1));
-//   };
-
-//   const handleSave = () => {
-//     alert("Saved");
-//   };
-
-//   return (
-//     <div className="browse-layout">
-
-//       <Sidebar/>
-
-//       <div className="browse-main">
-
-//         <Topbar/>
-
-//         <div className="browse-content">
-
-//           {mentorList.length > 0 ? (
-//             <MenCard
-//               mentor={mentorList[0]}
-//               onSkip={handleSkip}
-//               onApprove={handleApprove}
-//               onSave={handleSave}
-//             />
-//           ) : (
-//             <div className="empty-state">
-//               <h2>No More Mentors</h2>
-//             </div>
-//           )}
-
-//         </div>
-
-//       </div>
-
-//     </div>
-//   );
-// };
-
-// export default BrowseSkills;
-
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
+import { getCurrentUser } from "../API/auth.api";
 import mentors from "../data/mentors";
 import "./BrowseSkills.css";
 
@@ -66,6 +10,20 @@ import MenCard from "../bro-com/MenCard";
 const BrowseSkills = () => {
   const [mentorList, setMentorList] = useState(mentors);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await getCurrentUser();
+        setProfile(response.data.user);
+        console.log("Profile API:", response.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchProfile();
+  }, []);
 
   const nextCard = () => {
     setMentorList((prev) => prev.slice(1));
@@ -104,8 +62,9 @@ const BrowseSkills = () => {
     <div className="dashboard3">
       <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
 
-      <div className="dashboard-main3">
-        <Topbar openSidebar={() => setSidebarOpen(true)} />
+      <div className="dashboard-main2">
+        {/* Top Navbar */}
+        <Topbar openSidebar={() => setSidebarOpen(true)} profile={profile} />
 
         <div className="browse-page3">
           <div className="browse-center3">

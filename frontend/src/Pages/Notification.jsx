@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
+import { getCurrentUser } from "../API/auth.api";
 import "./Notification.css";
 
 import Sidebar from "../dash-com/Sidebar";
@@ -19,6 +20,20 @@ import {
 
 const Notification = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await getCurrentUser();
+        setProfile(response.data.user);
+        console.log("Profile API:", response.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchProfile();
+  }, []);
 
   const getIcon = (type) => {
     switch (type) {
@@ -41,7 +56,7 @@ const Notification = () => {
       <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
 
       <div className="dashboard-main5">
-        <Topbar openSidebar={() => setSidebarOpen(true)} />
+        <Topbar openSidebar={() => setSidebarOpen(true)} profile={profile} />
 
         <div className="notification-page5">
           {/* Header */}

@@ -253,6 +253,80 @@ const deleteOwnAccount = async (req, res) => {
   }
 };
 
+const updateSettingsProfile = async (req, res) => {
+  try {
+    const userId = req.user.userId;
+
+    const { fullName, phone, city, bio } = req.body;
+
+    const newImagePath = req.file ? req.file.path : null;
+
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
+    // Delete old profile image if new image uploaded
+    if (newImagePath && user.profileImage) {
+      try {
+        await fs.unlink(path.resolve(user.profileImage));
+      } catch (err) {
+        if (err.code !== "ENOENT") {
+          console.error(err);
+        }
+      }
+    }
+
+    // Update fields
+    if (fullName !== undefined) {
+      user.fullName = fullName;
+    }
+
+    if (phone !== undefined) {
+      user.phone = phone;
+    }
+
+    if (city !== undefined) {
+      user.city = city;
+    }
+
+    if (bio !== undefined) {
+      user.bio = bio;
+    }
+
+    if (newImagePath) {
+      user.profileImage = newImagePath;
+    }
+
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Profile updated successfully.",
+      data: {
+        id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        phone: user.phone,
+        city: user.city,
+        bio: user.bio,
+        profileImage: user.profileImage,
+      },
+    });
+  } catch (error) {
+    console.error("Update Settings Profile Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   updateProfile,
   updateTeachSkills,
@@ -260,4 +334,5 @@ module.exports = {
   updateExperienceLevel,
   completeOnboarding,
   deleteOwnAccount,
+  updateSettingsProfile,
 };

@@ -7,6 +7,7 @@ const {
   updateExperienceLevel,
   completeOnboarding,
   deleteOwnAccount,
+  updateSettingsProfile,
 } = require("../controllers/profile.controller");
 const verifyToken = require("../middleware/auth.middleware");
 const upload = require("../config/multer");
@@ -17,6 +18,12 @@ router.patch(
   updateProfile,
 );
 router.patch("/teach-skills", verifyToken, updateTeachSkills);
+router.patch(
+  "/settings",
+  verifyToken,
+  upload.single("profileImage"),
+  updateSettingsProfile,
+);
 router.patch("/learn-skills", verifyToken, updateLearnSkills);
 router.patch("/experience-level", verifyToken, updateExperienceLevel);
 router.patch("/complete-onboarding", verifyToken, completeOnboarding);

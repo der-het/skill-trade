@@ -29,3 +29,11 @@ export const updateExperienceLevel = (experienceLevel) => {
 export const completeOnboarding = () => {
   return api.patch("/profile/complete-onboarding");
 };
+
+export const updateSettingsProfile = (formData) => {
+  return api.patch("/profile/settings", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+};

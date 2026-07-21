@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
+import { getCurrentUser } from "../API/auth.api";
 import "./RequestPage.css";
 
 import requestsData from "../data/requests";
@@ -8,6 +9,7 @@ import Topbar from "../dash-com/Topbar";
 import Footer1 from "../Layout/Footer1";
 
 const RequestPage = () => {
+  const [profile, setProfile] = useState(null);
   const [requests, setRequests] = useState(requestsData);
   const [activeTab, setActiveTab] = useState("pending");
   const [search, setSearch] = useState("");
@@ -40,6 +42,19 @@ const RequestPage = () => {
     return matchesStatus && matchesSearch;
   });
 
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await getCurrentUser();
+        setProfile(response.data.user);
+        console.log("Profile API:", response.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchProfile();
+  }, []);
+
   return (
     <div className="dashboard-layout1">
       {/* Sidebar */}
@@ -48,7 +63,7 @@ const RequestPage = () => {
       {/* Main Content */}
       <div className="dashboard-content1">
         {/* Topbar */}
-        <Topbar openSidebar={() => setSidebarOpen(true)} />
+        <Topbar openSidebar={() => setSidebarOpen(true)} profile={profile} />
 
         {/* Request Page */}
         <div className="request-page">

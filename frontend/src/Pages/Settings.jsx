@@ -1,4 +1,96 @@
-import React, { useState } from "react";
+// import { useState, useEffect } from "react";
+// import { getCurrentUser } from "../API/auth.api";
+// import "./Settings.css";
+// import Sidebar from "../dash-com/Sidebar";
+// import Topbar from "../dash-com/Topbar";
+// import Footer1 from "../Layout/Footer1";
+
+// import EditProfile from "../settings/EditProfile";
+// import Security from "../settings/Security";
+// // import Privacy from "../settings/Privacy";
+// // import NotificationSettings from "../settings/NotificationSettings";
+// import DeleteAccount from "../settings/DeleteAccount";
+
+// import { FaUser, FaLock, FaShieldAlt, FaBell } from "react-icons/fa";
+
+// const Settings = () => {
+//   const [activeTab, setActiveTab] = useState("profile");
+
+//   // Shared profile state
+//   const [profile, setProfile] = useState("");
+
+//   useEffect(() => {
+//     const fetchProfile = async () => {
+//       try {
+//         const response = await getCurrentUser();
+//         setProfile(response.data.user);
+//         console.log("Profile API:", response.data);
+//       } catch (error) {
+//         console.error(error);
+//       }
+//     };
+//     fetchProfile();
+//   }, []);
+
+//   return (
+//     <div className="dashboard-layout6">
+//       <Sidebar />
+
+//       <div className="dashboard-main6">
+//         {/* Pass profile to Topbar */}
+//         <Topbar profile={profile} />
+
+//         <div className="settings-page6">
+//           <div className="settings-header6">
+//             <h1>Settings</h1>
+
+//             <p>Manage your account settings and preferences.</p>
+//           </div>
+
+//           <div className="settings-wrapper6">
+//             {/* Left Sidebar */}
+
+//             <div className="settings-sidebar6">
+//               <button
+//                 className={activeTab === "profile" ? "active" : ""}
+//                 onClick={() => setActiveTab("profile")}
+//               >
+//                 <FaUser />
+//                 Edit Profile
+//               </button>
+
+//               <button
+//                 className={activeTab === "security" ? "active" : ""}
+//                 onClick={() => setActiveTab("security")}
+//               >
+//                 <FaLock />
+//                 Security
+//               </button>
+
+//             {/* Right Content */}
+
+//             <div className="settings-content6">
+//               {activeTab === "profile" && (
+//                 <EditProfile profile={profile} setProfile={setProfile} />
+//               )}
+
+//               {activeTab === "security" && <Security />}
+
+//               <DeleteAccount />
+//             </div>
+//           </div>
+//         </div>
+
+//         <Footer1 />
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Settings;
+
+import { useState, useEffect } from "react";
+import { getCurrentUser } from "../API/auth.api";
 import "./Settings.css";
 
 import Sidebar from "../dash-com/Sidebar";
@@ -7,63 +99,56 @@ import Footer1 from "../Layout/Footer1";
 
 import EditProfile from "../settings/EditProfile";
 import Security from "../settings/Security";
-import Privacy from "../settings/Privacy";
-import NotificationSettings from "../settings/NotificationSettings";
 import DeleteAccount from "../settings/DeleteAccount";
 
-import {
-  FaUser,
-  FaLock,
-  FaShieldAlt,
-  FaBell,
-} from "react-icons/fa";
+import { FaUser, FaLock, FaTrash } from "react-icons/fa";
 
 const Settings = () => {
   const [activeTab, setActiveTab] = useState("profile");
 
-  // Shared profile state
-  const [profile, setProfile] = useState({
-    firstName: "John",
-    lastName: "Doe",
-    email: "john@gmail.com",
-    phone: "+91 9876543210",
-    city: "Surat",
-    headline: "Frontend Developer",
-    bio: "Passionate about React.js and modern web development.",
-    image: "https://i.pravatar.cc/300?img=12",
-  });
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await getCurrentUser();
+        setProfile(response.data.user);
+        console.log(response.data.user);
+      } catch (error) {
+        console.error("Failed to fetch profile:", error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  console.log(profile);
 
   return (
     <div className="dashboard-layout6">
       <Sidebar />
 
       <div className="dashboard-main6">
-
-        {/* Pass profile to Topbar */}
         <Topbar profile={profile} />
 
         <div className="settings-page6">
+          {/* Header */}
 
           <div className="settings-header6">
             <h1>Settings</h1>
-
-            <p>
-              Manage your account settings and preferences.
-            </p>
+            <p>Manage your account settings and preferences.</p>
           </div>
 
           <div className="settings-wrapper6">
-
             {/* Left Sidebar */}
 
             <div className="settings-sidebar6">
-
               <button
                 className={activeTab === "profile" ? "active" : ""}
                 onClick={() => setActiveTab("profile")}
               >
                 <FaUser />
-                Edit Profile
+                <span>Edit Profile</span>
               </button>
 
               <button
@@ -71,60 +156,35 @@ const Settings = () => {
                 onClick={() => setActiveTab("security")}
               >
                 <FaLock />
-                Security
+                <span>Security</span>
               </button>
 
               <button
-                className={activeTab === "privacy" ? "active" : ""}
-                onClick={() => setActiveTab("privacy")}
+                className={
+                  activeTab === "delete" ? "active delete-btn" : "delete-btn"
+                }
+                onClick={() => setActiveTab("delete")}
               >
-                <FaShieldAlt />
-                Privacy
+                <FaTrash />
+                <span>Delete Account</span>
               </button>
-
-              <button
-                className={activeTab === "notifications" ? "active" : ""}
-                onClick={() => setActiveTab("notifications")}
-              >
-                <FaBell />
-                Notification Settings
-              </button>
-
             </div>
 
             {/* Right Content */}
 
             <div className="settings-content6">
-
-              {activeTab === "profile" && (
-                <EditProfile
-                  profile={profile}
-                  setProfile={setProfile}
-                />
+              {activeTab === "profile" && profile && (
+                <EditProfile profile={profile} setProfile={setProfile} />
               )}
 
-              {activeTab === "security" && (
-                <Security />
-              )}
+              {activeTab === "security" && <Security />}
 
-              {activeTab === "privacy" && (
-                <Privacy />
-              )}
-
-              {activeTab === "notifications" && (
-                <NotificationSettings />
-              )}
-
-              <DeleteAccount />
-
+              {activeTab === "delete" && <DeleteAccount />}
             </div>
-
           </div>
-
         </div>
 
         <Footer1 />
-
       </div>
     </div>
   );
