@@ -15,3 +15,15 @@ export const getCurrentUser = () => {
 export const getBrowseUsers = () => {
   return api.get("/users");
 };
+
+export const searchUsers = (search) => {
+  return api.get("/users", {
+    params: {
+      search,
+    },
+  });
+};
+
+export const getUserProfile = (id) => {
+  return api.get(`/users/${id}`);
+};
