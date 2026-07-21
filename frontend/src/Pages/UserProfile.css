@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+}
+
+.profile-page {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+/* =========================
+        Header
+========================= */
+
+.profile-header-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #8b5cf6;
+  background: #fff;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-details h1 {
+  font-size: 34px;
+  color: #2d2d42;
+}
+
+.profile-meta {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.profile-meta span {
+  color: #666;
+  font-size: 15px;
+}
+
+.badge {
+  background: #efe7ff;
+  color: #7c3aed !important;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+.profile-bio {
+  max-width: 650px;
+  line-height: 1.7;
+  color: #666;
+}
+
+.message-btn {
+  background: #8b5cf6;
+  color: #fff;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.message-btn:hover {
+  background: #7138eb;
+}
+
+/* =========================
+        Layout
+========================= */
+
+.profile-content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 25px;
+}
+
+/* =========================
+        Cards
+========================= */
+
+.section-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  margin-bottom: 25px;
+}
+
+.section-card h2 {
+  color: #2d2d42;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+/* =========================
+        Skills
+========================= */
+
+.skill-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-chip {
+  background: #f3e8ff;
+  color: #8b5cf6;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.skill-chip:hover {
+  background: #8b5cf6;
+  color: #fff;
+}
+
+/* =========================
+        About
+========================= */
+
+.about-text {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+/* =========================
+        Info
+========================= */
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row span {
+  color: #777;
+}
+
+.info-row strong {
+  color: #2d2d42;
+}
+
+/* =========================
+      Responsive
+========================= */
+/* =========================
+      Tablet
+========================= */
+
+@media (max-width: 992px) {
+  .profile-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .right-column,
+  .left-column {
+    width: 100%;
+  }
+}
+
+/* =========================
+      Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .profile-page {
+    width: 100%;
+    padding: 15px;
+    margin: 20px auto;
+  }
+
+  .profile-header-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .profile-left {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .profile-details {
+    width: 100%;
+    align-items: center;
+  }
+
+  .profile-details h1 {
+    font-size: 26px;
+  }
+
+  .profile-meta {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .profile-bio {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .message-btn {
+    width: 100%;
+  }
+
+  .profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section-card {
+    width: 100%;
+    padding: 20px;
+    margin-bottom: 0;
+  }
+
+  .section-card h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .skill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-chip {
+    font-size: 14px;
+    padding: 8px 14px;
+    max-width: 100%;
+    word-break: break-word;
+  }
+
+  .info-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+/* =========================
+      Small Phones
+========================= */
+
+@media (max-width: 480px) {
+  .profile-page {
+    padding: 12px;
+  }
+
+  .profile-header-card,
+  .section-card {
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .profile-avatar {
+    width: 90px;
+    height: 90px;
+  }
+
+  .profile-details h1 {
+    font-size: 22px;
+  }
+
+  .section-card h2 {
+    font-size: 20px;
+  }
+
+  .skill-chip {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #8b5cf6;
+  color: #fff;
+  border-color: #8b5cf6;
+}

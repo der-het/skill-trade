@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import LandingPage from "../Pages/LandingPage";
+
 import Register from "../Pages/Register";
 import ChooseRole from "../Regi-com/ChooseRole";
 import LearnSkill from "../Regi-com/LearnSkill";
@@ -8,6 +9,7 @@ import TeachSkill from "../Regi-com/TeachSkill";
 import ExperienceLevel from "../Regi-com/ExperienceLevel";
 import Login from "../Pages/Login";
 import Dashboard from "../Pages/Dashboard";
+import UserProfile from "../Pages/UserProfile";
 import BrowseSkills from "../Pages/BrowseSkills";
 import RequestPage from "../Pages/RequestPage";
 import Favorites from "../Pages/Favorites";
@@ -31,12 +33,14 @@ const AppRoutes = () => {
       <Route path="/exp" element={<ExperienceLevel />} />
       <Route path="/login" element={<Login />} />
       <Route path="/desh" element={<Dashboard />} />
+      <Route path="/profile/:id" element={<UserProfile />} />
       <Route path="/browser" element={<BrowseSkills />} />
       <Route path="/requests" element={<RequestPage />} />
       <Route path="/favorites" element={<Favorites />} />
       <Route path="/notifications" element={<Notification />} />
       <Route path="/settings" element={<Settings />} />
       <Route path="/ADesh" element={<ADashbord />} />
+
       <Route path="/user" element={<Users />} />
     </Routes>
   );
