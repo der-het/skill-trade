@@ -4,7 +4,7 @@ const SkillRequest = require("../model/SkillRequest");
 const sendSkillRequest = async (req, res) => {
   try {
     const senderId = req.user.userId;
-    const { receiverId, message } = req.body;
+    const { receiverId, teachSkill, learnSkill, message = "" } = req.body;
 
     // Can't send request to yourself
     if (senderId === receiverId) {
@@ -49,6 +49,8 @@ const sendSkillRequest = async (req, res) => {
     const skillRequest = await SkillRequest.create({
       sender: senderId,
       receiver: receiverId,
+      teachSkill,
+      learnSkill,
       message,
     });
 
@@ -154,7 +156,8 @@ const getReceivedRequests = async (req, res) => {
         "_id fullName profileImage city teachSkills learnSkills experienceLevel",
       )
       .sort({ createdAt: -1 });
-
+    console.log("Logged in User:", receiverId);
+    console.log("Received Requests:", requests);
     return res.status(200).json({
       success: true,
       count: requests.length,
@@ -372,19 +375,20 @@ const getContactDetails = async (req, res) => {
         : skillRequest.receiver;
 
     // Temporary message
-    const message = `👋 Hello ${otherUser.fullName}!
+    const message = `👋 Hi ${otherUser.fullName}!
 
-I'm reaching out through *SkillTrade* 🤝
+Our SkillTrade request has been accepted. 🎉
 
-🎉 Great news! Our skill exchange request has been accepted.
+I'm excited to start our skill exchange.
 
-I'm excited to connect with you and start learning together. 🚀
+📚 I'll teach: ${skillRequest.teachSkill}
+🎯 I'd like to learn: ${skillRequest.learnSkill}
 
-Whenever you're available, let's decide a convenient time.
+Let me know when you're free so we can schedule our first session.
 
-Looking forward to learning together! 🌟
+Looking forward to learning together! 🚀
 
-❤️ Sent via SkillTrade`;
+— Sent via SkillTrade ❤️`;
 
     const whatsappLink = `https://wa.me/91${otherUser.phone}?text=${encodeURIComponent(
       message,

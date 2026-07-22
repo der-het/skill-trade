@@ -32,11 +32,6 @@ const MentorCard = ({
           </span>
         ))}
       </div>
-
-      <button className="mentor-btn1" onClick={onTeach}>
-        <FaEnvelope />
-        Teach with Me
-      </button>
     </div>
   );
 };

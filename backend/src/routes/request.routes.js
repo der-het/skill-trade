@@ -15,11 +15,11 @@ const {
 
 router.post("/", verifyToken, sendSkillRequest);
 router.get("/sent", verifyToken, getSentRequests);
-router.get("/received", verifyToken, getSentRequests);
+router.get("/received", verifyToken, getReceivedRequests);
 router.get("/:id/contact", verifyToken, getContactDetails);
 router.patch("/:id/accept", verifyToken, acceptSkillRequest);
 router.patch("/:id/reject", verifyToken, rejectSkillRequest);
 router.patch("/:id/complete", verifyToken, completeSkillExchange);
-router.delete(" /:id", verifyToken, cancelSkillRequest);
+router.delete("/:id", verifyToken, cancelSkillRequest);
 
 module.exports = router;

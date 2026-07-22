@@ -1,28 +1,56 @@
 import { useState, useEffect } from "react";
 import { getCurrentUser } from "../API/auth.api";
-import mentors from "../data/mentors";
+import { searchUsers } from "../API/auth.api";
+import SearchOverlay from "../dash-com/SearchOverlay";
 import "./BrowseSkills.css";
-
+import { getAllUsers } from "../API/user.api";
 import Sidebar from "../dash-com/Sidebar";
 import Topbar from "../dash-com/Topbar";
 import MenCard from "../bro-com/MenCard";
+import { sendSkillRequest } from "../API/request.api";
+import { toast } from "react-toastify";
 
 const BrowseSkills = () => {
-  const [mentorList, setMentorList] = useState(mentors);
+  const [mentorList, setMentorList] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profile, setProfile] = useState(null);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [searchUsersList, setSearchUsersList] = useState([]);
 
+  const handleSearch = async (value) => {
+    setSearch(value);
+
+    try {
+      if (!value.trim()) {
+        setSearchUsersList([]);
+        return;
+      }
+
+      const response = await searchUsers(value);
+      setSearchUsersList(response.data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   useEffect(() => {
-    const fetchProfile = async () => {
+    const fetchData = async () => {
       try {
-        const response = await getCurrentUser();
-        setProfile(response.data.user);
-        console.log("Profile API:", response.data);
+        // Logged in user
+        const profileResponse = await getCurrentUser();
+        setProfile(profileResponse.data.user);
+
+        // Browse users
+        const usersResponse = await getAllUsers();
+        setMentorList(usersResponse.data.data);
+
+        console.log("Browse Users:", usersResponse.data.data);
       } catch (error) {
         console.error(error);
       }
     };
-    fetchProfile();
+
+    fetchData();
   }, []);
 
   const nextCard = () => {
@@ -41,15 +69,41 @@ const BrowseSkills = () => {
   };
 
   // Heart Button
-  const handleApprove = () => {
-    alert("Mentor Approved");
-    nextCard();
+  const handleApprove = async () => {
+    try {
+      const currentMentor = mentorList[0];
+
+      await sendSkillRequest({
+        receiverId: currentMentor._id,
+        teachSkill: profile.teachSkills[0],
+        learnSkill: currentMentor.teachSkills[0],
+      });
+
+      toast.success("Skill request sent successfully! 🎉");
+
+      nextCard();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to send request.");
+    }
   };
 
   // Swipe Right
-  const handleSwipeRight = () => {
-    alert("Mentor Approved & Added to Favorites");
-    nextCard();
+  const handleSwipeRight = async () => {
+    try {
+      const currentMentor = mentorList[0];
+
+      await sendSkillRequest({
+        receiverId: currentMentor._id,
+        teachSkill: profile.teachSkills[0],
+        learnSkill: currentMentor.teachSkills[0],
+      });
+
+      toast.success("Skill request sent successfully! 🎉");
+
+      nextCard();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed to send request.");
+    }
   };
 
   // Swipe Left
@@ -64,7 +118,12 @@ const BrowseSkills = () => {
 
       <div className="dashboard-main2">
         {/* Top Navbar */}
-        <Topbar openSidebar={() => setSidebarOpen(true)} profile={profile} />
+        <Topbar
+          openSidebar={() => setSidebarOpen(true)}
+          profile={profile}
+          onSearch={handleSearch}
+          openSearch={() => setIsSearchOpen(true)}
+        />
 
         <div className="browse-page3">
           <div className="browse-center3">
@@ -88,12 +147,23 @@ const BrowseSkills = () => {
 
                 <p>You've already viewed every mentor.</p>
 
-                <button onClick={() => setMentorList(mentors)}>Reload</button>
+                <button onClick={() => window.location.reload()}>Reload</button>
               </div>
             )}
           </div>
         </div>
       </div>
+      <SearchOverlay
+        isOpen={isSearchOpen}
+        users={searchUsersList}
+        searchValue={search}
+        onSearch={handleSearch}
+        onClose={() => {
+          setIsSearchOpen(false);
+          setSearch("");
+          setSearchUsersList([]);
+        }}
+      />
     </div>
   );
 };

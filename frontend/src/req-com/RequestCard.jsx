@@ -1,4 +1,3 @@
-import React from "react";
 import "./RequestCard.css";
 
 import {
@@ -9,41 +8,55 @@ import {
   FaClock,
 } from "react-icons/fa";
 
-const RequestCard = ({ request, onAccept, onReject }) => {
+const RequestCard = ({
+  request,
+  requestType,
+  onAccept,
+  onReject,
+  onWhatsapp,
+  onCancel,
+  onComplete,
+}) => {
+  const user =
+    requestType === "received" ? request.sender || {} : request.receiver || {};
+
+  const profileImage = user.profileImage
+    ? `http://localhost:5000/${user.profileImage.replace(/\\/g, "/")}`
+    : "/user-account.svg";
+
   return (
     <div className="request-card">
       {/* Badge */}
 
       <div
         className={`request-badge ${
-          request.status === "pending"
+          request.status === "Pending"
             ? "pending"
-            : request.status === "accepted"
-            ? "accepted"
-            : "rejected"
+            : request.status === "Accepted"
+              ? "accepted"
+              : "rejected"
         }`}
       >
         <FaClock />
-        {request.time}
+        {request.status}
       </div>
 
       {/* Profile */}
 
       <div className="request-profile">
-        <img src={request.image} alt={request.name} />
+        <img src={profileImage} alt={user.fullName || "User"} />
 
         <div className="request-info">
-          <h3>{request.name}</h3>
+          <h3>{user.fullName || "Unknown User"}</h3>
 
           <span className="request-location">
-            <FaMapMarkerAlt /> {request.city}
+            <FaMapMarkerAlt />
+            {user.city || "Unknown City"}
           </span>
 
           <div className="request-rating">
             <FaStar className="star" />
-            {request.rating}
-
-            <span>{request.level}</span>
+            <span>{user.experienceLevel || "Beginner"}</span>
           </div>
         </div>
       </div>
@@ -55,9 +68,7 @@ const RequestCard = ({ request, onAccept, onReject }) => {
           <h5>Teaching</h5>
 
           <div className="skill-list">
-            {request.teaching.map((skill, index) => (
-              <span key={index}>{skill}</span>
-            ))}
+            <span>{request.teachSkill}</span>
           </div>
         </div>
 
@@ -65,9 +76,7 @@ const RequestCard = ({ request, onAccept, onReject }) => {
           <h5>Learning</h5>
 
           <div className="skill-list">
-            {request.learning.map((skill, index) => (
-              <span key={index}>{skill}</span>
-            ))}
+            <span>{request.learnSkill}</span>
           </div>
         </div>
       </div>
@@ -77,42 +86,64 @@ const RequestCard = ({ request, onAccept, onReject }) => {
       <div className="request-message">
         <h4>Message</h4>
 
-        <p>"{request.message}"</p>
+        <p>{request.message || "No message provided."}</p>
       </div>
 
       {/* Buttons */}
 
-      {request.status === "pending" && (
+      {request.status === "Pending" && (
+        <div className="request-actions">
+          {requestType === "received" ? (
+            <>
+              <button
+                className="accept-btn"
+                onClick={() => onAccept(request._id)}
+              >
+                <FaCheck />
+                Accept
+              </button>
+
+              <button
+                className="reject-btn"
+                onClick={() => onReject(request._id)}
+              >
+                <FaTimes />
+                Reject
+              </button>
+            </>
+          ) : (
+            <button
+              className="reject-btn"
+              onClick={() => onCancel(request._id)}
+            >
+              ❌ Cancel Request
+            </button>
+          )}
+        </div>
+      )}
+
+      {request.status === "Accepted" && (
         <div className="request-actions">
           <button
-            className="accept-btn"
-            onClick={() => onAccept(request.id)}
+            className="whatsapp-btn"
+            onClick={() => onWhatsapp(request._id)}
           >
-            <FaCheck />
-            Accept
+            💬 Start Skill Exchange
           </button>
 
           <button
-            className="reject-btn"
-            onClick={() => onReject(request.id)}
+            className="complete-btn"
+            onClick={() => onComplete(request._id)}
           >
-            <FaTimes />
-            Reject
+            ✔ Mark Completed
           </button>
         </div>
       )}
 
-      {request.status === "accepted" && (
+      {request.status === "Completed" && (
         <div className="request-status accepted-status">
           <FaCheck />
-          Request Accepted
-        </div>
-      )}
-
-      {request.status === "rejected" && (
-        <div className="request-status rejected-status">
-          <FaTimes />
-          Request Rejected
+          Skill Exchange Completed
         </div>
       )}
     </div>

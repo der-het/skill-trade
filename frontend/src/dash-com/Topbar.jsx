@@ -4,7 +4,13 @@ import { useNavigate } from "react-router-dom";
 
 import { FaSearch, FaBell, FaCog, FaBars } from "react-icons/fa";
 
-const Topbar = ({ openSidebar, profile, onSearch, openSearch }) => {
+const Topbar = ({
+  openSidebar,
+  profile,
+  onSearch,
+  openSearch,
+  showSearch = true,
+}) => {
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState("");
 
@@ -22,30 +28,23 @@ const Topbar = ({ openSidebar, profile, onSearch, openSearch }) => {
           <FaBars />
         </button>
 
-        <div className="search-box">
-          <FaSearch />
+        {showSearch && (
+          <div className="search-box">
+            <FaSearch />
 
-          <input
-            type="text"
-            placeholder="Search users..."
-            value={searchText}
-            onFocus={openSearch}
-            onChange={handleChange}
-          />
-        </div>
+            <input
+              type="text"
+              placeholder="Search users..."
+              value={searchText}
+              onFocus={openSearch}
+              onChange={handleChange}
+            />
+          </div>
+        )}
       </div>
 
       {/* Right */}
       <div className="topbar-right">
-        <div className="icon-btn" onClick={() => navigate("/notifications")}>
-          <FaBell />
-          <span className="notification-dot"></span>
-        </div>
-
-        <div className="icon-btn" onClick={() => navigate("/settings")}>
-          <FaCog />
-        </div>
-
         <div className="profile" onClick={() => navigate("/settings")}>
           <img
             src={

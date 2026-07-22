@@ -114,8 +114,6 @@
 
 // export default Sidebar;
 
-
-
 import React from "react";
 import "./Sidebar.css";
 import { NavLink } from "react-router-dom";
@@ -136,12 +134,8 @@ import {
 const Sidebar = ({ open, closeSidebar }) => {
   return (
     <aside className={`sidebar ${open ? "show" : ""}`}>
-
       {/* Mobile Close Button */}
-      <button
-        className="close-sidebar"
-        onClick={closeSidebar}
-      >
+      <button className="close-sidebar" onClick={closeSidebar}>
         <FaTimes />
       </button>
 
@@ -159,7 +153,6 @@ const Sidebar = ({ open, closeSidebar }) => {
 
       {/* Menu */}
       <ul className="sidebar-menu">
-
         <li>
           <NavLink
             to="/desh"
@@ -213,7 +206,7 @@ const Sidebar = ({ open, closeSidebar }) => {
           </NavLink>
         </li>
 
-        <li>
+        {/* <li>
           <NavLink
             to="/notifications"
             className={({ isActive }) =>
@@ -224,7 +217,7 @@ const Sidebar = ({ open, closeSidebar }) => {
             <FaRegBell />
             <span>Notifications</span>
           </NavLink>
-        </li>
+        </li> */}
 
         <li>
           <NavLink
@@ -238,12 +231,10 @@ const Sidebar = ({ open, closeSidebar }) => {
             <span>Settings</span>
           </NavLink>
         </li>
-
       </ul>
 
       {/* Bottom */}
       <div className="sidebar-bottom">
-
         <button className="share-btn">
           <FaPlus />
           <span>Share a New Skill</span>
@@ -260,9 +251,7 @@ const Sidebar = ({ open, closeSidebar }) => {
             <span>Logout</span>
           </NavLink>
         </button>
-
       </div>
-
     </aside>
   );
 };
