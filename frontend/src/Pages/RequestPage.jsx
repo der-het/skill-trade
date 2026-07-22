@@ -1,96 +1,184 @@
 import { useState, useEffect } from "react";
 import { getCurrentUser } from "../API/auth.api";
 import "./RequestPage.css";
+import {
+  getReceivedRequests,
+  getSentRequests,
+  acceptSkillRequest,
+  rejectSkillRequest,
+  cancelSkillRequest,
+  getContactDetails,
+  completeSkillExchange,
+} from "../API/request.api";
 
-import requestsData from "../data/requests";
-import RequestCard from "../req-com/RequestCard";
+import { toast } from "react-toastify";
 import Sidebar from "../dash-com/Sidebar";
 import Topbar from "../dash-com/Topbar";
+import RequestCard from "../req-com/RequestCard";
 import Footer1 from "../Layout/Footer1";
 
 const RequestPage = () => {
   const [profile, setProfile] = useState(null);
-  const [requests, setRequests] = useState(requestsData);
+  const [requests, setRequests] = useState([]);
+  const [requestType, setRequestType] = useState("received");
   const [activeTab, setActiveTab] = useState("pending");
   const [search, setSearch] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const handleAccept = (id) => {
-    setRequests((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, status: "accepted" } : item,
-      ),
-    );
+  const fetchRequests = async () => {
+    try {
+      const response =
+        requestType === "received"
+          ? await getReceivedRequests()
+          : await getSentRequests();
+
+      console.log("Request Type:", requestType);
+      console.log("Requests:", response.data.data);
+      setRequests(response.data.data);
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to load requests.");
+    }
   };
-  const handleReject = (id) => {
-    setRequests((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, status: "rejected" } : item,
-      ),
-    );
+
+  const handleAccept = async (id) => {
+    try {
+      await acceptSkillRequest(id);
+
+      toast.success("Request Accepted");
+
+      fetchRequests();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed");
+    }
   };
 
-  const filteredRequests = requests.filter((item) => {
-    const matchesStatus = item.status === activeTab;
+  const handleReject = async (id) => {
+    try {
+      await rejectSkillRequest(id);
 
-    const matchesSearch =
-      item.name.toLowerCase().includes(search.toLowerCase()) ||
-      item.city.toLowerCase().includes(search.toLowerCase()) ||
-      item.teaching.join(" ").toLowerCase().includes(search.toLowerCase()) ||
-      item.learning.join(" ").toLowerCase().includes(search.toLowerCase());
+      toast.success("Request Rejected");
 
-    return matchesStatus && matchesSearch;
-  });
+      fetchRequests();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed");
+    }
+  };
+  const handleWhatsapp = async (id) => {
+    try {
+      const response = await getContactDetails(id);
+
+      const whatsappLink = response.data.data.whatsappLink;
+
+      window.open(whatsappLink, "_blank");
+    } catch (error) {
+      console.error(error);
+
+      toast.error(error.response?.data?.message || "Unable to open WhatsApp.");
+    }
+  };
+
+  const handleCancel = async (id) => {
+    try {
+      await cancelSkillRequest(id);
+
+      toast.success("Request Cancelled");
+
+      fetchRequests();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Failed");
+    }
+  };
+
+  const handleComplete = async (id) => {
+    try {
+      await completeSkillExchange(id);
+
+      toast.success("Skill Exchange Completed 🎉");
+
+      fetchRequests();
+    } catch (error) {
+      console.error(error);
+
+      toast.error(
+        error.response?.data?.message || "Failed to complete skill exchange.",
+      );
+    }
+  };
 
   useEffect(() => {
     const fetchProfile = async () => {
       try {
         const response = await getCurrentUser();
         setProfile(response.data.user);
-        console.log("Profile API:", response.data);
       } catch (error) {
         console.error(error);
       }
     };
+
     fetchProfile();
-  }, []);
+    fetchRequests();
+  }, [requestType]);
+
+  const filteredRequests = requests.filter((item) => {
+    const user =
+      requestType === "received" ? item.sender || {} : item.receiver || {};
+    console.log("Request Type:", requestType);
+
+    console.log("User:", user);
+    const matchesStatus = item.status.toLowerCase() === activeTab.toLowerCase();
+
+    const matchesSearch =
+      (user.fullName || "").toLowerCase().includes(search.toLowerCase()) ||
+      (user.city || "").toLowerCase().includes(search.toLowerCase()) ||
+      (item.teachSkill || "").toLowerCase().includes(search.toLowerCase()) ||
+      (item.learnSkill || "").toLowerCase().includes(search.toLowerCase());
+
+    return matchesStatus && matchesSearch;
+  });
 
   return (
     <div className="dashboard-layout1">
-      {/* Sidebar */}
       <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
 
-      {/* Main Content */}
       <div className="dashboard-content1">
-        {/* Topbar */}
-        <Topbar openSidebar={() => setSidebarOpen(true)} profile={profile} />
+        <Topbar
+          openSidebar={() => setSidebarOpen(true)}
+          profile={profile}
+          showSearch={false}
+        />
 
-        {/* Request Page */}
         <div className="request-page">
-          {/* Header */}
           <div className="request-header">
             <div>
               <h2>Skill Requests</h2>
+
               <p>Manage all learning requests received from other users.</p>
             </div>
+          </div>
+          <div className="request-type-tabs">
+            <button
+              className={requestType === "received" ? "active" : ""}
+              onClick={() => setRequestType("received")}
+            >
+              📥 Received
+            </button>
 
-            <input
-              type="text"
-              placeholder="Search by name, city or skill..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="request-search"
-            />
+            <button
+              className={requestType === "sent" ? "active" : ""}
+              onClick={() => setRequestType("sent")}
+            >
+              📤 Sent
+            </button>
           </div>
 
-          {/* Tabs */}
           <div className="request-tabs">
             <button
               className={activeTab === "pending" ? "active" : ""}
               onClick={() => setActiveTab("pending")}
             >
               Pending (
-              {requests.filter((item) => item.status === "pending").length})
+              {requests.filter((item) => item.status === "Pending").length})
             </button>
 
             <button
@@ -98,7 +186,7 @@ const RequestPage = () => {
               onClick={() => setActiveTab("accepted")}
             >
               Accepted (
-              {requests.filter((item) => item.status === "accepted").length})
+              {requests.filter((item) => item.status === "Accepted").length})
             </button>
 
             <button
@@ -106,19 +194,22 @@ const RequestPage = () => {
               onClick={() => setActiveTab("rejected")}
             >
               Rejected (
-              {requests.filter((item) => item.status === "rejected").length})
+              {requests.filter((item) => item.status === "Rejected").length})
             </button>
           </div>
 
-          {/* Cards */}
           <div className="request-grid">
             {filteredRequests.length > 0 ? (
               filteredRequests.map((request) => (
                 <RequestCard
-                  key={request.id}
+                  key={request._id}
                   request={request}
+                  requestType={requestType}
                   onAccept={handleAccept}
                   onReject={handleReject}
+                  onWhatsapp={handleWhatsapp}
+                  onCancel={handleCancel}
+                  onComplete={handleComplete}
                 />
               ))
             ) : (
@@ -138,7 +229,6 @@ const RequestPage = () => {
           </div>
         </div>
 
-        {/* Footer */}
         <Footer1 />
       </div>
     </div>

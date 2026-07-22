@@ -5,7 +5,8 @@ import { searchUsers } from "../API/auth.api";
 import defaultProfile from "../../public/user-account.svg";
 import "./Dashboard.css";
 import SearchOverlay from "../dash-com/SearchOverlay";
-// import { FaBookOpen, FaUsers, FaGraduationCap, FaBars } from "react-icons/fa";
+import { getDashboardStatistics } from "../API/dashboard.api";
+
 import Sidebar from "../dash-com/Sidebar";
 import Topbar from "../dash-com/Topbar";
 import MentorCard from "../dash-com/MentorCard";
@@ -19,6 +20,12 @@ const Dashboard = () => {
   const [searchUsersList, setSearchUsersList] = useState([]);
   const [profile, setProfile] = useState(null);
   const [users, setUsers] = useState([]);
+  const [stats, setStats] = useState({
+    favorites: 0,
+    sentRequests: 0,
+    receivedRequests: 0,
+    completedExchanges: 0,
+  });
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -45,6 +52,19 @@ const Dashboard = () => {
     };
 
     fetchUsers();
+  }, []);
+  useEffect(() => {
+    const fetchDashboardStats = async () => {
+      try {
+        const response = await getDashboardStatistics();
+
+        setStats(response.data.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchDashboardStats();
   }, []);
 
   const handleSearch = async (value) => {
@@ -94,6 +114,32 @@ const Dashboard = () => {
             <div>
               <h1>Welcome Back 👋</h1>
               <p>Continue learning and improve your skills today.</p>
+            </div>
+          </div>
+
+          <div className="stats-grid">
+            <div className="stat-card">
+              <span>❤️</span>
+              <h3>{stats.favorites}</h3>
+              <p>Favorites</p>
+            </div>
+
+            <div className="stat-card">
+              <span>📤</span>
+              <h3>{stats.sentRequests}</h3>
+              <p>Sent</p>
+            </div>
+
+            <div className="stat-card">
+              <span>📥</span>
+              <h3>{stats.receivedRequests}</h3>
+              <p>Received</p>
+            </div>
+
+            <div className="stat-card">
+              <span>⭐</span>
+              <h3>{stats.completedExchanges}</h3>
+              <p>Completed</p>
             </div>
           </div>
 

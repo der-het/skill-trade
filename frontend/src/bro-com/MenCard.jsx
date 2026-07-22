@@ -1,192 +1,17 @@
-// import React from "react";
-// import "./MenCard.css";
-
-// import {
-//   FaTimes,
-//   FaHeart,
-//   FaBookmark,
-//   FaMapMarkerAlt,
-//   FaCheckCircle,
-// } from "react-icons/fa";
-
-// const MenCard = ({
-//   mentor,
-//   onSkip,
-//   onApprove,
-//   onSave,
-// }) => {
-//   return (
-//     <div className="mentor-card">
-
-//       {/* ================= IMAGE ================= */}
-
-//       <div className="mentor-image">
-
-//         <img
-//           src={mentor.image}
-//           alt={mentor.name}
-//         />
-
-//         {/* Dark Gradient */}
-
-//         <div className="mentor-overlay1">
-
-//           {/* Left */}
-
-//           <div className="mentor-details1">
-
-//             <h2>
-
-//               {mentor.name}
-
-//               <FaCheckCircle className="verify-icon"/>
-
-//             </h2>
-
-//             <p>
-
-//               <FaMapMarkerAlt />
-
-//               {mentor.city}
-
-//               <span className="dot">•</span>
-
-//               {mentor.level}
-
-//             </p>
-
-//           </div>
-
-//           {/* Match Badge */}
-
-//           <div className="match-badge1">
-
-//             <span>MATCH</span>
-
-//             <h3>{mentor.match}%</h3>
-
-//           </div>
-
-//         </div>
-
-//       </div>
-
-//       {/* ================= BODY ================= */}
-
-//       <div className="mentor-body">
-
-//         {/* Teaching */}
-
-//         <div className="skill-wrapper1">
-
-//           <div className="skill-column1">
-
-//             <h4>TEACHING</h4>
-
-//             <div className="skill-tags1">
-
-//               {mentor.teaching.map((item, index) => (
-
-//                 <span key={index}>
-//                   {item}
-//                 </span>
-
-//               ))}
-
-//             </div>
-
-//           </div>
-
-//           {/* Learning */}
-
-//           <div className="skill-column">
-
-//             <h4 className="name1">LEARNING</h4>
-
-//             <div className="skill-tags1">
-
-//               {mentor.learning.map((item, index) => (
-
-//                 <span key={index}>
-//                   {item}
-//                 </span>
-
-//               ))}
-
-//             </div>
-
-//           </div>
-
-//         </div>
-
-//                 {/* ================= ACTION BUTTONS ================= */}
-
-//         <div className="mentor-actions">
-
-//           <button
-//             className="skip-btn"
-//             onClick={onSkip}
-//             title="Skip"
-//           >
-//             <FaTimes />
-//           </button>
-
-//           <button
-//             className="save-btn"
-//             onClick={onSave}
-//             title="Save"
-//           >
-//             <FaBookmark />
-//           </button>
-
-//           <button
-//             className="like-btn"
-//             onClick={onApprove}
-//             title="Add to Favorites"
-//           >
-//             <FaHeart />
-//           </button>
-
-//         </div>
-
-//       </div>
-
-//       {/* ================= BOTTOM TEXT ================= */}
-
-//       <p className="mentor-footer">
-//         Swipe right to  a Favorites , left to skip
-//       </p>
-
-//     </div>
-//   );
-// };
-
-// export default MenCard;
-
-import React from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import "./MenCard.css";
 
 import {
   FaTimes,
   FaHeart,
-  FaBookmark,
   FaMapMarkerAlt,
   FaCheckCircle,
 } from "react-icons/fa";
 
-const MenCard = ({
-  mentor,
-  onSkip,
-  onApprove,
-  onSave,
-  onSwipeRight,
-  onSwipeLeft,
-}) => {
+const MenCard = ({ mentor, onSkip, onApprove, onSwipeRight, onSwipeLeft }) => {
   const x = useMotionValue(0);
 
   const rotate = useTransform(x, [-250, 250], [-18, 18]);
-
   const opacity = useTransform(x, [-250, 0, 250], [0.5, 1, 0.5]);
 
   const handleDragEnd = (event, info) => {
@@ -220,26 +45,36 @@ const MenCard = ({
       {/* IMAGE */}
 
       <div className="mentor-image">
-        <img src={mentor.image} alt={mentor.name} />
+        <img
+          src={
+            mentor.profileImage
+              ? `http://localhost:5000/${mentor.profileImage.replace(
+                  /\\/g,
+                  "/",
+                )}`
+              : "/user-account.svg"
+          }
+          alt={mentor.fullName}
+        />
 
         <div className="mentor-overlay1">
           <div className="mentor-details1">
             <h2>
-              {mentor.name}
+              {mentor.fullName}
               <FaCheckCircle className="verify-icon" />
             </h2>
 
             <p>
               <FaMapMarkerAlt />
-              {mentor.city}
-              <span className="dot">•</span>
-              {mentor.level}
+              {mentor.city || "Unknown"}
+              <span className="dot"> • </span>
+              {mentor.experienceLevel || "Beginner"}
             </p>
           </div>
 
           <div className="match-badge1">
             <span>MATCH</span>
-            <h3>{mentor.match}%</h3>
+            <h3>100%</h3>
           </div>
         </div>
       </div>
@@ -248,45 +83,50 @@ const MenCard = ({
 
       <div className="mentor-body">
         <div className="skill-wrapper1">
+          {/* Teaching */}
           <div className="skill-column1">
             <h4>TEACHING</h4>
 
             <div className="skill-tags1">
-              {mentor.teaching.map((item, index) => (
+              {(mentor.teachSkills || []).map((item, index) => (
                 <span key={index}>{item}</span>
               ))}
             </div>
           </div>
 
+          {/* Learning */}
           <div className="skill-column">
             <h4>LEARNING</h4>
 
             <div className="skill-tags1">
-              {mentor.learning.map((item, index) => (
+              {(mentor.learnSkills || []).map((item, index) => (
                 <span key={index}>{item}</span>
               ))}
             </div>
           </div>
         </div>
 
+        {/* BIO */}
+
+        <p
+          style={{
+            marginTop: "15px",
+            color: "#666",
+            fontSize: "14px",
+            textAlign: "center",
+          }}
+        >
+          {mentor.bio || "No bio available."}
+        </p>
+
         {/* BUTTONS */}
 
         <div className="mentor-actions">
-          <button
-            className="skip-btn"
-            onClick={onSkip}
-            title="Skip"
-          >
+          <button className="skip-btn" onClick={onSkip} title="Skip">
             <FaTimes />
           </button>
 
-          
-
-          <button
-            className="like-btn"
-            onClick={onApprove}
-            title="Approve"
-          >
+          <button className="like-btn" onClick={onApprove} title="Approve">
             <FaHeart />
           </button>
         </div>
@@ -298,4 +138,5 @@ const MenCard = ({
     </motion.div>
   );
 };
+
 export default MenCard;

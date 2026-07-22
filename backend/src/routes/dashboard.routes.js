@@ -6,6 +6,6 @@ const {
   getDashboardStatistics,
 } = require("../controllers/dashboard.controller");
 
-router.get("/", verifyToken, getDashboardStatistics);
+router.get("/stats", verifyToken, getDashboardStatistics);
 
 module.exports = router;
