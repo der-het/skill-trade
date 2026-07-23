@@ -1,0 +1,125 @@
+.users-layout {
+  display: flex;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.users-main {
+  flex: 1;
+  margin-left: 270px;
+  display: flex;
+  flex-direction: column;
+}
+
+.users-container {
+  padding: 25px 30px 30px;
+}
+
+/* Header */
+
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.users-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.users-header p {
+  color: #777;
+  font-size: 15px;
+}
+
+.users-header-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-outline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 22px;
+
+  border: none;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: #a2239c;
+  color: white;
+  box-shadow: 0 10px 20px rgba(162, 35, 156, 0.18);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: white;
+  border: 1px solid #ddd;
+  color: #444;
+}
+
+.btn-outline:hover {
+  background: #f5f5f5;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .users-main {
+    margin-left: 0;
+  }
+
+  .users-container {
+    padding: 24px 20px 20px;
+  }
+
+  .users-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .users-header-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .users-header h1 {
+    font-size: 26px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .users-header-buttons {
+    flex-direction: column;
+  }
+}

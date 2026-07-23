@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
-import { getUserProfile } from "../API/auth.api";
+import { getUserProfile, getCurrentUser } from "../API/auth.api";
+import { sendSkillRequest } from "../API/request.api";
+import { toast } from "react-toastify";
 
 import "./UserProfile.css";
 
@@ -9,9 +11,72 @@ export default function UserProfile() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [requestSent, setRequestSent] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
+
+  const fetchCurrentUser = async () => {
+    try {
+      const response = await getCurrentUser();
+
+      console.log("Current User:", response.data.user);
+
+      setCurrentUser(response.data.user);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const handleSendRequest = async () => {
+    try {
+      const fetchCurrentUser = async () => {
+        try {
+          const response = await getCurrentUser();
+
+          console.log("Current User:", response.data.user);
+          toast.success("🎉 Skill request sent!");
+          setCurrentUser(response.data.user);
+        } catch (error) {
+          console.log(error);
+        }
+      };
+      if (!currentUser) {
+        toast.error("Current user not loaded.");
+        return;
+      }
+
+      if (!currentUser.teachSkills.length) {
+        toast.error("Please add at least one teaching skill.");
+        return;
+      }
+
+      if (!currentUser.learnSkills.length) {
+        toast.error("Please add at least one learning skill.");
+        return;
+      }
+
+      setSending(true);
+
+      await sendSkillRequest({
+        receiverId: user._id,
+        teachSkill: currentUser.teachSkills[0],
+        learnSkill: currentUser.learnSkills[0],
+        message: "",
+      });
+
+      setRequestSent(true);
+      toast.success("Skill request sent successfully.");
+    } catch (error) {
+      console.log(error.response?.data);
+
+      toast.error(error.response?.data?.message || "Failed to send request.");
+    } finally {
+      setSending(false);
+    }
+  };
 
   useEffect(() => {
     fetchUser();
+    fetchCurrentUser();
   }, []);
 
   const fetchUser = async () => {
@@ -57,7 +122,17 @@ export default function UserProfile() {
           </div>
         </div>
 
-        <button className="message-btn">Send Message</button>
+        <button
+          className="message-btn"
+          onClick={handleSendRequest}
+          disabled={sending || requestSent}
+        >
+          {sending
+            ? "Sending..."
+            : requestSent
+              ? "Request Sent"
+              : "Send Skill Request"}
+        </button>
       </div>
 
       {/* Main */}

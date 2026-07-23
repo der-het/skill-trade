@@ -41,3 +41,11 @@ export const updateSettingsProfile = (formData) => {
 export const changePassword = (data) => {
   return api.patch("/auth/change-password", data);
 };
+
+export const addTeachSkill = (skill) => {
+  return api.post("/profile/teach-skill", { skill });
+};
+
+export const deleteAccount = () => {
+  return api.delete("/profile");
+};

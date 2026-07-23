@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import LandingPage from "../Pages/LandingPage";
-
+import AdminRoute from "./AdminRoute";
 import Register from "../Pages/Register";
 import ChooseRole from "../Regi-com/ChooseRole";
 import LearnSkill from "../Regi-com/LearnSkill";
@@ -15,8 +15,8 @@ import RequestPage from "../Pages/RequestPage";
 import Favorites from "../Pages/Favorites";
 import Notification from "../Pages/Notification";
 import Settings from "../Pages/Settings";
-import ADashbord from "../addmin pages/pages-a/ADashbord";
-import Users from "../addmin pages/pages-a/Users";
+import ADashbord from "../addmin-pages/pages-a/ADashbord";
+import Users from "../addmin-pages/pages-a/Users";
 
 const AppRoutes = () => {
   return (
@@ -39,9 +39,23 @@ const AppRoutes = () => {
       <Route path="/favorites" element={<Favorites />} />
       <Route path="/notifications" element={<Notification />} />
       <Route path="/settings" element={<Settings />} />
-      <Route path="/ADesh" element={<ADashbord />} />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <AdminRoute>
+            <ADashbord />
+          </AdminRoute>
+        }
+      />
 
-      <Route path="/user" element={<Users />} />
+      <Route
+        path="/admin/users"
+        element={
+          <AdminRoute>
+            <Users />
+          </AdminRoute>
+        }
+      />
     </Routes>
   );
 };

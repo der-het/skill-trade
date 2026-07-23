@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { loginUser } from "../API/auth.api";
@@ -58,7 +58,11 @@ export default function Login() {
       });
 
       setTimeout(() => {
-        navigate("/desh");
+        if (response.data.user.role === "admin") {
+          navigate("/admin/dashboard");
+        } else {
+          navigate("/desh");
+        }
       }, 1200);
     } catch (error) {
       console.error(error);

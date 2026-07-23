@@ -137,6 +137,7 @@
 .actions1 {
   display: flex;
   gap: 8px;
+  margin: auto;
 }
 
 .actions1 button {

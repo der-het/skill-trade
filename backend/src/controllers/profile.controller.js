@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const fs = require("fs/promises");
 const path = require("path");
 const { Await } = require("react-router-dom");
+const SkillRequest = require("../model/SkillRequest");
 const dotenv = require("dotenv").config();
 
 const updateProfile = async (req, res) => {
@@ -327,6 +328,55 @@ const updateSettingsProfile = async (req, res) => {
   }
 };
 
+const addTeachSkill = async (req, res) => {
+  try {
+    const { skill } = req.body;
+
+    if (!skill || !skill.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Skill is required",
+      });
+    }
+
+    const user = await User.findById(req.user.userId);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    const formattedSkill = skill.trim().toLowerCase();
+
+    // Prevent duplicate skills
+    if (user.teachSkills.includes(formattedSkill)) {
+      return res.status(400).json({
+        success: false,
+        message: "Skill already exists",
+      });
+    }
+
+    user.teachSkills.push(formattedSkill);
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Skill added successfully",
+      teachSkills: user.teachSkills,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
 module.exports = {
   updateProfile,
   updateTeachSkills,
@@ -335,4 +385,5 @@ module.exports = {
   completeOnboarding,
   deleteOwnAccount,
   updateSettingsProfile,
+  addTeachSkill,
 };
