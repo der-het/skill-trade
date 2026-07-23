@@ -4,7 +4,7 @@ const SkillRequest = require("../model/SkillRequest");
 const getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select(
-      "_id fullName email phone city role onboardingCompleted experienceLevel createdAt",
+      "_id fullName email phone city role onboardingCompleted experienceLevel createdAt profileImage",
     );
 
     return res.status(200).json({
@@ -19,6 +19,66 @@ const getAllUsers = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Internal Server Error",
+    });
+  }
+};
+
+const getAllUsersByCat = async (req, res) => {
+  try {
+    const { search, role, experienceLevel, onboardingCompleted, city } =
+      req.query;
+
+    const filter = {};
+
+    // Search
+    if (search) {
+      filter.$or = [
+        { fullName: { $regex: search, $options: "i" } },
+        { email: { $regex: search, $options: "i" } },
+        { phone: { $regex: search, $options: "i" } },
+      ];
+    }
+
+    // Role
+    if (role) {
+      filter.role = role;
+    }
+
+    // Experience
+    if (experienceLevel) {
+      filter.experienceLevel = experienceLevel;
+    }
+
+    // Onboarding
+    if (onboardingCompleted !== undefined) {
+      filter.onboardingCompleted = onboardingCompleted === "true";
+    }
+
+    // City
+    if (city) {
+      filter.city = {
+        $regex: city,
+        $options: "i",
+      };
+    }
+
+    const users = await User.find(filter)
+      .select(
+        "_id fullName email phone city role experienceLevel onboardingCompleted profileImage createdAt",
+      )
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      count: users.length,
+      data: users,
+    });
+  } catch (error) {
+    console.error("Get Users Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch users.",
     });
   }
 };
@@ -143,4 +203,5 @@ module.exports = {
   getAllUsers,
   deleteUser,
   getDashboardStatistics,
+  getAllUsersByCat,
 };

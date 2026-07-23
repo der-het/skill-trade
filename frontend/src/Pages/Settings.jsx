@@ -1,95 +1,5 @@
-// import { useState, useEffect } from "react";
-// import { getCurrentUser } from "../API/auth.api";
-// import "./Settings.css";
-// import Sidebar from "../dash-com/Sidebar";
-// import Topbar from "../dash-com/Topbar";
-// import Footer1 from "../Layout/Footer1";
-
-// import EditProfile from "../settings/EditProfile";
-// import Security from "../settings/Security";
-// // import Privacy from "../settings/Privacy";
-// // import NotificationSettings from "../settings/NotificationSettings";
-// import DeleteAccount from "../settings/DeleteAccount";
-
-// import { FaUser, FaLock, FaShieldAlt, FaBell } from "react-icons/fa";
-
-// const Settings = () => {
-//   const [activeTab, setActiveTab] = useState("profile");
-
-//   // Shared profile state
-//   const [profile, setProfile] = useState("");
-
-//   useEffect(() => {
-//     const fetchProfile = async () => {
-//       try {
-//         const response = await getCurrentUser();
-//         setProfile(response.data.user);
-//         console.log("Profile API:", response.data);
-//       } catch (error) {
-//         console.error(error);
-//       }
-//     };
-//     fetchProfile();
-//   }, []);
-
-//   return (
-//     <div className="dashboard-layout6">
-//       <Sidebar />
-
-//       <div className="dashboard-main6">
-//         {/* Pass profile to Topbar */}
-//         <Topbar profile={profile} />
-
-//         <div className="settings-page6">
-//           <div className="settings-header6">
-//             <h1>Settings</h1>
-
-//             <p>Manage your account settings and preferences.</p>
-//           </div>
-
-//           <div className="settings-wrapper6">
-//             {/* Left Sidebar */}
-
-//             <div className="settings-sidebar6">
-//               <button
-//                 className={activeTab === "profile" ? "active" : ""}
-//                 onClick={() => setActiveTab("profile")}
-//               >
-//                 <FaUser />
-//                 Edit Profile
-//               </button>
-
-//               <button
-//                 className={activeTab === "security" ? "active" : ""}
-//                 onClick={() => setActiveTab("security")}
-//               >
-//                 <FaLock />
-//                 Security
-//               </button>
-
-//             {/* Right Content */}
-
-//             <div className="settings-content6">
-//               {activeTab === "profile" && (
-//                 <EditProfile profile={profile} setProfile={setProfile} />
-//               )}
-
-//               {activeTab === "security" && <Security />}
-
-//               <DeleteAccount />
-//             </div>
-//           </div>
-//         </div>
-
-//         <Footer1 />
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Settings;
-
 import { useState, useEffect } from "react";
+import ShareSkillModal from "../dash-com/ShareSkillModal";
 import { getCurrentUser } from "../API/auth.api";
 import "./Settings.css";
 
@@ -105,8 +15,9 @@ import { FaUser, FaLock, FaTrash } from "react-icons/fa";
 
 const Settings = () => {
   const [activeTab, setActiveTab] = useState("profile");
-
   const [profile, setProfile] = useState(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -126,7 +37,11 @@ const Settings = () => {
 
   return (
     <div className="dashboard-layout6">
-      <Sidebar />
+      <Sidebar
+        open={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+        openShareSkillModal={() => setIsShareSkillOpen(true)}
+      />
 
       <div className="dashboard-main6">
         <Topbar profile={profile} />
@@ -185,6 +100,10 @@ const Settings = () => {
         </div>
 
         <Footer1 />
+        <ShareSkillModal
+          open={isShareSkillOpen}
+          onClose={() => setIsShareSkillOpen(false)}
+        />
       </div>
     </div>
   );

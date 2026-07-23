@@ -2,7 +2,7 @@ import { useState } from "react";
 import { updateTeachSkills } from "../API/profile.api";
 import { useNavigate } from "react-router-dom";
 import ProgressHeader from "./ProgressHeader";
-import { FaArrowLeft, FaArrowRight, FaCheck, FaCube } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight, FaCube } from "react-icons/fa";
 import "./TeachSkill.css";
 
 export default function TeachSkill() {
@@ -17,10 +17,20 @@ export default function TeachSkill() {
     if (e.key === "Enter" && input.trim()) {
       e.preventDefault();
 
-      if (!skills.includes(input.trim())) {
-        setSkills([...skills, input.trim()]);
-      }
+      const newSkills = input
+        .split(",")
+        .map((skill) => skill.trim())
+        .filter((skill) => skill !== "");
 
+      const updatedSkills = [...skills];
+
+      newSkills.forEach((skill) => {
+        if (!updatedSkills.includes(skill)) {
+          updatedSkills.push(skill);
+        }
+      });
+
+      setSkills(updatedSkills);
       setInput("");
     }
   };

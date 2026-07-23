@@ -17,7 +17,6 @@ function ASidebar() {
 
   return (
     <aside className="sidebar">
-
       {/* Logo */}
       <div className="sidebar__brand">
         <h2>SkillThread</h2>
@@ -26,67 +25,28 @@ function ASidebar() {
 
       {/* Menu */}
       <nav className="sidebar__nav">
-
-        <NavLink
-          to="/ADesh"
-          className={activeClass}
-        >
+        <NavLink to="/admin/dashboard" className={activeClass}>
           <FaTachometerAlt />
           <span>Dashboard</span>
         </NavLink>
 
-        <NavLink
-          to="/user"
-          className={activeClass}
-        >
+        <NavLink to="/admin/users" className={activeClass}>
           <FaUsers />
           <span>Users</span>
         </NavLink>
-
-        <NavLink
-          to="/askills"
-          className={activeClass}
-        >
-          <FaBrain />
-          <span>Skills</span>
-        </NavLink>
-
-        <NavLink
-          to="/analytics"
-          className={activeClass}
-        >
-          <FaChartBar />
-          <span>Analytics</span>
-        </NavLink>
-
-        <NavLink
-          to="/aset"
-          className={activeClass}
-        >
-          <FaCog />
-          <span>Settings</span>
-        </NavLink>
-
       </nav>
 
       {/* Footer */}
       <div className="sidebar__footer">
-
         <div className="sidebar__profile">
-          <h4>Admin</h4>
-          <p>Master Admin</p>
+          <h3>Admin</h3>
         </div>
 
-        <NavLink
-          to="/"
-          className="sidebar__logout"
-        >
+        <NavLink to="/" className="sidebar__logout">
           <FaSignOutAlt />
           <span>Logout</span>
         </NavLink>
-
       </div>
-
     </aside>
   );
 }

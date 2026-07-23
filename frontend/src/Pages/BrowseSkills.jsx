@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { getCurrentUser } from "../API/auth.api";
 import { searchUsers } from "../API/auth.api";
 import SearchOverlay from "../dash-com/SearchOverlay";
+import { addFavoriteUser } from "../API/favorite.api";
+import ShareSkillModal from "../dash-com/ShareSkillModal";
 import "./BrowseSkills.css";
 import { getAllUsers } from "../API/user.api";
 import Sidebar from "../dash-com/Sidebar";
@@ -16,6 +18,7 @@ const BrowseSkills = () => {
   const [profile, setProfile] = useState(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
   const [searchUsersList, setSearchUsersList] = useState([]);
 
   const handleSearch = async (value) => {
@@ -73,17 +76,15 @@ const BrowseSkills = () => {
     try {
       const currentMentor = mentorList[0];
 
-      await sendSkillRequest({
-        receiverId: currentMentor._id,
-        teachSkill: profile.teachSkills[0],
-        learnSkill: currentMentor.teachSkills[0],
-      });
+      if (!currentMentor) {
+        return;
+      }
 
-      toast.success("Skill request sent successfully! 🎉");
+      await addFavoriteUser(currentMentor._id);
 
-      nextCard();
+      toast.success("Added to favorites ❤️");
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to send request.");
+      toast.error(error.response?.data?.message || "Failed to add favorite.");
     }
   };
 
@@ -114,7 +115,11 @@ const BrowseSkills = () => {
 
   return (
     <div className="dashboard3">
-      <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
+      <Sidebar
+        open={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+        openShareSkillModal={() => setIsShareSkillOpen(true)}
+      />
 
       <div className="dashboard-main2">
         {/* Top Navbar */}
@@ -163,6 +168,10 @@ const BrowseSkills = () => {
           setSearch("");
           setSearchUsersList([]);
         }}
+      />
+      <ShareSkillModal
+        open={isShareSkillOpen}
+        onClose={() => setIsShareSkillOpen(false)}
       />
     </div>
   );

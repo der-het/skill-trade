@@ -4,6 +4,7 @@ import { getBrowseUsers } from "../API/auth.api";
 import { searchUsers } from "../API/auth.api";
 import defaultProfile from "../../public/user-account.svg";
 import "./Dashboard.css";
+import ShareSkillModal from "../dash-com/ShareSkillModal";
 import SearchOverlay from "../dash-com/SearchOverlay";
 import { getDashboardStatistics } from "../API/dashboard.api";
 
@@ -19,6 +20,7 @@ const Dashboard = () => {
   const [search, setSearch] = useState("");
   const [searchUsersList, setSearchUsersList] = useState([]);
   const [profile, setProfile] = useState(null);
+  const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
   const [users, setUsers] = useState([]);
   const [stats, setStats] = useState({
     favorites: 0,
@@ -88,7 +90,11 @@ const Dashboard = () => {
       {/* Mobile Menu Button */}
 
       {/* Sidebar */}
-      <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
+      <Sidebar
+        open={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+        openShareSkillModal={() => setIsShareSkillOpen(true)}
+      />
 
       {/* Overlay */}
       {sidebarOpen && (
@@ -180,6 +186,10 @@ const Dashboard = () => {
                 setSearch("");
                 setSearchUsersList([]);
               }}
+            />
+            <ShareSkillModal
+              open={isShareSkillOpen}
+              onClose={() => setIsShareSkillOpen(false)}
             />
           </div>
         </div>

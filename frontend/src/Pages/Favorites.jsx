@@ -1,38 +1,59 @@
 import { useState, useEffect } from "react";
 import { getCurrentUser } from "../API/auth.api";
+import { getFavoriteUsers } from "../API/favorite.api";
+import ShareSkillModal from "../dash-com/ShareSkillModal";
 import { useNavigate } from "react-router-dom";
 import { FaUserPlus } from "react-icons/fa";
 
 import Sidebar from "../dash-com/Sidebar";
 import Topbar from "../dash-com/Topbar";
+import FavoriteCard from "../fav-com/FavoriteCard";
+import Footer1 from "../Layout/Footer1";
 
 import "./Favorites.css";
-import Footer1 from "../Layout/Footer1";
 
 const Favorites = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profile, setProfile] = useState(null);
+  const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
+  const [favorites, setFavorites] = useState([]);
+
+  const navigate = useNavigate();
+
   useEffect(() => {
-    const fetchProfile = async () => {
+    const fetchData = async () => {
       try {
-        const response = await getCurrentUser();
-        setProfile(response.data.user);
-        console.log("Profile API:", response.data);
+        // Logged in user
+        const profileResponse = await getCurrentUser();
+        setProfile(profileResponse.data.user);
+
+        // Favorite users
+        const favoriteResponse = await getFavoriteUsers();
+        setFavorites(favoriteResponse.data.data);
+
+        console.log("Favorite Users:", favoriteResponse.data.data);
       } catch (error) {
         console.error(error);
       }
     };
-    fetchProfile();
-  }, []);
 
-  const navigate = useNavigate();
+    fetchData();
+  }, []);
 
   return (
     <div className="dashboard-container4">
-      <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
+      <Sidebar
+        open={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+        openShareSkillModal={() => setIsShareSkillOpen(true)}
+      />
 
       <div className="dashboard-main4">
-        <Topbar openSidebar={() => setSidebarOpen(true)} profile={profile} />
+        <Topbar
+          openSidebar={() => setSidebarOpen(true)}
+          profile={profile}
+          showSearch={false}
+        />
 
         <div className="favorites-page4">
           <div className="favorites-header4">
@@ -41,25 +62,36 @@ const Favorites = () => {
           </div>
 
           <div className="favorites-grid4">
-            <div
-              className="find-mentor-card4"
-              onClick={() => navigate("/browser")}
-            >
-              <div className="find-icon4">
-                <FaUserPlus />
+            {favorites.length === 0 ? (
+              <div
+                className="find-mentor-card4"
+                onClick={() => navigate("/browser")}
+              >
+                <div className="find-icon4">
+                  <FaUserPlus />
+                </div>
+
+                <h2>Add Your Favorite Mentors</h2>
+
+                <p>
+                  Keep exploring new skills and
+                  <br />
+                  experts to save here.
+                </p>
               </div>
-
-              <h2>Add Your Favrorite Mentors</h2>
-
-              <p>
-                Keep exploring new skills and
-                <br />
-                experts to save here.
-              </p>
-            </div>
+            ) : (
+              favorites.map((user) => (
+                <FavoriteCard key={user._id} user={user} />
+              ))
+            )}
           </div>
         </div>
+
         <Footer1 />
+        <ShareSkillModal
+          open={isShareSkillOpen}
+          onClose={() => setIsShareSkillOpen(false)}
+        />
       </div>
     </div>
   );

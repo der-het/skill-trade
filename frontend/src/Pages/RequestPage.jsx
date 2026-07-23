@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getCurrentUser } from "../API/auth.api";
 import "./RequestPage.css";
+import ShareSkillModal from "../dash-com/ShareSkillModal";
 import {
   getReceivedRequests,
   getSentRequests,
@@ -23,6 +24,7 @@ const RequestPage = () => {
   const [requestType, setRequestType] = useState("received");
   const [activeTab, setActiveTab] = useState("pending");
   const [search, setSearch] = useState("");
+  const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const fetchRequests = async () => {
@@ -139,7 +141,11 @@ const RequestPage = () => {
 
   return (
     <div className="dashboard-layout1">
-      <Sidebar open={sidebarOpen} closeSidebar={() => setSidebarOpen(false)} />
+      <Sidebar
+        open={sidebarOpen}
+        closeSidebar={() => setSidebarOpen(false)}
+        openShareSkillModal={() => setIsShareSkillOpen(true)}
+      />
 
       <div className="dashboard-content1">
         <Topbar
@@ -230,6 +236,10 @@ const RequestPage = () => {
         </div>
 
         <Footer1 />
+        <ShareSkillModal
+          open={isShareSkillOpen}
+          onClose={() => setIsShareSkillOpen(false)}
+        />
       </div>
     </div>
   );
