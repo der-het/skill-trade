@@ -30,7 +30,7 @@ const Sidebar = ({ open, closeSidebar, openShareSkillModal }) => {
         </div>
 
         <div className="logo-text">
-          <h2>SkillThread</h2>
+          
           <p>Learning Platform</p>
         </div>
       </div>
