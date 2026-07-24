@@ -117,11 +117,6 @@
   font-weight: 600;
 }
 
-.active {
-  background: #e8f8ed;
-  color: #2e7d32;
-}
-
 .pending {
   background: #fff7dd;
   color: #d48806;

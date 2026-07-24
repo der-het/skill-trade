@@ -37,9 +37,9 @@
   justify-content: space-between;
   padding: 0 30px;
   border-bottom: 1px solid var(--border);
-  position: sticky;
+  position: relative;
   top: 0;
-  z-index: 100;
+  z-index: 10;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 }
 

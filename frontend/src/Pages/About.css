@@ -1,0 +1,228 @@
+.about-page {
+  min-height: 100vh;
+  background: #f7f8fc;
+  padding: 50px 20px;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.about-container h1 {
+  text-align: center;
+  font-size: 42px;
+  color: #7b2cbf;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.about-intro {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  text-align: center;
+  color: #555;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.about-card {
+  background: #fff;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+}
+
+.about-card h2 {
+  color: #7b2cbf;
+  margin-bottom: 20px;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-card p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.about-card strong {
+  color: #222;
+}
+
+.about-card ul {
+  padding-left: 20px;
+}
+
+.about-card ul li {
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 16px;
+}
+
+.team-member img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 15px;
+  border: 3px solid #9c27b0;
+  box-shadow: 0 8px 20px rgba(156, 39, 176, 0.2);
+}
+
+.team-grid {
+  display: grid;
+  /* grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); */
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.team-member {
+  background: #faf8ff;
+  border: 2px solid #efe6ff;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.team-member:hover {
+  transform: translateY(-8px);
+  border-color: #7b2cbf;
+  box-shadow: 0 10px 25px rgba(123, 44, 191, 0.15);
+}
+
+.team-icon {
+  font-size: 45px;
+  color: #7b2cbf;
+  margin-bottom: 15px;
+}
+
+.team-member h3 {
+  font-size: 22px;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.team-member p {
+  color: #7b2cbf;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.team-member span {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+  display: block;
+}
+
+.about-footer {
+  margin-top: 40px;
+  text-align: center;
+  padding: 30px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.about-footer svg {
+  font-size: 42px;
+  color: #7b2cbf;
+  margin-bottom: 15px;
+}
+
+.about-footer p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.about-footer small {
+  color: #888;
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+  .about-container h1 {
+    font-size: 36px;
+  }
+
+  .about-card {
+    padding: 25px;
+  }
+
+  .about-card h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page {
+    padding: 30px 15px;
+  }
+
+  .about-container h1 {
+    font-size: 30px;
+  }
+
+  .about-intro {
+    font-size: 15px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-member {
+    padding: 20px;
+  }
+
+  .team-icon {
+    font-size: 40px;
+  }
+
+  .team-member h3 {
+    font-size: 20px;
+  }
+
+  .about-footer {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-container h1 {
+    font-size: 26px;
+  }
+
+  .about-card {
+    padding: 20px;
+  }
+
+  .about-card h2 {
+    font-size: 20px;
+  }
+
+  .about-card p,
+  .about-card ul li,
+  .team-member span {
+    font-size: 14px;
+  }
+
+  .about-footer p {
+    font-size: 16px;
+  }
+}

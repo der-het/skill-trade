@@ -105,18 +105,6 @@ export default function Login() {
 
           <p className="welcome">Welcome back! Please enter your details.</p>
 
-          <button className="google-btn">
-            <FaGoogle />
-            Log in with Google
-          </button>
-
-          <div className="divider">
-            <span></span>
-            <p>OR</p>
-
-            <span></span>
-          </div>
-
           <form onSubmit={handleLogin}>
             <div className="input-group">
               <label>Email Address</label>

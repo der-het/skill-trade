@@ -1,8 +1,32 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 const Navbar = () => {
+  const location = useLocation();
+
+  const homeRef = useRef(null);
+  const aboutRef = useRef(null);
+  const indicatorRef = useRef(null);
+
+  const [activeRef, setActiveRef] = useState(homeRef);
+
+  useEffect(() => {
+    if (location.pathname === "/") {
+      setActiveRef(homeRef);
+    } else if (location.pathname === "/about") {
+      setActiveRef(aboutRef);
+    }
+  }, [location]);
+
+  useEffect(() => {
+    if (activeRef.current && indicatorRef.current) {
+      indicatorRef.current.style.width = `${activeRef.current.offsetWidth}px`;
+
+      indicatorRef.current.style.left = `${activeRef.current.offsetLeft}px`;
+    }
+  }, [activeRef]);
+
   return (
     <header className="navbar">
       <div className="logo">
@@ -10,21 +34,25 @@ const Navbar = () => {
       </div>
 
       <nav className="nav-links">
-        <Link to="/" className="active">
+        <NavLink ref={homeRef} to="/" end>
           Home
-        </Link>
-        <Link to="/">Features</Link>
-        <Link to="/">About</Link>
+        </NavLink>
+
+        <NavLink ref={aboutRef} to="/about">
+          About
+        </NavLink>
+
+        <span className="nav-indicator" ref={indicatorRef}></span>
       </nav>
 
       <div className="nav-buttons">
-        <Link to="/login">
+        <NavLink to="/login">
           <button className="login-btn1">Login</button>
-        </Link>
+        </NavLink>
 
-        <Link to="/Register">
+        <NavLink to="/register">
           <button className="register-btn1">Register</button>
-        </Link>
+        </NavLink>
       </div>
     </header>
   );

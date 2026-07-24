@@ -119,11 +119,6 @@ const Sidebar = ({ open, closeSidebar, openShareSkillModal }) => {
           <span>Share a New Skill</span>
         </button>
 
-        <div className="help-item">
-          <FaQuestionCircle />
-          <span>Help Center</span>
-        </div>
-
         <button className="logout-btn">
           <FaSignOutAlt />
           <NavLink to="/" onClick={closeSidebar}>
