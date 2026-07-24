@@ -1,7 +1,7 @@
 .share-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(46, 38, 33, 0.45);
 
   display: flex;
   justify-content: center;
@@ -13,21 +13,36 @@
 .share-modal {
   width: 420px;
   max-width: 90%;
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
+  box-shadow: var(--shadow-lg);
 }
 
 .share-modal h2 {
   margin-bottom: 20px;
+  color: var(--text-primary);
 }
 
 .share-modal input {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
   border-radius: 8px;
   font-size: 15px;
+  transition: var(--transition);
+}
+
+.share-modal input::placeholder {
+  color: var(--text-muted);
+}
+
+.share-modal input:focus {
+  outline: none;
+  border-color: var(--input-focus);
 }
 
 .share-modal-buttons {
@@ -42,13 +57,24 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  transition: var(--transition);
 }
 
 .cancel-btn {
-  background: #e5e7eb;
+  background: var(--background-secondary);
+  color: var(--text-primary);
+}
+
+.cancel-btn:hover {
+  background: var(--secondary-light);
 }
 
 .share-modal button[type="submit"] {
-  background: #4f46e5;
-  color: white;
+  background: var(--gradient-primary);
+  color: var(--text-white);
+}
+
+.share-modal button[type="submit"]:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }

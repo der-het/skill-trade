@@ -220,10 +220,7 @@ const RequestPage = () => {
               ))
             ) : (
               <div className="empty-request">
-                <img
-                  src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
-                  alt=""
-                />
+                
 
                 <h3>No Requests Found</h3>
 

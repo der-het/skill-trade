@@ -7,24 +7,13 @@
     font-family:'Poppins',sans-serif;
 }
 
-:root{
-    --primary:#8B5CF6;
-    --primary-dark:#7442ef;
-    --primary-light:#F2EBFF;
-    --bg:#F7F8FC;
-    --card:#FFFFFF;
-    --text:#2D2D42;
-    --text-light:#777;
-    --border:#ECECF4;
-}
-
 /* ===========================
         PAGE
 =========================== */
 
 .browse-page3{
     flex:1;
-    background:var(--bg);
+    background:var(--background);
     padding:35px;
     min-height:calc(100vh - 80px);
 }
@@ -44,12 +33,12 @@
 .browse-header3 h1{
     font-size:34px;
     font-weight:700;
-    color:var(--text);
+    color:var(--text-primary);
 }
 
 .browse-header3 p{
     margin-top:8px;
-    color:var(--text-light);
+    color:var(--text-secondary);
     font-size:15px;
 }
 
@@ -61,9 +50,9 @@
     border:none;
     outline:none;
 
-    background:linear-gradient(135deg,#8B5CF6,#6C63FF);
+    background:var(--gradient-primary);
 
-    color:#fff;
+    color:var(--text-white);
 
     padding:14px 22px;
 
@@ -75,14 +64,18 @@
 
     cursor:pointer;
 
-    transition:.3s;
+    transition:var(--transition);
+
+    box-shadow:var(--shadow-md);
 }
 
-.filter-btn:hover{
+.filter-btn3:hover{
 
     transform:translateY(-3px);
 
-    box-shadow:0 12px 25px rgba(108,99,255,.25);
+    background:var(--primary-dark);
+
+    box-shadow:var(--shadow-lg);
 
 }
 
@@ -112,7 +105,7 @@
 
     width:480px;
 
-    background:#fff;
+    background:var(--card);
 
     border-radius:25px;
 
@@ -120,7 +113,9 @@
 
     text-align:center;
 
-    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-md);
 
 }
 
@@ -134,7 +129,7 @@
 
     margin-top:25px;
 
-    color:var(--text);
+    color:var(--text-primary);
 
 }
 
@@ -142,7 +137,7 @@
 
     margin-top:10px;
 
-    color:#777;
+    color:var(--text-secondary);
 
     line-height:1.6;
 
@@ -156,7 +151,7 @@
 
     background:var(--primary);
 
-    color:#fff;
+    color:var(--text-white);
 
     padding:14px 35px;
 
@@ -166,13 +161,17 @@
 
     font-weight:600;
 
-    transition:.3s;
+    transition:var(--transition);
+
+    box-shadow:var(--shadow-sm);
 
 }
 
 .empty-card3 button:hover{
 
     background:var(--primary-dark);
+
+    box-shadow:var(--shadow-md);
 
 }
 
@@ -282,7 +281,7 @@
 
 }
 
-.filter-btn{
+.filter-btn3{
 
     padding:13px;
 

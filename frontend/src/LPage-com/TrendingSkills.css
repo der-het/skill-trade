@@ -10,7 +10,7 @@
 }
 
 body{
-    background:linear-gradient(135deg,#f9cde9,#FFF7FC,#f9cde9);
+    background:var(--background);
 }
 
 /* =======================
@@ -20,7 +20,7 @@ body{
 .trending{
     width:100%;
     padding:80px 70px;
-    background:#FFF7FC;
+    background:var(--surface);
 }
 
 /* =======================
@@ -37,7 +37,7 @@ body{
 .heading h2{
     font-size:54px;
     font-weight:800;
-    color:#342347;
+    color:var(--text-primary);
     margin-bottom:18px;
 }
 
@@ -45,7 +45,7 @@ body{
     width:470px;
     line-height:1.7;
     font-size:22px;
-    color:#74667E;
+    color:var(--text-secondary);
 }
 
 .view-btn{
@@ -58,14 +58,14 @@ body{
     background:none;
     border:none;
 
-    color:#B42EB8;
+    color:var(--primary);
 
     font-size:23px;
     font-weight:600;
 
     cursor:pointer;
 
-    transition:.3s;
+    transition:var(--transition);
 }
 
 .view-btn:hover{
@@ -97,16 +97,17 @@ body{
 .language-card,
 .digital-card{
 
-    background:white;
+    background:var(--card);
 
     border-radius:34px;
 
     padding:28px;
 
-    box-shadow:
-    0 8px 18px rgba(0,0,0,.05);
+    border:1px solid var(--border);
 
-    transition:.35s;
+    box-shadow:var(--shadow-md);
+
+    transition:var(--transition);
 
 }
 
@@ -117,8 +118,7 @@ body{
 
     transform:translateY(-5px);
 
-    box-shadow:
-    0 18px 40px rgba(164,52,183,.15);
+    box-shadow:var(--shadow-lg);
 
 }
 
@@ -144,9 +144,9 @@ body{
 
 .popular{
 
-    background:#9c27b0;
+    background:var(--gradient-primary);
 
-    color:white;
+    color:var(--text-white);
 
     font-size:13px;
 
@@ -168,13 +168,13 @@ body{
 
     margin-bottom:10px;
 
-    color:#37234A;
+    color:var(--text-primary);
 
 }
 
 .large-card p{
 
-    color:#74667E;
+    color:var(--text-secondary);
 
     font-size:17px;
 
@@ -194,7 +194,7 @@ body{
 
     font-size:17px;
 
-    color:#B62AB7;
+    color:var(--primary);
 
     font-weight:600;
 
@@ -206,7 +206,7 @@ body{
 
     height:5px;
 
-    background:#F2D5F7;
+    background:var(--secondary-light);
 
     border-radius:30px;
 
@@ -218,7 +218,7 @@ body{
 
     height:100%;
 
-    background:#B62AB7;
+    background:var(--primary);
 
     border-radius:30px;
 
@@ -234,7 +234,7 @@ body{
 
     font-size:90px;
 
-    color:#ECE8EE;
+    color:var(--border);
 
 }
 
@@ -261,7 +261,7 @@ body{
 
     border-radius:16px;
 
-    background:#F7F1FF;
+    background:var(--secondary-light);
 
     display:flex;
 
@@ -269,7 +269,7 @@ body{
 
     align-items:center;
 
-    color:#8D36C8;
+    color:var(--primary);
 
     font-size:20px;
 
@@ -282,7 +282,7 @@ body{
 
     font-size:19px;
 
-    color:#37234A;
+    color:var(--text-primary);
 
     margin-bottom:8px;
 
@@ -293,7 +293,7 @@ body{
 
     font-size:15px;
 
-    color:#7C6E87;
+    color:var(--text-secondary);
 
 }
 
@@ -327,7 +327,7 @@ body{
 
     font-size:20px;
 
-    color:#37234A;
+    color:var(--text-primary);
 
     margin-bottom:8px;
 
@@ -335,7 +335,7 @@ body{
 
 .digital-card p{
 
-    color:#7C6E87;
+    color:var(--text-secondary);
 
     font-size:16px;
 

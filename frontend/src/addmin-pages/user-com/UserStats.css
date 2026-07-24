@@ -6,10 +6,11 @@
 
 .stat-card,
 .growth-card {
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .card-top {
@@ -21,8 +22,8 @@
 .card-icon {
   width: 36px;
   height: 36px;
-  background: #f5e6fb;
-  color: #a2239c;
+  background: var(--secondary-light);
+  color: var(--primary);
   border-radius: 8px;
   display: flex;
   justify-content: center;
@@ -35,12 +36,12 @@
 
 .card-status {
   font-size: 13px;
-  color: #555;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
 .green {
-  color: #5d8b22;
+  color: var(--success);
 }
 
 .card-content {
@@ -50,13 +51,13 @@
 .card-content h2 {
   font-size: 42px;
   margin: 0;
-  color: #2d2430;
+  color: var(--text-primary);
 }
 
 .card-content p {
   margin-top: 5px;
   font-size: 16px;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 /* Growth Card */
@@ -64,12 +65,12 @@
 .growth-card h3 {
   margin: 0;
   font-size: 34px;
-  color: #2d2430;
+  color: var(--text-primary);
 }
 
 .growth-card p {
   margin: 18px 0 30px;
-  color: #666;
+  color: var(--text-secondary);
   font-size: 18px;
   line-height: 1.5;
 }
@@ -82,7 +83,7 @@
 
 .graph span {
   width: 6px;
-  background: #a2239c;
+  background: var(--primary);
   border-radius: 20px;
   position: relative;
 }
@@ -94,7 +95,7 @@
   left: 0;
   width: 100%;
   height: 16px;
-  background: #edd3f7;
+  background: var(--secondary);
   border-radius: 20px;
 }
 

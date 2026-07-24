@@ -8,7 +8,7 @@
 }
 
 body {
-  background: #f7f5fb;
+  background: var(--background);
 }
 
 .learn-page {
@@ -23,12 +23,12 @@ body {
 .logo {
   font-size: 42px;
   font-weight: 700;
-  color: #a12fd3;
+  color: var(--primary);
 }
 
 .subtitle {
   margin-top: 8px;
-  color: #777;
+  color: var(--text-secondary);
 }
 
 .progress {
@@ -40,40 +40,40 @@ body {
 .line {
   width: 60px;
   height: 2px;
-  background: #e8d9f2;
+  background: var(--secondary-light);
 }
 
 .line.active {
-  background: #a12fd3;
+  background: var(--primary);
 }
 
 .step {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 2px solid #d8b7ea;
+  border: 2px solid var(--border);
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #fff;
-  color: #a12fd3;
+  background: var(--surface);
+  color: var(--primary);
   font-size: 14px;
   font-weight: 600;
 }
 
 .completed {
-  background: #a12fd3;
+  background: var(--gradient-primary);
   border: none;
-  color: #fff;
+  color: var(--text-white);
 }
 
 .current {
-  border: 2px solid #a12fd3;
+  border: 2px solid var(--primary);
 }
 
 .progress-title {
   margin: 15px 0 35px;
-  color: #a12fd3;
+  color: var(--primary);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -81,46 +81,58 @@ body {
 
 .card {
   width: 720px;
-  background: #fff;
+  background: var(--card);
   padding: 45px;
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
 }
 
 .icon-circle {
   width: 65px;
   height: 65px;
   border-radius: 50%;
-  background: #edf5ff;
+  background: var(--secondary-light);
   display: flex;
   justify-content: center;
   align-items: center;
   margin: auto;
   font-size: 22px;
-  color: #4f7cff;
+  color: var(--primary);
 }
 
 .card h2 {
   text-align: center;
   margin-top: 18px;
-  color: #444;
+  color: var(--text-primary);
 }
 
 .card-text {
   text-align: center;
   margin-top: 5px;
   margin-bottom: 25px;
-  color: #888;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .card input {
   width: 100%;
   padding: 15px;
-  border: 2px solid #ead6f5;
+  border: 2px solid var(--input-border);
   border-radius: 10px;
   outline: none;
   font-size: 15px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.card input:focus {
+  border-color: var(--input-focus);
+}
+
+.card input::placeholder {
+  color: var(--text-muted);
 }
 
 .tags {
@@ -132,11 +144,16 @@ body {
 
 .tag {
   padding: 8px 16px;
-  background: #e9f3ff;
-  color: #4f7cff;
+  background: var(--secondary-light);
+  color: var(--primary);
   border-radius: 20px;
   font-size: 14px;
   cursor: pointer;
+  transition: var(--transition);
+}
+
+.tag:hover {
+  background: var(--secondary);
 }
 
 .buttons {
@@ -152,31 +169,42 @@ body {
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  color: #666;
+  color: var(--text-secondary);
   cursor: pointer;
+  transition: var(--transition);
+}
+
+.back-btn:hover {
+  color: var(--primary);
 }
 
 .next-btn {
-  background: #a12fd3;
+  background: var(--gradient-primary);
   border: none;
   padding: 14px 28px;
   border-radius: 10px;
-  color: #fff;
+  color: var(--text-white);
   font-weight: 600;
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 8px 18px rgba(161, 47, 211, 0.25);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .login {
   margin-top: 25px;
-  color: #777;
+  color: var(--text-secondary);
 }
 
 .login span {
-  color: #a12fd3;
+  color: var(--primary);
   font-weight: 600;
   cursor: pointer;
 }

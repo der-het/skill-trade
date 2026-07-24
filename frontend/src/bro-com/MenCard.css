@@ -8,70 +8,113 @@
 }
 
 body{
-    background:#f7f7fb;
+    background:var(--background);
+    color:var(--text-primary);
 }
 
 /* ================= PAGE ================= */
 
 .mentor-page{
+
     width:100%;
+
     min-height:100vh;
+
     display:flex;
+
     justify-content:center;
     align-items:center;
+
     padding:40px 20px;
+
+    background:var(--background);
+
 }
 
 /* ================= CARD ================= */
 
 .mentor-card{
+
     width:320px;
-    background:#ffffff;
+
+    background:var(--card);
+
     border-radius:24px;
+
     overflow:hidden;
-    box-shadow:0 12px 35px rgba(0,0,0,.12);
-    transition:.3s ease;
-    height: auto;
-    padding: 15px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-lg);
+
+    transition:var(--transition);
+
+    height:auto;
+
+    padding:15px;
+
 }
 
 .mentor-card:hover{
+
     transform:translateY(-4px);
+
+    box-shadow:var(--shadow-xl);
+
 }
 
 /* ================= IMAGE ================= */
 
 .mentor-image{
+
     position:relative;
+
     width:100%;
+
     height:300px;
+
     overflow:hidden;
+
 }
 
 .mentor-image img{
+
     width:100%;
+
     height:100%;
+
     object-fit:cover;
+
     display:block;
-    transition:.4s;
-    border-radius: 24px;
+
+    border-radius:24px;
+
+    transition:transform .35s ease;
+
 }
 
 .mentor-card:hover .mentor-image img{
+
     transform:scale(1.03);
+
 }
 
 /* ================= OVERLAY ================= */
 
 .mentor-overlay1{
+
     position:absolute;
+
     left:0;
     right:0;
     bottom:0;
+
     padding:16px;
 
     display:flex;
+
     justify-content:space-between;
+
     align-items:flex-end;
 
     background:linear-gradient(
@@ -80,8 +123,8 @@ body{
         rgba(0,0,0,.35),
         transparent
     );
-}
 
+}
 /* ================= DETAILS ================= */
 
 .mentor-details1{
@@ -89,7 +132,7 @@ body{
 }
 
 .mentor-details1 h2{
-    color:#fff;
+    color:var(--text-white);
     font-size:17px;
     font-weight:600;
     display:flex;
@@ -99,12 +142,12 @@ body{
 }
 
 .verify-icon{
-    color:#ff4fd8;
+    color:var(--accent);
     font-size:12px;
 }
 
 .mentor-details1 p{
-    color:#ffffff;
+    color:var(--text-white);
     font-size:13px;
     display:flex;
     align-items:center;
@@ -119,38 +162,55 @@ body{
 /* ================= MATCH BADGE ================= */
 
 .match-badge1{
+
     width:58px;
     height:58px;
+
     border-radius:50%;
-    background:#6d4dff;
-    color:#fff;
+
+    background:var(--gradient-primary);
+
+    color:var(--text-white);
 
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
 
-    box-shadow:0 8px 20px rgba(109,77,255,.45);
+    box-shadow:var(--shadow-md);
+
 }
 
 .match-badge1 span{
+
     font-size:8px;
+
     font-weight:600;
+
     line-height:1;
+
     letter-spacing:.5px;
+
 }
 
 .match-badge1 h3{
+
     font-size:18px;
+
     margin-top:2px;
+
     font-weight:700;
+
 }
 
 /* ================= BODY ================= */
 
 .mentor-body{
+
     padding:18px;
-    background:#fff;
+
+    background:var(--card);
+
 }
 
 /* ==========================================================
@@ -158,139 +218,195 @@ body{
 ========================================================== */
 
 .skill-wrapper1{
+
     display:flex;
+
     justify-content:space-between;
+
     gap:18px;
+
 }
 
 .skill-column1,
 .skill-column{
+
     flex:1;
+
 }
 
 .skill-column1 h4,
 .skill-column h4{
+
     font-size:10px;
-    color:#9b8ca8;
+
+    color:var(--text-muted);
+
     font-weight:700;
+
     letter-spacing:.8px;
+
     margin-bottom:10px;
+
 }
 
 .skill-tags1{
+
     display:flex;
+
     flex-wrap:wrap;
+
     gap:8px;
+
 }
 
 .skill-tags1 span{
+
     display:inline-flex;
+
     align-items:center;
+
     justify-content:center;
 
     padding:5px 12px;
 
-    background:#f5e8ff;
-    color:#b04dd9;
+    background:var(--secondary-light);
+
+    color:var(--primary);
 
     border-radius:50px;
 
     font-size:11px;
+
     font-weight:600;
 
-    transition:.25s;
+    transition:var(--transition);
+
 }
 
 .skill-tags1 span:hover{
-    background:#b04dd9;
-    color:#fff;
-}
 
+    background:var(--primary);
+
+    color:var(--text-white);
+
+}
 /* ==========================================================
    ACTION BUTTONS
 ========================================================== */
 
 .mentor-actions{
+
     margin-top:22px;
 
     display:flex;
+
     justify-content:center;
+
     align-items:center;
+
     gap:18px;
+
 }
 
 .mentor-actions button{
+
     display:flex;
+
     justify-content:center;
+
     align-items:center;
 
     cursor:pointer;
-    transition:.25s ease;
+
+    transition:var(--transition);
 
     outline:none;
+
 }
 
 /* ---------- Skip ---------- */
 
 .skip-btn{
+
     width:48px;
     height:48px;
 
     border-radius:50%;
 
-    background:#fff;
-    border:2px solid #ff8ca2;
+    background:var(--card);
 
-    color:#ff5f7a;
+    border:2px solid var(--danger);
+
+    color:var(--danger);
+
     font-size:18px;
+
 }
 
 .skip-btn:hover{
-    background:#ff5f7a;
-    color:#fff;
+
+    background:var(--danger);
+
+    color:var(--text-white);
+
     transform:scale(1.06);
+
 }
 
 /* ---------- Save ---------- */
 
 .save-btn{
+
     width:44px;
     height:44px;
 
     border-radius:50%;
 
-    background:#fff;
-    border:2px solid #d8d8d8;
+    background:var(--card);
 
-    color:#8f8f8f;
+    border:2px solid var(--border);
+
+    color:var(--text-muted);
+
     font-size:16px;
+
 }
 
 .save-btn:hover{
-    background:#f5f5f5;
+
+    background:var(--background-secondary);
+
     transform:scale(1.06);
+
 }
 
 /* ---------- Like ---------- */
 
 .like-btn{
+
     width:56px;
     height:56px;
 
     border-radius:50%;
 
-    border:4px solid #ebe6ff;
+    border:4px solid var(--secondary-light);
 
-    background:#6d4dff;
-    color:#fff;
+    background:var(--gradient-primary);
+
+    color:var(--text-white);
 
     font-size:22px;
 
-    box-shadow:0 10px 22px rgba(109,77,255,.45);
+    box-shadow:var(--shadow-md);
+
 }
 
 .like-btn:hover{
+
     transform:scale(1.08);
+
+    box-shadow:var(--shadow-lg);
+
 }
 
 /* ==========================================================
@@ -298,15 +414,19 @@ body{
 ========================================================== */
 
 .mentor-footer{
+
     margin-top:18px;
 
     text-align:center;
 
-    color:#c5b8ca;
+    color:var(--text-muted);
 
     font-size:13px;
+
     font-weight:500;
+
     line-height:1.5;
+
 }
 
 /* ==========================================================
@@ -314,13 +434,19 @@ body{
 ========================================================== */
 
 button{
+
     border:none;
+
     background:none;
+
 }
 
 img{
+
     user-select:none;
+
     -webkit-user-drag:none;
+
 }
 
 /*==================================================
@@ -510,7 +636,7 @@ SMOOTH EFFECTS
 .match-badge1,
 .skill-tags1 span,
 .mentor-actions button{
-    transition:all .3s ease;
+    transition:var(--transition);
 }
 
 .mentor-image img{

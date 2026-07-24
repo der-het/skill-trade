@@ -1,10 +1,11 @@
 .table-card1 {
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 20px;
   margin-top: 20px;
   overflow-x: auto;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-md);
 }
 
 /* Scrollbar */
@@ -13,7 +14,7 @@
 }
 
 .table-card1::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
+  background: var(--border-dark);
   border-radius: 10px;
 }
 
@@ -24,7 +25,7 @@
 }
 
 .users-table1 thead {
-  background: #fafafa;
+  background: var(--background-secondary);
 }
 
 .users-table1 th {
@@ -32,24 +33,24 @@
   text-align: left;
   font-size: 14px;
   font-weight: 600;
-  color: #555;
-  border-bottom: 1px solid #ececec;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
 }
 
 .users-table1 td {
   padding: 18px 16px;
   font-size: 14px;
-  color: #444;
-  border-bottom: 1px solid #f3f3f3;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 
 .users-table1 tbody tr {
-  transition: 0.25s;
+  transition: var(--transition);
 }
 
 .users-table1 tbody tr:hover {
-  background: #faf6fc;
+  background: var(--secondary-light);
 }
 
 /* Profile */
@@ -65,17 +66,17 @@
   height: 48px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #f0f0f0;
+  border: 2px solid var(--border);
 }
 
 .profile1 h4 {
   margin: 0;
   font-size: 15px;
-  color: #222;
+  color: var(--text-primary);
 }
 
 .profile1 small {
-  color: #888;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -87,7 +88,7 @@
 }
 
 .users-table1 small {
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* Skills */
@@ -99,8 +100,8 @@
 }
 
 .skills1 span {
-  background: #f7e8fb;
-  color: #a2239c;
+  background: var(--secondary-light);
+  color: var(--primary);
   padding: 5px 12px;
   border-radius: 30px;
   font-size: 12px;
@@ -118,13 +119,13 @@
 }
 
 .pending {
-  background: #fff7dd;
-  color: #d48806;
+  background: rgba(216, 155, 67, 0.12);
+  color: var(--warning);
 }
 
 .suspended {
-  background: #fdecec;
-  color: #d32f2f;
+  background: rgba(184, 92, 92, 0.12);
+  color: var(--danger);
 }
 
 /* Actions */
@@ -140,13 +141,13 @@
   height: 36px;
   border: none;
   border-radius: 10px;
-  background: #f7f7f7;
-  color: #666;
+  background: var(--background-secondary);
+  color: var(--text-secondary);
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: var(--transition);
 }
 
 .actions1 button svg {
@@ -154,13 +155,15 @@
 }
 
 .actions1 button:hover {
-  background: #a2239c;
-  color: #fff;
+  background: var(--gradient-primary);
+  color: var(--text-white);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 .actions1 .delete:hover {
-  background: #e53935;
+  background: var(--btn-danger);
+  color: var(--text-white);
 }
 
 /* Checkbox */
@@ -169,6 +172,7 @@ input[type="checkbox"] {
   width: 16px;
   height: 16px;
   cursor: pointer;
+  accent-color: var(--primary);
 }
 
 /* Responsive */

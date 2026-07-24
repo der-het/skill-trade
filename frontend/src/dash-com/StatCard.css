@@ -7,14 +7,6 @@
     font-family:'Poppins',sans-serif;
 }
 
-:root{
-    --card:#ffffff;
-    --text:#2D2D42;
-    --text-light:#777;
-    --success:#2ECC71;
-    --border:#ECECF4;
-}
-
 /* ===========================
         CARD
 =========================== */
@@ -26,16 +18,16 @@
     display:flex;
     align-items:center;
     gap:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,.05);
-    transition:all .3s ease;
+    box-shadow:var(--shadow-md);
+    transition:var(--transition);
     border:1px solid transparent;
     cursor:pointer;
 }
 
 .stat-card:hover{
     transform:translateY(-6px);
-    box-shadow:0 20px 45px rgba(0,0,0,.08);
-    border-color:#8B5CF6;
+    box-shadow:var(--shadow-lg);
+    border-color:var(--primary);
 }
 
 /* ===========================
@@ -49,10 +41,10 @@
     display:flex;
     justify-content:center;
     align-items:center;
-    color:#fff;
+    color:var(--text-white);
     font-size:28px;
     flex-shrink:0;
-    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    box-shadow:var(--shadow-md);
 }
 
 /* ===========================
@@ -67,13 +59,13 @@
 .stat-content h2{
     font-size:32px;
     font-weight:700;
-    color:var(--text);
+    color:var(--text-primary);
     line-height:1;
 }
 
 .stat-content p{
     margin-top:8px;
-    color:var(--text-light);
+    color:var(--text-secondary);
     font-size:15px;
     font-weight:500;
 }
@@ -84,7 +76,7 @@
     color:var(--success);
     font-size:14px;
     font-weight:600;
-    background:#EAFBF1;
+    background:rgba(107,143,113,.12);
     padding:5px 10px;
     border-radius:20px;
     width:fit-content;

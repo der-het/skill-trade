@@ -1,11 +1,11 @@
 .request-card {
   position: relative;
-  background: #ffffff;
+  background: var(--card);
   border-radius: 20px;
   padding: 22px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  transition: 0.35s;
-  border: 1px solid #ececec;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  border: 1px solid var(--border);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@
 
 .request-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lg);
 }
 
 .complete-btn {
@@ -27,15 +27,15 @@
   padding: 12px;
   border: none;
   border-radius: 10px;
-  background: #10b981;
-  color: white;
+  background: var(--btn-success);
+  color: var(--text-white);
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s;
+  transition: var(--transition);
 }
 
 .complete-btn:hover {
-  background: #059669;
+  background: var(--success);
 }
 
 /* ================= BADGE ================= */
@@ -54,18 +54,18 @@
 }
 
 .request-badge.pending {
-  background: #fff5db;
-  color: #d97706;
+  background: rgba(216, 155, 67, 0.12);
+  color: var(--warning);
 }
 
 .request-badge.accepted {
-  background: #dcfce7;
-  color: #15803d;
+  background: rgba(107, 143, 113, 0.12);
+  color: var(--success);
 }
 
 .request-badge.rejected {
-  background: #fee2e2;
-  color: #dc2626;
+  background: rgba(184, 92, 92, 0.12);
+  color: var(--danger);
 }
 
 /* ================= PROFILE ================= */
@@ -82,7 +82,7 @@
   height: 85px;
   border-radius: 18px;
   object-fit: cover;
-  border: 4px solid #f3f4f6;
+  border: 4px solid var(--background-secondary);
 }
 
 .request-info {
@@ -91,7 +91,7 @@
 
 .request-info h3 {
   font-size: 22px;
-  color: #222;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 
@@ -99,7 +99,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #777;
+  color: var(--text-secondary);
   font-size: 14px;
   margin-bottom: 10px;
 }
@@ -109,16 +109,16 @@
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  color: #444;
+  color: var(--text-primary);
 }
 
 .request-rating span {
-  color: #7c3aed;
+  color: var(--primary);
   font-size: 14px;
 }
 
 .star {
-  color: #fbbf24;
+  color: var(--warning);
 }
 
 /* ================= SKILLS ================= */
@@ -133,7 +133,7 @@
 
 .teach-box,
 .learn-box {
-  background: #f8f9fd;
+  background: var(--background-secondary);
   border-radius: 14px;
   padding: 15px;
   min-height: 135px;
@@ -144,7 +144,7 @@
 .teach-box h5,
 .learn-box h5 {
   margin-bottom: 12px;
-  color: #555;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -155,21 +155,21 @@
 }
 
 .skill-list span {
-  background: #8b5cf6;
-  color: white;
+  background: var(--gradient-primary);
+  color: var(--text-white);
   font-size: 12px;
   padding: 7px 12px;
   border-radius: 30px;
 }
 
 .learn-box .skill-list span {
-  background: #06b6d4;
+  background: var(--gradient-secondary);
 }
 
 /* ================= MESSAGE ================= */
 
 .request-message {
-  background: #fafafa;
+  background: var(--background-secondary);
   border-radius: 14px;
   padding: 16px;
   margin-bottom: 22px;
@@ -177,13 +177,13 @@
 }
 
 .request-message h4 {
-  color: #444;
+  color: var(--text-primary);
   margin-bottom: 10px;
   font-size: 15px;
 }
 
 .request-message p {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -203,12 +203,12 @@
   border: none;
   outline: none;
   border-radius: 12px;
-  background: linear-gradient(90deg, #b120a7, #7c3aed);
-  color: #fff;
+  background: var(--gradient-primary);
+  color: var(--text-white);
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.3s;
+  transition: var(--transition);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,27 +217,29 @@
 
 .accept-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(123, 58, 237, 0.35);
+  box-shadow: var(--shadow-lg);
 }
 
 .reject-btn {
   width: 110px;
   height: 52px;
-  border: 2px solid #d9b5e8;
-  background: #fff;
-  color: #7b5d7e;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
   border-radius: 12px;
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.3s;
+  transition: var(--transition);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .reject-btn:hover {
-  background: #faf5ff;
+  background: var(--secondary-light);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .accept-btn svg,
@@ -260,13 +262,13 @@
 }
 
 .accepted-status {
-  background: #dcfce7;
-  color: #15803d;
+  background: rgba(107, 143, 113, 0.12);
+  color: var(--success);
 }
 
 .rejected-status {
-  background: #fee2e2;
-  color: #dc2626;
+  background: rgba(184, 92, 92, 0.12);
+  color: var(--danger);
 }
 
 /* ================= RESPONSIVE ================= */

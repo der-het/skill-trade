@@ -10,13 +10,13 @@
   width: 280px;
   height: 100vh;
 
-  background: rgba(255, 247, 249, 0.82);
+  background: rgba(250, 246, 241, 0.88);
 
   backdrop-filter: blur(22px);
 
-  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid var(--border);
 
-  box-shadow: 4px 0 24px rgba(192, 65, 183, 0.05);
+  box-shadow: var(--shadow-md);
 
   display: flex;
   flex-direction: column;
@@ -43,7 +43,7 @@
 
   font-weight: 800;
 
-  color: #a2239c;
+  color: var(--primary);
 
   line-height: 1;
 }
@@ -57,7 +57,7 @@
 
   text-transform: uppercase;
 
-  color: #7b6b77;
+  color: var(--text-secondary);
 
   opacity: 0.8;
 }
@@ -95,19 +95,19 @@
 
   text-decoration: none;
 
-  color: #53424e;
+  color: var(--text-secondary);
 
   font-size: 15px;
 
   font-weight: 600;
 
-  transition: 0.25s;
+  transition: var(--transition);
 }
 
 .sidebar__link:hover {
-  color: #a2239c;
+  color: var(--primary);
 
-  background: rgba(162, 35, 156, 0.05);
+  background: var(--secondary-light);
 }
 
 .sidebar__link:active {
@@ -119,15 +119,15 @@
 =================================== */
 
 .sidebar__link--active {
-  background: rgba(230, 153, 254, 0.45);
+  background: var(--secondary);
 
-  color: #6c2785;
+  color: var(--primary);
 
   font-weight: 700;
 }
 
 .sidebar__link--active:hover {
-  background: rgba(230, 153, 254, 0.55);
+  background: var(--secondary-hover);
 }
 
 /* ===================================
@@ -161,7 +161,7 @@
 
   padding-top: 20px;
 
-  border-top: 1px solid rgba(215, 192, 207, 0.25);
+  border-top: 1px solid var(--border);
 }
 
 /* ===================================
@@ -189,7 +189,7 @@
 
   object-fit: cover;
 
-  border: 2px solid rgba(162, 35, 156, 0.18);
+  border: 2px solid var(--secondary);
 }
 
 .sidebar__profile-name {
@@ -199,7 +199,7 @@
 
   font-weight: 700;
 
-  color: #221920;
+  color: var(--text-primary);
 }
 
 .sidebar__profile-role {
@@ -207,7 +207,7 @@
 
   font-size: 11px;
 
-  color: #7b6b77;
+  color: var(--text-secondary);
 }
 
 /* ===================================
@@ -229,19 +229,19 @@
 
   text-decoration: none;
 
-  color: #53424e;
+  color: var(--text-secondary);
 
   font-size: 15px;
 
   font-weight: 600;
 
-  transition: 0.25s;
+  transition: var(--transition);
 }
 
 .sidebar__logout:hover {
-  color: #ba1a1a;
+  color: var(--danger);
 
-  background: rgba(186, 26, 26, 0.05);
+  background: rgba(184, 92, 92, 0.08);
 }
 
 .sidebar__logout .material-symbols-outlined {
@@ -257,7 +257,7 @@
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-  background: #d7c0cf;
+  background: var(--border-dark);
 
   border-radius: 20px;
 }
@@ -276,7 +276,7 @@
   .sidebar {
     transform: translateX(-100%);
 
-    transition: 0.35s;
+    transition: var(--transition);
   }
 
   .sidebar.show {

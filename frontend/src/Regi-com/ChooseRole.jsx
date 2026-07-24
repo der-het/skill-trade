@@ -8,7 +8,7 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 
-import "./Onboarding.css";
+import "./ChooseRole.css";
 import ProgressHeader from "./ProgressHeader";
 
 export default function ChooseRole() {

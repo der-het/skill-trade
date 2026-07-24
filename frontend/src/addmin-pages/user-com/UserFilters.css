@@ -4,9 +4,10 @@
   align-items: center;
   gap: 20px;
   padding: 18px 24px;
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
   margin: 20px 0;
 }
 
@@ -21,25 +22,32 @@
   padding: 8px 16px;
   border: none;
   border-radius: 8px;
-  background: #a2239c;
-  color: #fff;
+  background: var(--gradient-primary);
+  color: var(--text-white);
   font-size: 14px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
 }
 
 .action-btn:hover {
-  background: #861c80;
+  box-shadow: var(--shadow-md);
 }
 
 .filter-left select {
   padding: 8px 14px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
   cursor: pointer;
-  background: #fff;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.filter-left select:focus {
+  border-color: var(--input-focus);
 }
 
 .filter-right {
@@ -53,12 +61,18 @@
   align-items: center;
   width: 250px;
   padding: 8px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
+  background: var(--input-bg);
+  transition: var(--transition);
+}
+
+.search-box:focus-within {
+  border-color: var(--input-focus);
 }
 
 .search-icon {
-  color: #888;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -68,24 +82,31 @@
   outline: none;
   margin-left: 10px;
   font-size: 14px;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
 }
 
 .filter-btn {
   width: 40px;
   height: 40px;
   border: none;
-  background: #a2239c;
-  color: #fff;
+  background: var(--gradient-primary);
+  color: var(--text-white);
   border-radius: 8px;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: 0.3s;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
 }
 
 .filter-btn:hover {
-  background: #861c80;
+  box-shadow: var(--shadow-md);
 }
 
 @media (max-width: 992px) {

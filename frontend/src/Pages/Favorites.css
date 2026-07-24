@@ -5,12 +5,12 @@
 .dashboard-container4{
     display:flex;
     min-height:100vh;
-    background:#f7f8fc;
+    background:var(--background);
 }
 
 .dashboard-main4{
     flex:1;
-    margin-left:280px;      /* Sidebar width */
+    margin-left:280px;
     display:flex;
     flex-direction:column;
     min-height:100vh;
@@ -20,7 +20,7 @@
 .favorites-page4{
     flex:1;
     padding:35px;
-    background:#f7f8fc;
+    background:var(--background);
 }
 
 /* ===========================
@@ -34,13 +34,13 @@
 .favorites-header4 h1{
     font-size:34px;
     font-weight:700;
-    color:#341542;
+    color:var(--text-primary);
     margin-bottom:10px;
 }
 
 .favorites-header4 p{
     font-size:16px;
-    color:#777;
+    color:var(--text-secondary);
 }
 
 /* ===========================
@@ -61,9 +61,9 @@
     width:100%;
     min-height:420px;
 
-    background:#fff;
+    background:var(--card);
 
-    border:2px dashed #d979ef;
+    border:2px dashed var(--secondary-dark);
     border-radius:22px;
 
     display:flex;
@@ -75,13 +75,16 @@
 
     cursor:pointer;
 
-    transition:.3s;
+    transition:var(--transition);
+
+    box-shadow:var(--shadow-md);
 }
 
 .find-mentor-card4:hover{
     transform:translateY(-8px);
-    border-color:#bb33ff;
-    box-shadow:0 15px 35px rgba(173,55,255,.15);
+    border-color:var(--primary);
+    box-shadow:var(--shadow-lg);
+    background:var(--surface);
 }
 
 .find-icon4{
@@ -96,23 +99,25 @@
 
     font-size:32px;
 
-    background:linear-gradient(135deg,#ff6fd8,#bf4cff);
+    background:var(--gradient-primary);
 
-    color:white;
+    color:var(--text-white);
 
     margin-bottom:25px;
+
+    box-shadow:var(--shadow-md);
 }
 
 .find-mentor-card4 h2{
     font-size:32px;
-    color:#341542;
+    color:var(--text-primary);
     margin-bottom:15px;
 }
 
 .find-mentor-card4 p{
     font-size:18px;
     line-height:1.7;
-    color:#777;
+    color:var(--text-secondary);
 }
 
 /* ===========================
@@ -120,15 +125,18 @@
 =========================== */
 
 .favorite-card4{
-    background:#fff;
+    background:var(--card);
     border-radius:20px;
     padding:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.06);
-    transition:.3s;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-md);
+    transition:var(--transition);
 }
 
 .favorite-card4:hover{
     transform:translateY(-5px);
+    box-shadow:var(--shadow-lg);
+    background:var(--surface);
 }
 
 .favorite-card4 img{
@@ -140,13 +148,13 @@
 
 .favorite-card4 h3{
     margin-top:18px;
-    color:#341542;
+    color:var(--text-primary);
     font-size:24px;
 }
 
 .favorite-card4 p{
     margin-top:8px;
-    color:#777;
+    color:var(--text-secondary);
 }
 
 /* ===========================

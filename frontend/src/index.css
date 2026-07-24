@@ -1,0 +1,320 @@
+/* ======================================================
+   SKILLTHREAD - GLOBAL THEME
+   ====================================================== */
+
+:root {
+
+  /* ==========================
+     PRIMARY COLORS
+  ========================== */
+  --primary: #7A4E2E;
+  --primary-dark: #62391F;
+  --primary-light: #9A6A45;
+  --primary-hover: #6B4228;
+  --primary-soft: #B78863;
+
+  /* ==========================
+     SECONDARY COLORS
+  ========================== */
+  --secondary: #E8C4A0;
+  --secondary-dark: #D6B088;
+  --secondary-light: #F4E1CF;
+  --secondary-hover: #DDB58F;
+
+  /* ==========================
+     ACCENT COLORS
+  ========================== */
+  --accent: #8FA18D;
+  --accent-dark: #6F816E;
+  --accent-light: #C9D4C8;
+  --accent-hover: #7B8E79;
+
+  /* ==========================
+     BACKGROUNDS
+  ========================== */
+  --background: #FAF6F1;
+  --background-secondary: #F7F2EC;
+  --surface: #FFFFFF;
+  --card: #F5F1EC;
+  --card-hover: #EFE8E1;
+
+  /* ==========================
+     TEXT
+  ========================== */
+  --text: #2E2A27;
+  --text-primary: #2E2A27;
+  --text-secondary: #6D655E;
+  --text-muted: #9A938D;
+  --text-white: #FFFFFF;
+  --text-black: #000000;
+
+  /* ==========================
+     BORDER
+  ========================== */
+  --border: #DDD3C8;
+  --border-light: #ECE5DD;
+  --border-dark: #C7B9AA;
+
+  /* ==========================
+     STATUS
+  ========================== */
+  --success: #5F7D63;
+  --warning: #B07A3B;
+  --danger: #C84D4D;
+  --info: #7A4E2E;
+
+  /* ==========================
+     NAVBAR
+  ========================== */
+  --navbar-bg: #FFFFFF;
+  --navbar-text: var(--text);
+
+  /* ==========================
+     SIDEBAR
+  ========================== */
+  --sidebar-bg: #FFFFFF;
+  --sidebar-text: var(--text);
+  --sidebar-hover: #F4E1CF;
+  --sidebar-active: #7A4E2E;
+
+  /* ==========================
+     INPUTS
+  ========================== */
+  --input-bg: #FFFFFF;
+  --input-border: var(--border);
+  --input-focus: var(--primary);
+  --placeholder: var(--text-muted);
+
+  /* ==========================
+     BUTTONS
+  ========================== */
+  --btn-primary: var(--primary);
+  --btn-primary-hover: var(--primary-hover);
+
+  --btn-secondary: var(--secondary);
+  --btn-secondary-hover: var(--secondary-dark);
+
+  --btn-success: var(--success);
+  --btn-warning: var(--warning);
+  --btn-danger: var(--danger);
+
+  /* ==========================
+     LINKS
+  ========================== */
+  --link: var(--primary);
+  --link-hover: var(--primary-dark);
+
+  /* ==========================
+     ICONS
+  ========================== */
+  --icon: var(--primary);
+  --icon-hover: var(--primary-dark);
+
+  /* ==========================
+     SHADOWS
+  ========================== */
+  --shadow-xs: 0 1px 3px rgba(122, 78, 46, 0.05);
+  --shadow-sm: 0 2px 6px rgba(122, 78, 46, 0.08);
+  --shadow-md: 0 6px 16px rgba(122, 78, 46, 0.12);
+  --shadow-lg: 0 12px 30px rgba(122, 78, 46, 0.18);
+  --shadow-xl: 0 20px 45px rgba(122, 78, 46, 0.25);
+
+  /* ==========================
+     GRADIENTS
+  ========================== */
+  --gradient-primary: linear-gradient(135deg, #7A4E2E, #9A6A45);
+  --gradient-secondary: linear-gradient(135deg, #E8C4A0, #F4E1CF);
+  --gradient-accent: linear-gradient(135deg, #8FA18D, #C9D4C8);
+
+  /* ==========================
+     BORDER RADIUS
+  ========================== */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+  --radius-full: 999px;
+
+  /* ==========================
+     TRANSITIONS
+  ========================== */
+  --transition-fast: 0.2s ease;
+  --transition: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ======================================================
+   GLOBAL DEFAULTS
+   ====================================================== */
+
+html,
+body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+button {
+  transition: var(--transition);
+}
+
+input,
+textarea,
+select {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--input-focus);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder);
+}
+
+hr {
+  border-color: var(--border);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--text-white);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Global Text Colors */
+
+body{
+    color: var(--text-primary);
+}
+
+h1,h2,h3,h4,h5,h6{
+    color: var(--text-primary);
+}
+
+p{
+    color: var(--text-secondary);
+}
+
+span{
+    color: inherit;
+}
+
+label{
+    color: var(--text-primary);
+}
+
+input,
+textarea,
+select{
+    color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder{
+    color: var(--text-muted);
+}
+
+a{
+    color: var(--primary);
+}
+
+a:hover{
+    color: var(--primary-dark);
+}
+
+/* ==========================
+   GLOBAL TEXT COLORS
+========================== */
+
+body{
+    color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    color: var(--text-primary);
+}
+
+p{
+    color: var(--text-secondary);
+}
+
+span{
+    color: inherit;
+}
+
+strong,
+b{
+    color: var(--text-primary);
+}
+
+small{
+    color: var(--text-muted);
+}
+
+label{
+    color: var(--text-primary);
+}
+
+input,
+textarea,
+select{
+    color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder{
+    color: var(--text-muted);
+}
+
+button{
+    color: var(--text-white);
+}
+
+a{
+    color: var(--primary);
+}
+
+a:hover{
+    color: var(--primary-dark);
+}

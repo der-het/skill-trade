@@ -23,19 +23,17 @@
     flex-direction:column;
     justify-content:space-between;
 
-    background:rgba(255,255,255,.55);
+    background:rgba(255,253,251,.75);
 
     backdrop-filter:blur(16px);
 
-    border:1px solid rgba(255,255,255,.45);
+    border:1px solid var(--border);
 
     border-radius:18px;
 
-    box-shadow:
-        0 4px 24px rgba(192,65,183,.05),
-        0 1px 2px rgba(192,65,183,.02);
+    box-shadow:var(--shadow-md);
 
-    transition:.25s ease;
+    transition:var(--transition);
 
     cursor:pointer;
 
@@ -45,8 +43,7 @@
 
     transform:translateY(-6px);
 
-    box-shadow:
-        0 18px 40px rgba(162,35,156,.10);
+    box-shadow:var(--shadow-lg);
 
 }
 
@@ -56,7 +53,7 @@
 
 .kpi-card--highlight{
 
-    border:1px solid rgba(162,35,156,.20);
+    border:1px solid var(--primary-light);
 
 }
 
@@ -108,49 +105,49 @@
 
 .kpi__icon--primary{
 
-    background:rgba(162,35,156,.10);
+    background:rgba(122,78,46,.12);
 
-    color:#a2239c;
+    color:var(--primary);
 
 }
 
 .kpi__icon--secondary{
 
-    background:rgba(134,65,158,.10);
+    background:rgba(139,161,141,.12);
 
-    color:#86419e;
+    color:var(--accent);
 
 }
 
 .kpi__icon--tertiary{
 
-    background:rgba(77,100,0,.10);
+    background:rgba(107,143,113,.12);
 
-    color:#4d6400;
+    color:var(--success);
 
 }
 
 .kpi__icon--primary-container{
 
-    background:#c041b7;
+    background:var(--primary);
 
-    color:#110010;
+    color:var(--text-white);
 
 }
 
 .kpi__icon--secondary-container{
 
-    background:#e699fe;
+    background:var(--secondary);
 
-    color:#6c2785;
+    color:var(--primary-dark);
 
 }
 
 .kpi__icon--error{
 
-    background:rgba(186,26,26,.10);
+    background:rgba(184,92,92,.12);
 
-    color:#ba1a1a;
+    color:var(--danger);
 
 }
 
@@ -168,19 +165,19 @@
 
 .kpi__delta--up{
 
-    color:#4d6400;
+    color:var(--success);
 
 }
 
 .kpi__delta--down{
 
-    color:#ba1a1a;
+    color:var(--danger);
 
 }
 
 .kpi__delta--neutral{
 
-    color:#85717f;
+    color:var(--text-muted);
 
 }
 
@@ -200,7 +197,7 @@
 
     letter-spacing:-.2px;
 
-    color:#53424e;
+    color:var(--text-secondary);
 
 }
 
@@ -218,7 +215,7 @@
 
     font-weight:800;
 
-    color:#221920;
+    color:var(--text-primary);
 
 }
 

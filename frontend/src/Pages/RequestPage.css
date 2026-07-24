@@ -1,261 +1,489 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
 }
 
-.request-type-tabs {
-  display: flex;
-  gap: 16px;
-  margin: 20px 0;
+/* ==========================================
+   REQUEST TYPE TABS
+========================================== */
+
+.request-type-tabs{
+  display:flex;
+  gap:16px;
+  margin:20px 0;
+  flex-wrap:wrap;
 }
 
-.request-type-tabs button {
-  border: none;
-  outline: none;
-  background: #fff;
-  color: #555;
-  padding: 12px 24px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+.request-type-tabs button{
+
+  border:1px solid var(--border);
+  outline:none;
+
+  background:var(--surface);
+  color:var(--text-secondary);
+
+  padding:12px 24px;
+
+  border-radius:12px;
+
+  font-size:16px;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:var(--transition);
+
+  box-shadow:var(--shadow-sm);
+
 }
 
-.request-type-tabs button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+.request-type-tabs button:hover{
+
+  background:var(--secondary-light);
+
+  color:var(--primary);
+
+  border-color:var(--primary);
+
+  transform:translateY(-2px);
+
+  box-shadow:var(--shadow-md);
+
 }
 
-.request-type-tabs button.active {
-  background: linear-gradient(135deg, #8b2be2, #5b3df5);
-  color: white;
+.request-type-tabs button.active{
+
+  background:var(--gradient-primary);
+
+  color:var(--text-white);
+
+  border-color:transparent;
+
 }
 
-.whatsapp-btn {
-  width: 100%;
-  background: #25d366;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
+/* ==========================================
+   WHATSAPP BUTTON
+========================================== */
+
+.whatsapp-btn{
+
+  width:100%;
+
+  background:var(--btn-success);
+
+  color:var(--text-white);
+
+  border:none;
+
+  border-radius:12px;
+
+  padding:12px;
+
+  font-size:15px;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:var(--transition);
+
+  box-shadow:var(--shadow-sm);
+
 }
 
-.whatsapp-btn:hover {
-  background: #1ebe5d;
+.whatsapp-btn:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow:var(--shadow-md);
+
 }
 
-/* ===================== DASHBOARD ===================== */
+/* ==========================================
+   DASHBOARD
+========================================== */
 
-.dashboard-layout1 {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-  background: #f7f8fc;
+.dashboard-layout1{
+
+  display:flex;
+
+  width:100%;
+
+  min-height:100vh;
+
+  background:var(--background);
+
 }
 
-.dashboard-content1 {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  margin-left: 260px; /* Sidebar width */
-  min-height: 100vh;
+.dashboard-content1{
+
+  flex:1;
+
+  display:flex;
+
+  flex-direction:column;
+
+  margin-left:260px;
+
+  min-height:100vh;
+
+  transition:var(--transition);
+
 }
 
-.request-page {
-  flex: 1;
-  padding: 30px;
-  background: #f7f8fc;
+.request-page{
+
+  flex:1;
+
+  padding:30px;
+
+  background:var(--background);
+
 }
 
-/* ===================== REQUEST PAGE ===================== */
+/* ==========================================
+   HEADER
+========================================== */
 
-.request-page {
-  flex: 1;
-  padding: 30px;
-  background: #f7f8fc;
+.request-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:20px;
+
+  margin-bottom:30px;
+
+  flex-wrap:wrap;
+
 }
 
-/* ===================== HEADER ===================== */
+.request-header h2{
 
-.request-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
+  font-size:32px;
+
+  font-weight:700;
+
+  color:var(--text-primary);
+
 }
 
-.request-header h2 {
-  font-size: 32px;
-  color: #2b2b2b;
-  font-weight: 700;
+.request-header p{
+
+  margin-top:5px;
+
+  color:var(--text-secondary);
+
+  font-size:15px;
+
+  line-height:1.6;
+
 }
 
-.request-header p {
-  margin-top: 5px;
-  color: #777;
-  font-size: 15px;
+.request-search{
+
+  width:360px;
+
+  max-width:100%;
+
+  height:48px;
+
+  padding:0 18px;
+
+  border-radius:12px;
+
+  border:1px solid var(--input-border);
+
+  outline:none;
+
+  background:var(--input-bg);
+
+  color:var(--text-primary);
+
+  font-size:15px;
+
+  transition:var(--transition);
+
 }
 
-.request-search {
-  width: 360px;
-  max-width: 100%;
-  height: 48px;
-  padding: 0 18px;
-  border-radius: 12px;
-  border: 1px solid #ddd;
-  outline: none;
-  background: #fff;
-  font-size: 15px;
-  transition: 0.3s;
+.request-search::placeholder{
+
+  color:var(--text-muted);
+
 }
 
-.request-search:focus {
-  border-color: #a020f0;
-  box-shadow: 0 0 0 4px rgba(160, 32, 240, 0.12);
+.request-search:focus{
+
+  border-color:var(--primary);
+
+  background:var(--surface);
+
+  box-shadow:0 0 0 4px rgba(122,78,46,.12);
+
 }
 
-/* ===================== TABS ===================== */
+/* ==========================================
+   STATUS TABS
+========================================== */
 
-.request-tabs {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
+.request-tabs{
+
+  display:flex;
+
+  gap:15px;
+
+  margin-bottom:30px;
+
+  flex-wrap:wrap;
+
 }
 
-.request-tabs button {
-  border: none;
-  background: #fff;
-  padding: 13px 24px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  color: #666;
-  transition: 0.3s;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+.request-tabs button{
+
+  border:1px solid var(--border);
+
+  background:var(--surface);
+
+  color:var(--text-secondary);
+
+  padding:13px 24px;
+
+  border-radius:12px;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:var(--transition);
+
+  box-shadow:var(--shadow-sm);
+
 }
 
-.request-tabs button:hover {
-  transform: translateY(-2px);
+.request-tabs button:hover{
+
+  transform:translateY(-2px);
+
+  background:var(--secondary-light);
+
+  border-color:var(--primary);
+
+  color:var(--primary);
+
 }
 
-.request-tabs .active {
-  background: linear-gradient(90deg, #b120a7, #7c3aed);
-  color: #fff;
+.request-tabs button.active{
+
+  background:var(--gradient-primary);
+
+  color:var(--text-white);
+
+  border-color:transparent;
+
+  box-shadow:var(--shadow-md);
+
 }
 
-/* ===================== GRID ===================== */
+/* ==========================================
+   GRID
+========================================== */
 
-.request-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-  gap: 25px;
-  align-items: start;
+.request-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fill,minmax(380px,1fr));
+
+  gap:25px;
+
+  align-items:start;
+
 }
 
-/* ===================== EMPTY ===================== */
+/* ==========================================
+   EMPTY STATE
+========================================== */
 
-.empty-request {
-  grid-column: 1/-1;
-  background: #fff;
-  border-radius: 18px;
-  padding: 70px 20px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+.empty-request{
+
+  grid-column:1/-1;
+
+  background:var(--card);
+
+  border:1px solid var(--border);
+
+  border-radius:18px;
+
+  padding:70px 20px;
+
+  text-align:center;
+
+  box-shadow:var(--shadow-md);
+
 }
 
-.empty-request img {
-  width: 160px;
-  margin-bottom: 20px;
+.empty-request img{
+
+  width:160px;
+
+  margin-bottom:20px;
+
 }
 
-.empty-request h3 {
-  font-size: 26px;
-  color: #333;
-  margin-bottom: 10px;
+.empty-request h3{
+
+  font-size:26px;
+
+  color:var(--text-primary);
+
+  margin-bottom:10px;
+
 }
 
-.empty-request p {
-  color: #777;
-  font-size: 15px;
+.empty-request p{
+
+  color:var(--text-secondary);
+
+  font-size:15px;
+
+  line-height:1.7;
+
 }
 
-/* ===================== FOOTER GAP ===================== */
+/* ==========================================
+   FOOTER
+========================================== */
 
-.dashboard-content1 footer {
-  margin-top: auto;
+.dashboard-content1 footer{
+
+  margin-top:auto;
+
 }
 
-@media (max-width: 1200px) {
-  .request-grid {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+/* ==========================================
+   TEXT SELECTION
+========================================== */
+
+.request-page ::selection{
+
+  background:var(--primary);
+
+  color:var(--text-white);
+
+}
+
+.request-page ::-moz-selection{
+
+  background:var(--primary);
+
+  color:var(--text-white);
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width:1200px){
+
+  .request-grid{
+
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+
   }
+
 }
 
-@media (max-width: 992px) {
-  .dashboard-content1 {
-    margin-left: 0;
+@media (max-width:992px){
+
+  .dashboard-content1{
+
+    margin-left:0;
+
   }
 
-  .request-page {
-    padding: 20px;
+  .request-page{
+
+    padding:20px;
+
   }
 
-  .request-grid {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  .request-grid{
+
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+
   }
+
 }
 
-@media (max-width: 768px) {
-  .request-page {
-    padding: 15px;
+@media (max-width:768px){
+
+  .request-page{
+
+    padding:15px;
+
   }
 
-  .request-header {
-    flex-direction: column;
-    align-items: flex-start;
+  .request-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
   }
 
-  .request-search {
-    width: 100%;
+  .request-search{
+
+    width:100%;
+
   }
 
-  .request-tabs {
-    width: 100%;
+  .request-tabs{
+
+    width:100%;
+
   }
 
-  .request-tabs button {
-    flex: 1;
+  .request-tabs button{
+
+    flex:1;
+
   }
 
-  .request-grid {
-    grid-template-columns: 1fr;
+  .request-grid{
+
+    grid-template-columns:1fr;
+
   }
+
 }
 
-@media (max-width: 480px) {
-  .request-page {
-    padding: 12px;
+@media (max-width:480px){
+
+  .request-page{
+
+    padding:12px;
+
   }
 
-  .request-tabs {
-    flex-direction: column;
+  .request-tabs{
+
+    flex-direction:column;
+
   }
 
-  .request-tabs button {
-    width: 100%;
+  .request-tabs button{
+
+    width:100%;
+
   }
+
 }

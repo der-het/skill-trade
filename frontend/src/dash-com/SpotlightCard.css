@@ -1,22 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-:root{
-    --primary:#8B5CF6;
-    --secondary:#A855F7;
-    --bg:#F7F8FC;
-    --card:#ffffff;
-    --text:#2D2D42;
-    --text-light:#6B7280;
-    --border:#ECECF4;
-}
-
 /* ===================================
         Spotlight Card
 =================================== */
@@ -28,8 +11,9 @@
     overflow:hidden;
     display:grid;
     grid-template-columns:420px 1fr;
-    box-shadow:0 15px 40px rgba(0,0,0,.06);
+    box-shadow:var(--shadow-lg);
     border:1px solid var(--border);
+    transition:var(--transition);
 }
 
 /* ===================================
@@ -57,16 +41,18 @@
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(to top,
-    rgba(0,0,0,.75),
-    rgba(0,0,0,.1));
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.1)
+    );
 }
 
 .image-text{
     position:absolute;
     left:30px;
     bottom:30px;
-    color:#fff;
+    color:var(--text-white);
     z-index:2;
 }
 
@@ -100,24 +86,30 @@
 }
 
 .spotlight-tags span{
-    background:#F3EEFF;
+    background:var(--secondary-light);
     color:var(--primary);
     padding:8px 18px;
     border-radius:30px;
     font-size:13px;
     font-weight:600;
+    transition:var(--transition);
+}
+
+.spotlight-tags span:hover{
+    background:var(--primary);
+    color:var(--text-white);
 }
 
 .spotlight-content h1{
     font-size:42px;
-    color:var(--text);
+    color:var(--text-primary);
     margin-bottom:20px;
     line-height:1.2;
 }
 
 .spotlight-content p{
     font-size:17px;
-    color:var(--text-light);
+    color:var(--text-secondary);
     line-height:1.8;
     margin-bottom:35px;
 }
@@ -133,36 +125,36 @@
 }
 
 .explore-btn{
-    background:linear-gradient(135deg,var(--primary),var(--secondary));
-    color:#fff;
+    background:var(--gradient-primary);
+    color:var(--text-white);
     border:none;
     padding:15px 28px;
     border-radius:12px;
     font-size:15px;
     font-weight:600;
     cursor:pointer;
-    transition:.3s;
+    transition:var(--transition);
 }
 
 .explore-btn:hover{
     transform:translateY(-3px);
-    box-shadow:0 12px 28px rgba(139,92,246,.35);
+    box-shadow:var(--shadow-lg);
 }
 
 .dismiss-btn{
-    background:#fff;
-    color:#555;
+    background:var(--surface);
+    color:var(--text-secondary);
     border:1px solid var(--border);
     padding:15px 28px;
     border-radius:12px;
     font-size:15px;
     font-weight:600;
     cursor:pointer;
-    transition:.3s;
+    transition:var(--transition);
 }
 
 .dismiss-btn:hover{
-    background:#F7F8FC;
+    background:var(--background-secondary);
     border-color:var(--primary);
     color:var(--primary);
 }

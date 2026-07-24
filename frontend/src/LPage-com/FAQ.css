@@ -1,6 +1,6 @@
 .faq {
     padding: 90px 8%;
-    background:linear-gradient(135deg,#f9cde9,#FFF7FC,#f9cde9);
+    background: var(--background);
 }
 
 .faq-container {
@@ -15,8 +15,8 @@
 
 .faq-heading span {
     display: inline-block;
-    background: #eef2ff;
-    color: #9c27b0;
+    background: var(--secondary-light);
+    color: var(--primary);
     padding: 8px 18px;
     border-radius: 50px;
     font-size: 14px;
@@ -26,13 +26,13 @@
 .faq-heading h2 {
     margin-top: 18px;
     font-size: 42px;
-    color: #111827;
+    color: var(--text-primary);
     font-weight: 700;
 }
 
 .faq-heading p {
     margin-top: 15px;
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 17px;
     line-height: 1.7;
 }
@@ -44,17 +44,17 @@
 }
 
 .faq-item {
-    background: #ffffff;
+    background: var(--card);
     border-radius: 18px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
     overflow: hidden;
-    transition: .35s ease;
-    box-shadow: 0 8px 25px rgba(0,0,0,.05);
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
 }
 
 .faq-item.active {
-    border-color: #6366f1;
-    box-shadow: 0 18px 40px rgba(99,102,241,.15);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
 }
 
 .faq-question {
@@ -68,32 +68,32 @@
     cursor: pointer;
     font-size: 20px;
     font-weight: 600;
-    color: #111827;
+    color: var(--text-primary);
 }
 
 .icon {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #eef2ff;
-    color: #d846e5;
+    background: var(--secondary-light);
+    color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 26px;
-    transition: .3s;
+    transition: var(--transition);
 }
 
 .faq-item.active .icon {
-    background: #e546d8;
-    color: white;
+    background: var(--gradient-primary);
+    color: var(--text-white);
     transform: rotate(180deg);
 }
 
 .faq-answer {
     max-height: 0;
     overflow: hidden;
-    transition: all .4s ease;
+    transition: var(--transition);
 }
 
 .faq-answer.show {
@@ -102,7 +102,7 @@
 
 .faq-answer p {
     padding: 0 30px 28px;
-    color: #6b7280;
+    color: var(--text-secondary);
     line-height: 1.8;
     font-size: 16px;
 }
