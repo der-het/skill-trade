@@ -1,353 +1,592 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
 }
 
-:root {
-  --primary: #8b5cf6;
-  --bg: #f7f8fc;
-  --card: #ffffff;
-  --text: #2d2d42;
-  --text-light: #777;
-  --border: #ececf4;
+:root{
+    --primary:#8B5CF6;
+    --bg:#F7F8FC;
+    --card:#ffffff;
+    --text:#2D2D42;
+    --text-light:#777;
+    --border:#ECECF4;
 }
 
-.topbar-left.no-search {
-  flex: 0;
-}
-
-.topbar.no-search {
-  justify-content: space-between;
+body{
+    background:var(--bg);
 }
 
 /* ==========================
         TOPBAR
 ========================== */
 
-.topbar {
-  width: 100%;
-  height: 80px;
-  background: var(--card);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 30px;
-  border-bottom: 1px solid var(--border);
-  position: relative;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+.topbar{
+    width:100%;
+    min-height:80px;
+    background:var(--card);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:18px 30px;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    left:0;
+    z-index:100;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
 }
 
 /* ==========================
         LEFT
 ========================== */
 
-.topbar-left {
-  flex: 1;
-  display: flex;
-  align-items: center;
+.topbar-left{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    min-width:0;
 }
 
-/* Search */
+/* ==========================
+      MENU BUTTON
+========================== */
 
-.search-box {
-  width: 420px;
-  max-width: 100%;
-  height: 48px;
-  background: #f7f8fc;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  padding: 0 18px;
-  transition: 0.3s;
+.menu-btn{
+    display:none;
+    width:48px;
+    height:48px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#9C27B0,#7B1FA2);
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(123,31,162,.25);
 }
 
-.search-box:focus-within {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+.menu-btn:hover{
+    transform:translateY(-2px);
 }
 
-.search-box svg {
-  color: #888;
-  font-size: 16px;
+/* ==========================
+        SEARCH
+========================== */
+
+.search-box{
+    flex:1;
+    max-width:420px;
+    min-width:180px;
+    height:48px;
+    background:#F7F8FC;
+    border:1px solid var(--border);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    padding:0 18px;
+    transition:.3s;
 }
 
-.search-box input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  margin-left: 12px;
-  font-size: 15px;
-  color: var(--text);
+.search-box:focus-within{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(139,92,246,.12);
 }
 
-.search-box input::placeholder {
-  color: #999;
+.search-box svg{
+    color:#999;
+    font-size:17px;
+    flex-shrink:0;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    margin-left:12px;
+    color:var(--text);
+    font-size:15px;
+}
+
+.search-box input::placeholder{
+    color:#999;
 }
 
 /* ==========================
         RIGHT
 ========================== */
 
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-shrink:0;
 }
 
-/* Icon Buttons */
+/* ==========================
+      ICON BUTTONS
+========================== */
 
-.icon-btn {
-  width: 45px;
-  height: 45px;
-  border-radius: 12px;
-  background: #f7f8fc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  position: relative;
-  transition: 0.3s;
+.icon-btn{
+    width:45px;
+    height:45px;
+    border-radius:12px;
+    background:#F7F8FC;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    position:relative;
+    transition:.3s;
 }
 
-.icon-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  transform: translateY(-2px);
+.icon-btn:hover{
+    background:var(--primary);
+    color:#fff;
+    transform:translateY(-2px);
 }
 
-.icon-btn svg {
-  font-size: 18px;
+.icon-btn svg{
+    font-size:18px;
 }
 
-/* Notification Dot */
+/* Notification */
 
-.notification-dot {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ff4d4f;
-  border: 2px solid #fff;
+.notification-dot{
+    position:absolute;
+    width:9px;
+    height:9px;
+    background:#ff4d4f;
+    border-radius:50%;
+    top:10px;
+    right:10px;
+    border:2px solid white;
 }
 
 /* ==========================
         PROFILE
 ========================== */
 
-.profile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: 10px;
-  cursor: pointer;
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+    flex-shrink:0;
 }
 
-.profile img {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #8b5cf6;
+.profile img{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--primary);
 }
 
-.profile-info h4 {
-  font-size: 15px;
-  color: var(--text);
-  font-weight: 600;
+.profile-info{
+    display:flex;
+    flex-direction:column;
 }
 
-.profile-info p {
-  font-size: 12px;
-  color: var(--text-light);
+.profile-info h4{
+    font-size:15px;
+    font-weight:600;
+    color:var(--text);
 }
 
-/* ==========================
-      Large Laptop
-========================== */
-
-@media (max-width: 1200px) {
-  .search-box {
-    width: 320px;
-  }
-
-  .profile-info h4 {
-    font-size: 14px;
-  }
-
-  .profile-info p {
-    font-size: 11px;
-  }
+.profile-info p{
+    font-size:12px;
+    color:var(--text-light);
 }
 
 /* ==========================
-        Laptop
+      4K DISPLAY
 ========================== */
 
-@media (max-width: 992px) {
-  .topbar {
-    padding: 0 20px;
-  }
+@media (min-width:1800px){
 
-  .search-box {
-    width: 260px;
-  }
+.topbar{
+    padding:22px 80px;
+}
 
-  .profile-info {
-    display: none;
-  }
+.search-box{
+    max-width:550px;
+}
+
+.profile img{
+    width:54px;
+    height:54px;
+}
+
+.icon-btn{
+    width:50px;
+    height:50px;
+}
+
+}
+/* ==========================
+        LARGE DESKTOP
+========================== */
+
+@media (max-width:1600px){
+
+    .topbar{
+        padding:18px 40px;
+    }
+
+    .search-box{
+        max-width:480px;
+    }
+
 }
 
 /* ==========================
-        Tablet
+        DESKTOP
 ========================== */
 
-@media (max-width: 768px) {
-  .topbar {
-    height: auto;
-    padding: 15px;
-    flex-direction: column;
-    gap: 15px;
-    align-items: stretch;
-  }
+@media (max-width:1400px){
 
-  .topbar-left {
-    width: 100%;
-  }
+    .topbar{
+        padding:18px 30px;
+    }
 
-  .search-box {
-    width: 100%;
-  }
+    .search-box{
+        max-width:420px;
+    }
 
-  .topbar-right {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .profile img {
-    width: 42px;
-    height: 42px;
-  }
-
-  .icon-btn {
-    width: 42px;
-    height: 42px;
-  }
 }
 
 /* ==========================
-        Mobile
+        LARGE LAPTOP
 ========================== */
 
-@media (max-width: 576px) {
-  .topbar {
-    padding: 12px;
-  }
+@media (max-width:1200px){
 
-  .search-box {
-    height: 44px;
-  }
+    .topbar{
+        padding:16px 24px;
+    }
 
-  .search-box input {
-    font-size: 14px;
-  }
+    .search-box{
+        max-width:340px;
+    }
 
-  .topbar-right {
-    gap: 10px;
-  }
+    .profile-info h4{
+        font-size:14px;
+    }
 
-  .icon-btn {
-    width: 40px;
-    height: 40px;
-  }
+    .profile-info p{
+        font-size:11px;
+    }
 
-  .icon-btn svg {
-    font-size: 16px;
-  }
-
-  .profile img {
-    width: 40px;
-    height: 40px;
-  }
-
-  .profile-info {
-    display: none;
-  }
 }
 
 /* ==========================
-      Extra Small Mobile
+        LAPTOP
 ========================== */
 
-@media (max-width: 400px) {
-  .topbar-right {
-    gap: 6px;
-  }
+@media (max-width:992px){
 
-  .icon-btn {
-    width: 36px;
-    height: 36px;
-  }
+    .topbar{
+        padding:15px 20px;
+        gap:16px;
+    }
 
-  .icon-btn svg {
-    font-size: 15px;
-  }
+    .search-box{
+        max-width:260px;
+    }
 
-  .search-box {
-    padding: 0 12px;
-  }
+    .profile-info{
+        display:none;
+    }
 
-  .search-box input {
-    font-size: 13px;
-  }
 }
 
 /* ==========================
-      Mobile Menu Button
+      SMALL LAPTOP
 ========================== */
 
-.menu-btn {
-  display: none;
-  width: 48px;
-  height: 48px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #9c27b0, #7b1fa2);
-  color: #fff;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  margin-right: 15px;
-  box-shadow: 0 8px 18px rgba(156, 39, 176, 0.3);
-  transition: 0.3s;
+@media (max-width:900px){
+
+    .search-box{
+        max-width:220px;
+    }
+
+    .icon-btn{
+        width:42px;
+        height:42px;
+    }
+
 }
 
-.menu-btn:hover {
-  transform: scale(1.05);
+/* ==========================
+      TABLET LANDSCAPE
+========================== */
+
+@media (max-width:768px){
+
+.topbar{
+    height:70px;
+    min-height:70px;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 15px;
+    gap:10px;
 }
 
-@media (max-width: 768px) {
-  .menu-btn {
-    display: flex;
-  }
+.topbar-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex:1;
+}
 
-  .topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
+.search-box{
+    display:none; /* hide search on mobile */
+}
 
-  .search-box {
-    flex: 1;
-  }
+.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:auto;
+}
+
+.profile-info{
+    display:none;
+}
+
+.profile img{
+    width:40px;
+    height:40px;
+}
+
+.menu-btn{
+    display:flex;
+}
+
+}
+
+/* ==========================
+      TABLET PORTRAIT
+========================== */
+
+@media (max-width:640px){
+
+    .topbar{
+
+        padding:14px;
+
+    }
+
+    .topbar-right{
+
+        justify-content:center;
+
+    }
+
+    .profile{
+
+        width:100%;
+        justify-content:center;
+
+    }
+
+}
+
+/* ==========================
+        LARGE MOBILE
+========================== */
+
+@media (max-width:576px){
+
+    .topbar{
+        padding:12px;
+        gap:12px;
+    }
+
+    .topbar-left{
+        gap:10px;
+    }
+
+    .search-box{
+        height:44px;
+        padding:0 14px;
+    }
+
+    .search-box input{
+        font-size:14px;
+    }
+
+    .topbar-right{
+        gap:10px;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .icon-btn{
+        width:40px;
+        height:40px;
+    }
+
+    .icon-btn svg{
+        font-size:16px;
+    }
+
+    .profile img{
+        width:40px;
+        height:40px;
+    }
+
+    .profile-info{
+        display:none;
+    }
+
+    .menu-btn{
+        width:42px;
+        height:42px;
+        font-size:18px;
+    }
+
+}
+
+/* ==========================
+          MOBILE
+========================== */
+
+@media (max-width:430px){
+
+    .topbar{
+        padding:10px;
+    }
+
+    .topbar-right{
+        justify-content:center;
+        gap:8px;
+    }
+
+    .icon-btn{
+        width:38px;
+        height:38px;
+    }
+
+    .icon-btn svg{
+        font-size:15px;
+    }
+
+    .profile{
+        width:100%;
+        justify-content:center;
+    }
+
+    .menu-btn{
+        width:40px;
+        height:40px;
+        font-size:17px;
+    }
+
+}
+
+/* ==========================
+      EXTRA SMALL MOBILE
+========================== */
+
+@media (max-width:360px){
+
+    .topbar{
+        padding:8px;
+        gap:10px;
+    }
+
+    .search-box{
+        height:40px;
+        padding:0 12px;
+    }
+
+    .search-box input{
+        font-size:13px;
+    }
+
+    .icon-btn{
+        width:34px;
+        height:34px;
+    }
+
+    .icon-btn svg{
+        font-size:14px;
+    }
+
+    .profile img{
+        width:36px;
+        height:36px;
+    }
+
+    .menu-btn{
+        width:36px;
+        height:36px;
+        font-size:16px;
+    }
+
+}
+
+/* ==========================
+          320px DEVICES
+========================== */
+
+@media (max-width:320px){
+
+    .topbar-right{
+        gap:5px;
+    }
+
+    .search-box{
+        min-width:0;
+    }
+
+    .search-box input{
+        font-size:12px;
+    }
+
+    .profile{
+        justify-content:center;
+    }
+
+}
+
+/* ==========================
+      LANDSCAPE PHONES
+========================== */
+
+@media (max-height:500px) and (orientation:landscape){
+
+    .topbar{
+        flex-direction:row;
+        align-items:center;
+        padding:10px 15px;
+        min-height:65px;
+    }
+
+    .topbar-left{
+        width:auto;
+        flex:1;
+    }
+
+    .topbar-right{
+        width:auto;
+        flex-wrap:nowrap;
+    }
+
+    .search-box{
+        max-width:260px;
+    }
+
 }
