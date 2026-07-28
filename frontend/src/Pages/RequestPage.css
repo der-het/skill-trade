@@ -19,87 +19,114 @@
 }
 
 .request-type-tabs button{
-
   border:1px solid var(--border);
   outline:none;
-
   background:var(--surface);
   color:var(--text-secondary);
-
   padding:12px 24px;
-
   border-radius:12px;
-
   font-size:16px;
   font-weight:600;
-
   cursor:pointer;
-
   transition:var(--transition);
-
   box-shadow:var(--shadow-sm);
-
 }
 
 .request-type-tabs button:hover{
-
   background:var(--secondary-light);
-
   color:var(--primary);
-
   border-color:var(--primary);
-
   transform:translateY(-2px);
-
   box-shadow:var(--shadow-md);
-
 }
 
 .request-type-tabs button.active{
-
   background:var(--gradient-primary);
-
   color:var(--text-white);
-
   border-color:transparent;
-
 }
 
 /* ==========================================
-   WHATSAPP BUTTON
+   CARD ACTIONS & BUTTONS (EQUAL SIZE & CANCEL)
 ========================================== */
 
-.whatsapp-btn{
-
-  width:100%;
-
-  background:var(--btn-success);
-
-  color:var(--text-white);
-
-  border:none;
-
-  border-radius:12px;
-
-  padding:12px;
-
-  font-size:15px;
-  font-weight:600;
-
-  cursor:pointer;
-
-  transition:var(--transition);
-
-  box-shadow:var(--shadow-sm);
-
+.request-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
 }
 
-.whatsapp-btn:hover{
+.whatsapp-btn,
+.complete-btn {
+  flex: 1;
+  width: 0;
+  height: 50px;
+  box-sizing: border-box;
+  margin-top: 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  white-space: nowrap;
+}
 
-  transform:translateY(-2px);
+.whatsapp-btn {
+  background: var(--success);
+  color: var(--text-white);
+}
 
-  box-shadow:var(--shadow-md);
+.whatsapp-btn:hover {
+  background: var(--btn-success);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
 
+.complete-btn {
+  background: var(--success);
+  color: var(--text-white);
+}
+
+.complete-btn:hover {
+  background: var(--btn-success);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.cancel-btn {
+  width: 100%;
+  height: 50px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--danger);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cancel-btn:hover {
+  background: var(--secondary-light);
+  border-color: var(--danger);
+  color: var(--danger);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ==========================================
@@ -107,41 +134,25 @@
 ========================================== */
 
 .dashboard-layout1{
-
   display:flex;
-
   width:100%;
-
   min-height:100vh;
-
   background:var(--background);
-
 }
 
 .dashboard-content1{
-
   flex:1;
-
   display:flex;
-
   flex-direction:column;
-
   margin-left:260px;
-
   min-height:100vh;
-
   transition:var(--transition);
-
 }
 
 .request-page{
-
   flex:1;
-
   padding:30px;
-
   background:var(--background);
-
 }
 
 /* ==========================================
@@ -149,83 +160,49 @@
 ========================================== */
 
 .request-header{
-
   display:flex;
-
   justify-content:space-between;
-
   align-items:center;
-
   gap:20px;
-
   margin-bottom:30px;
-
   flex-wrap:wrap;
-
 }
 
 .request-header h2{
-
   font-size:32px;
-
   font-weight:700;
-
   color:var(--text-primary);
-
 }
 
 .request-header p{
-
   margin-top:5px;
-
   color:var(--text-secondary);
-
   font-size:15px;
-
   line-height:1.6;
-
 }
 
 .request-search{
-
   width:360px;
-
   max-width:100%;
-
   height:48px;
-
   padding:0 18px;
-
   border-radius:12px;
-
   border:1px solid var(--input-border);
-
   outline:none;
-
   background:var(--input-bg);
-
   color:var(--text-primary);
-
   font-size:15px;
-
   transition:var(--transition);
-
 }
 
 .request-search::placeholder{
-
   color:var(--text-muted);
-
 }
 
 .request-search:focus{
-
   border-color:var(--primary);
-
   background:var(--surface);
-
   box-shadow:0 0 0 4px rgba(122,78,46,.12);
-
 }
 
 /* ==========================================
@@ -233,63 +210,37 @@
 ========================================== */
 
 .request-tabs{
-
   display:flex;
-
   gap:15px;
-
   margin-bottom:30px;
-
   flex-wrap:wrap;
-
 }
 
 .request-tabs button{
-
   border:1px solid var(--border);
-
   background:var(--surface);
-
   color:var(--text-secondary);
-
   padding:13px 24px;
-
   border-radius:12px;
-
   font-size:15px;
-
   font-weight:600;
-
   cursor:pointer;
-
   transition:var(--transition);
-
   box-shadow:var(--shadow-sm);
-
 }
 
 .request-tabs button:hover{
-
   transform:translateY(-2px);
-
   background:var(--secondary-light);
-
   border-color:var(--primary);
-
   color:var(--primary);
-
 }
 
 .request-tabs button.active{
-
   background:var(--gradient-primary);
-
   color:var(--text-white);
-
   border-color:transparent;
-
   box-shadow:var(--shadow-md);
-
 }
 
 /* ==========================================
@@ -297,15 +248,10 @@
 ========================================== */
 
 .request-grid{
-
   display:grid;
-
   grid-template-columns:repeat(auto-fill,minmax(380px,1fr));
-
   gap:25px;
-
   align-items:start;
-
 }
 
 /* ==========================================
@@ -313,49 +259,30 @@
 ========================================== */
 
 .empty-request{
-
   grid-column:1/-1;
-
   background:var(--card);
-
   border:1px solid var(--border);
-
   border-radius:18px;
-
   padding:70px 20px;
-
   text-align:center;
-
   box-shadow:var(--shadow-md);
-
 }
 
 .empty-request img{
-
   width:160px;
-
   margin-bottom:20px;
-
 }
 
 .empty-request h3{
-
   font-size:26px;
-
   color:var(--text-primary);
-
   margin-bottom:10px;
-
 }
 
 .empty-request p{
-
   color:var(--text-secondary);
-
   font-size:15px;
-
   line-height:1.7;
-
 }
 
 /* ==========================================
@@ -363,9 +290,7 @@
 ========================================== */
 
 .dashboard-content1 footer{
-
   margin-top:auto;
-
 }
 
 /* ==========================================
@@ -373,19 +298,13 @@
 ========================================== */
 
 .request-page ::selection{
-
   background:var(--primary);
-
   color:var(--text-white);
-
 }
 
 .request-page ::-moz-selection{
-
   background:var(--primary);
-
   color:var(--text-white);
-
 }
 
 /* ==========================================
@@ -393,97 +312,53 @@
 ========================================== */
 
 @media (max-width:1200px){
-
   .request-grid{
-
     grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-
   }
-
 }
 
 @media (max-width:992px){
-
   .dashboard-content1{
-
     margin-left:0;
-
   }
-
   .request-page{
-
     padding:20px;
-
   }
-
   .request-grid{
-
     grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-
   }
-
 }
 
 @media (max-width:768px){
-
   .request-page{
-
     padding:15px;
-
   }
-
   .request-header{
-
     flex-direction:column;
-
     align-items:flex-start;
-
   }
-
   .request-search{
-
     width:100%;
-
   }
-
   .request-tabs{
-
     width:100%;
-
   }
-
   .request-tabs button{
-
     flex:1;
-
   }
-
   .request-grid{
-
     grid-template-columns:1fr;
-
   }
-
 }
 
 @media (max-width:480px){
-
   .request-page{
-
     padding:12px;
-
   }
-
   .request-tabs{
-
     flex-direction:column;
-
   }
-
   .request-tabs button{
-
     width:100%;
-
   }
-
 }

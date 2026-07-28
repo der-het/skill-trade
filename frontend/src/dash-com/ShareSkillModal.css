@@ -45,21 +45,28 @@
   border-color: var(--input-focus);
 }
 
+/* ==========================================================
+   BUTTONS LAYOUT - EQUAL WIDTH FIX
+   ========================================================== */
 .share-modal-buttons {
   margin-top: 20px;
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+  gap: 12px;        /* Consistent space between both buttons */
+  width: 100%;
 }
 
 .share-modal button {
-  padding: 10px 18px;
+  flex: 1;          /* Forces both buttons to take up 50% width each */
+  padding: 12px 18px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
   transition: var(--transition);
 }
 
+/* Specific Button Styles */
 .cancel-btn {
   background: var(--background-secondary);
   color: var(--text-primary);

@@ -6,8 +6,9 @@ import { getDashboardStatistics } from "../../API/admin.api";
 import ASidebar from "../components/ASidebar";
 import ATopBar from "../components/ATopbar";
 import KpiGrid from "../components/KpiGrid";
-// import UsersTable from "../components/UsersTable";
-// import ActivityTimeline from "../components/ActivityTimeline";
+import ARecentActivityCard from "../components/ARecentActivityCard";
+import ASystemAlertsCard from "../components/ASystemAlertsCard";
+import ASkillChartCard from "../components/ASkillChartCard";
 
 function ADashboard() {
   const [dashboardData, setDashboardData] = useState(null);
@@ -20,9 +21,7 @@ function ADashboard() {
   const fetchDashboard = async () => {
     try {
       const response = await getDashboardStatistics();
-
       console.log("Dashboard Response:", response);
-
       setDashboardData(response.data.data);
     } catch (error) {
       console.error("Dashboard Error:", error);
@@ -46,24 +45,27 @@ function ADashboard() {
           <div className="dashboard-header">
             <div>
               <h2 className="dashboard-header__title">Dashboard Overview</h2>
-
               <p className="dashboard-header__subtitle">
                 Monitor your community growth and platform health.
               </p>
             </div>
 
             <div className="dashboard-header__actions">
-              {/* <button className="btn btn--outline">Last 30 Days</button> */}
-
-              {/* <button className="btn btn--primary">New Report</button> */}
+              {/* Optional header buttons */}
             </div>
           </div>
 
           <KpiGrid dashboardData={dashboardData} />
 
           <div className="bottom-grid">
-            {/* <UsersTable /> */}
-            {/* <ActivityTimeline /> */}
+            {/* Left Column */}
+            <ARecentActivityCard activities={dashboardData?.recentActivities} />
+
+            {/* Right Column */}
+            <div className="right-column-grid">
+              <ASystemAlertsCard alerts={dashboardData?.systemAlerts} />
+              <ASkillChartCard chartData={dashboardData?.weeklyRegistrations} />
+            </div>
           </div>
         </main>
       </div>

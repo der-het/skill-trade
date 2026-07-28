@@ -1,15 +1,15 @@
 .request-card {
   position: relative;
   background: var(--card);
-  border-radius: 20px;
-  padding: 22px;
+  border-radius: 16px;
+  padding: 16px;
   box-shadow: var(--shadow-md);
   transition: var(--transition);
   border: 1px solid var(--border);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: 650px;
+  height: auto;
 }
 
 .request-actions {
@@ -17,16 +17,16 @@
 }
 
 .request-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
 }
 
 .complete-btn {
   width: 100%;
-  margin-top: 10px;
-  padding: 12px;
+  margin-top: 0px;
+  padding: 10px;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--btn-success);
   color: var(--text-white);
   font-weight: 600;
@@ -42,14 +42,14 @@
 
 .request-badge {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: 14px;
+  right: 14px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 30px;
-  font-size: 12px;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -73,16 +73,16 @@
 .request-profile {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 22px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .request-profile img {
-  width: 85px;
-  height: 85px;
-  border-radius: 18px;
+  width: 65px;
+  height: 65px;
+  border-radius: 14px;
   object-fit: cover;
-  border: 4px solid var(--background-secondary);
+  border: 3px solid var(--background-secondary);
 }
 
 .request-info {
@@ -90,31 +90,32 @@
 }
 
 .request-info h3 {
-  font-size: 22px;
+  font-size: 18px;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .request-location {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   color: var(--text-secondary);
-  font-size: 14px;
-  margin-bottom: 10px;
+  font-size: 13px;
+  margin-bottom: 6px;
 }
 
 .request-rating {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-weight: 600;
   color: var(--text-primary);
+  font-size: 13px;
 }
 
 .request-rating span {
   color: var(--primary);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .star {
@@ -126,66 +127,60 @@
 .request-skills {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 22px;
-  min-height: 135px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .teach-box,
 .learn-box {
   background: var(--background-secondary);
-  border-radius: 14px;
-  padding: 15px;
-  min-height: 135px;
+  border-radius: 12px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
 }
 
 .teach-box h5,
 .learn-box h5 {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .skill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .skill-list span {
-  background: var(--gradient-primary);
-  color: var(--text-white);
-  font-size: 12px;
-  padding: 7px 12px;
-  border-radius: 30px;
+    background: var(--gradient-primary);
+    color: var(--text-white);
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 20px;
 }
 
-.learn-box .skill-list span {
-  background: var(--gradient-secondary);
-}
 
 /* ================= MESSAGE ================= */
 
 .request-message {
   background: var(--background-secondary);
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 22px;
-  min-height: 135px;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
 }
 
 .request-message h4 {
   color: var(--text-primary);
-  margin-bottom: 10px;
-  font-size: 15px;
+  margin-bottom: 6px;
+  font-size: 13px;
 }
 
 .request-message p {
   color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* ================= BUTTONS ================= */
@@ -193,41 +188,41 @@
 .request-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 20px;
+  gap: 10px;
+  margin-top: 10px;
 }
 
 .accept-btn {
   flex: 1;
-  height: 52px;
+  height: 50px;
   border: none;
   outline: none;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--gradient-primary);
   color: var(--text-white);
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: var(--transition);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .accept-btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .reject-btn {
-  width: 110px;
-  height: 52px;
-  border: 2px solid var(--border);
+  width: 90px;
+  height: 50px;
+  border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
-  border-radius: 12px;
-  font-size: 17px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: var(--transition);
@@ -250,15 +245,15 @@
 /* ================= STATUS ================= */
 
 .request-status {
-  padding: 15px;
-  border-radius: 12px;
+  padding: 10px;
+  border-radius: 10px;
   text-align: center;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .accepted-status {
@@ -271,281 +266,28 @@
   color: var(--danger);
 }
 
-/* ================= RESPONSIVE ================= */
 
-/* ========================= 1400px ========================= */
-
-@media (max-width: 1400px) {
-  .request-grid {
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  }
+.cancel-btn1 {
+  width: 100%;
+  height: 50px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--danger);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-/* ========================= 1200px ========================= */
-
-@media (max-width: 1200px) {
-  .request-page {
-    padding: 25px;
-  }
-
-  .request-grid {
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  }
-
-  .request-header h2 {
-    font-size: 30px;
-  }
-}
-
-/* ========================= 992px (Laptop) ========================= */
-
-@media (max-width: 992px) {
-  .request-page {
-    padding: 20px;
-  }
-
-  .request-grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-  }
-
-  .request-header {
-    gap: 15px;
-  }
-
-  .request-search {
-    width: 300px;
-  }
-
-  .request-card {
-    padding: 20px;
-  }
-
-  .request-profile img {
-    width: 80px;
-    height: 80px;
-  }
-
-  .request-info h3 {
-    font-size: 22px;
-  }
-
-  .request-actions {
-    gap: 12px;
-  }
-
-  .reject-btn {
-    width: 110px;
-  }
-}
-
-/* ========================= 768px (Tablet) ========================= */
-
-@media (max-width: 768px) {
-  .request-page {
-    padding: 18px;
-  }
-
-  .request-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .request-search {
-    width: 100%;
-  }
-
-  .request-tabs {
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 5px;
-  }
-
-  .request-tabs button {
-    white-space: nowrap;
-  }
-
-  .request-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .request-card {
-    padding: 18px;
-    height: auto;
-  }
-
-  .request-profile {
-    gap: 15px;
-  }
-
-  .request-profile img {
-    width: 80px;
-    height: 80px;
-  }
-
-  .request-skills {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .request-message {
-    min-height: auto;
-  }
-}
-
-/* ========================= 600px ========================= */
-
-@media (max-width: 600px) {
-  .request-profile {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .request-location,
-  .request-rating {
-    justify-content: center;
-  }
-
-  .request-badge {
-    position: static;
-    margin: 0 auto 15px;
-    width: fit-content;
-  }
-
-  .request-skills {
-    grid-template-columns: 1fr;
-  }
-
-  .request-actions {
-    flex-direction: column;
-  }
-
-  .accept-btn,
-  .reject-btn {
-    width: 100%;
-    height: 48px;
-  }
-
-  .reject-btn {
-    border-width: 1px;
-  }
-}
-
-/* ========================= 480px (Mobile) ========================= */
-
-@media (max-width: 480px) {
-  .request-page {
-    padding: 15px;
-  }
-
-  .request-header h2 {
-    font-size: 24px;
-  }
-
-  .request-header p {
-    font-size: 14px;
-  }
-
-  .request-tabs {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .request-tabs button {
-    width: 100%;
-  }
-
-  .request-card {
-    padding: 15px;
-    border-radius: 16px;
-  }
-
-  .request-profile img {
-    width: 70px;
-    height: 70px;
-  }
-
-  .request-info h3 {
-    font-size: 18px;
-  }
-
-  .request-location {
-    font-size: 13px;
-  }
-
-  .request-rating {
-    font-size: 14px;
-  }
-
-  .request-message {
-    padding: 12px;
-  }
-
-  .request-message p {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .skill-list span {
-    font-size: 11px;
-    padding: 6px 10px;
-  }
-
-  .accept-btn,
-  .reject-btn {
-    height: 45px;
-    font-size: 15px;
-  }
-}
-
-/* ========================= 360px ========================= */
-
-@media (max-width: 360px) {
-  .request-page {
-    padding: 10px;
-  }
-
-  .request-card {
-    padding: 12px;
-  }
-
-  .request-profile img {
-    width: 60px;
-    height: 60px;
-  }
-
-  .request-info h3 {
-    font-size: 16px;
-  }
-
-  .request-location,
-  .request-rating {
-    font-size: 12px;
-  }
-
-  .skill-list {
-    gap: 6px;
-  }
-
-  .skill-list span {
-    font-size: 10px;
-    padding: 5px 8px;
-  }
-
-  .request-message h4 {
-    font-size: 13px;
-  }
-
-  .request-message p {
-    font-size: 12px;
-  }
-
-  .accept-btn,
-  .reject-btn {
-    height: 42px;
-    font-size: 14px;
-  }
+.cancel-btn1:hover {
+  background: var(--secondary-light);
+  border-color: var(--danger);
+  color: var(--danger);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }

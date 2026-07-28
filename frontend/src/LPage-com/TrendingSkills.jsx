@@ -23,10 +23,6 @@ function TrendingSkills() {
           </p>
         </div>
 
-        <button className="view-btn">
-          View All 150+ Categories
-          <FaArrowRight />
-        </button>
       </div>
 
       {/* Cards */}

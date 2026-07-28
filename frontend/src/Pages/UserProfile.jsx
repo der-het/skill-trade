@@ -93,116 +93,116 @@ export default function UserProfile() {
   }
 
   return (
-    <div className="profile-page">
-      <div className="back-section">
-        <button className="back-btn" onClick={() => navigate("/desh")}>
+    <>
+      <div className="back-section1">
+        <button className="back-btn1" onClick={() => navigate("/desh")}>
           ← Back to Dashboard
         </button>
       </div>
-      {/* Header */}
+      <div className="profile-page">
+        <div className="profile-header-card">
+          <div className="profile-left">
+            <img
+              src={
+                user.profileImage
+                  ? `http://localhost:5000/${user.profileImage.replace(/\\/g, "/")}`
+                  : "/user-account.svg"
+              }
+              alt={user.fullName}
+              className="profile-avatar"
+            />
 
-      <div className="profile-header-card">
-        <div className="profile-left">
-          <img
-            src={
-              user.profileImage
-                ? `http://localhost:5000/${user.profileImage.replace(/\\/g, "/")}`
-                : "/user-account.svg"
-            }
-            alt={user.fullName}
-            className="profile-avatar"
-          />
+            <div className="profile-details">
+              <h1>{user.fullName}</h1>
 
-          <div className="profile-details">
-            <h1>{user.fullName}</h1>
+              <div className="profile-meta">
+                <span className="badge">{user.experienceLevel}</span>
+              </div>
+            </div>
+          </div>
 
-            <div className="profile-meta">
-              <span className="badge">{user.experienceLevel}</span>
+          <button
+            className="message-btn"
+            onClick={handleSendRequest}
+            disabled={sending || requestSent}
+          >
+            {sending
+              ? "Sending..."
+              : requestSent
+                ? "Request Sent"
+                : "Send Skill Request"}
+          </button>
+        </div>
+
+        {/* Main */}
+
+        <div className="profile-content">
+          {/* Left */}
+
+          <div className="left-column">
+            <div className="section-card">
+              <h2>📚 Skills I Can Teach</h2>
+
+              <div className="skill-container">
+                {user.teachSkills?.length ? (
+                  user.teachSkills.map((skill, index) => (
+                    <span key={index} className="skill-chip">
+                      {skill}
+                    </span>
+                  ))
+                ) : (
+                  <p>No teaching skills added.</p>
+                )}
+              </div>
+            </div>
+
+            <div className="section-card">
+              <h2>🎯 Skills I Want To Learn</h2>
+
+              <div className="skill-container">
+                {user.learnSkills?.length ? (
+                  user.learnSkills.map((skill, index) => (
+                    <span key={index} className="skill-chip">
+                      {skill}
+                    </span>
+                  ))
+                ) : (
+                  <p>No learning skills added.</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Right */}
+
+          <div className="right-column">
+            <div className="section-card">
+              <h2>About</h2>
+
+              <p className="about-text">
+                {user.bio ||
+                  "This user hasn't added any information about themselves yet."}
+              </p>
+            </div>
+
+            <div className="section-card">
+              <h2>Profile Details</h2>
+
+              <div className="info-row">
+                <span>📍 City</span>
+
+                <strong>{user.city || "N/A"}</strong>
+              </div>
+
+              <div className="info-row">
+                <span>⭐ Experience</span>
+
+                <strong>{user.experienceLevel}</strong>
+              </div>
             </div>
           </div>
         </div>
-
-        <button
-          className="message-btn"
-          onClick={handleSendRequest}
-          disabled={sending || requestSent}
-        >
-          {sending
-            ? "Sending..."
-            : requestSent
-              ? "Request Sent"
-              : "Send Skill Request"}
-        </button>
       </div>
-
-      {/* Main */}
-
-      <div className="profile-content">
-        {/* Left */}
-
-        <div className="left-column">
-          <div className="section-card">
-            <h2>📚 Skills I Can Teach</h2>
-
-            <div className="skill-container">
-              {user.teachSkills?.length ? (
-                user.teachSkills.map((skill, index) => (
-                  <span key={index} className="skill-chip">
-                    {skill}
-                  </span>
-                ))
-              ) : (
-                <p>No teaching skills added.</p>
-              )}
-            </div>
-          </div>
-
-          <div className="section-card">
-            <h2>🎯 Skills I Want To Learn</h2>
-
-            <div className="skill-container">
-              {user.learnSkills?.length ? (
-                user.learnSkills.map((skill, index) => (
-                  <span key={index} className="skill-chip">
-                    {skill}
-                  </span>
-                ))
-              ) : (
-                <p>No learning skills added.</p>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Right */}
-
-        <div className="right-column">
-          <div className="section-card">
-            <h2>About</h2>
-
-            <p className="about-text">
-              {user.bio ||
-                "This user hasn't added any information about themselves yet."}
-            </p>
-          </div>
-
-          <div className="section-card">
-            <h2>Profile Details</h2>
-
-            <div className="info-row">
-              <span>📍 City</span>
-
-              <strong>{user.city || "N/A"}</strong>
-            </div>
-
-            <div className="info-row">
-              <span>⭐ Experience</span>
-
-              <strong>{user.experienceLevel}</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </>
   );
 }

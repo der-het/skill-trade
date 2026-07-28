@@ -1,0 +1,32 @@
+.chart-card {
+  padding: 24px;
+}
+
+.chart-card .card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.chart-placeholder {
+  height: 130px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 15px;
+}
+
+.chart-bar {
+  flex: 1;
+  background: var(--accent-color, #a38c79);
+  border-radius: 6px 6px 0 0;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.chart-bar:hover {
+  opacity: 1;
+  transform: scaleY(1.03);
+}

@@ -290,3 +290,22 @@
 }
 
 }
+
+.info-toast {
+  background: #ffffff !important;
+  color: #4b5563 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+}
+
+.info-toast .Toastify__progress-bar {
+  background: #f84c4c !important;
+}
+
+.info-toast .Toastify__toast-icon svg {
+  fill: #f84c4c !important;
+}
+
+.info-toast .Toastify__close-button {
+  color: #9ca3af !important;
+}

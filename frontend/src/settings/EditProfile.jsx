@@ -211,11 +211,7 @@ const EditProfile = ({ profile, setProfile }) => {
         </div>
 
         <div className="profile-buttons">
-          <button type="button" className="cancel-btn" onClick={handleCancel}>
-            <FaTimes />
-            <span>Cancel</span>
-          </button>
-
+         
           <button type="button" className="save-btn" onClick={handleSave}>
             <FaSave />
             <span>Save Changes</span>

@@ -62,7 +62,11 @@ const BrowseSkills = () => {
 
   // Left Swipe
   const handleSkip = () => {
-    alert("Mentor Skipped");
+    toast.info("Mentor Skipped", {
+      className: "info-toast",
+      icon: "⏭️",
+    });
+
     nextCard();
   };
 
@@ -109,7 +113,11 @@ const BrowseSkills = () => {
 
   // Swipe Left
   const handleSwipeLeft = () => {
-    alert("Mentor Skipped");
+    toast.info("Mentor Skipped", {
+      className: "info-toast",
+      icon: "⏭️",
+    });
+
     nextCard();
   };
 

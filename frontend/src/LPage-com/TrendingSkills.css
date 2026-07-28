@@ -48,29 +48,7 @@ body{
     color:var(--text-secondary);
 }
 
-.view-btn{
-    margin-top:15px;
 
-    display:flex;
-    align-items:center;
-    gap:10px;
-
-    background:none;
-    border:none;
-
-    color:var(--primary);
-
-    font-size:23px;
-    font-weight:600;
-
-    cursor:pointer;
-
-    transition:var(--transition);
-}
-
-.view-btn:hover{
-    gap:18px;
-}
 
 /* =======================
       GRID

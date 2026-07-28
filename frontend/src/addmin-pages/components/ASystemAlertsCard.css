@@ -1,0 +1,59 @@
+.alerts-card {
+  padding: 24px;
+}
+
+.alerts-card .card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.alerts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alert-banner:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.05));
+}
+
+.alert--success {
+  background: #5b8e88;
+  color: #ffffff;
+}
+
+.alert--primary {
+  background: #c39a6b;
+  color: #ffffff;
+}
+
+.alert--muted {
+  background: #ad9e92;
+  color: #ffffff;
+}
+
+.alert-icon {
+  font-size: 14px;
+}
+
+.alert-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.alert-text strong {
+  font-weight: 600;
+}

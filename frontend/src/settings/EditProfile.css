@@ -191,26 +191,7 @@
   flex-wrap: wrap;
 }
 
-.cancel-btn {
-  min-width: 150px;
-  height: 52px;
-  border: none;
-  border-radius: 14px;
-  background: var(--background-secondary);
-  color: var(--text-primary);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-}
 
-.cancel-btn:hover {
-  background: var(--secondary-light);
-}
 
 .save-btn {
   min-width: 190px;
@@ -273,7 +254,7 @@
     flex-direction: column;
   }
 
-  .cancel-btn,
+  .cancel-btn1,
   .save-btn {
     width: 100%;
   }

@@ -113,7 +113,7 @@ const RequestCard = ({
             </>
           ) : (
             <button
-              className="reject-btn"
+              className="cancel-btn1"
               onClick={() => onCancel(request._id)}
             >
               ❌ Cancel Request

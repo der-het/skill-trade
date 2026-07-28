@@ -53,7 +53,7 @@ export default function Login() {
       localStorage.setItem("user", JSON.stringify(response.data.user));
 
       toast.success(`Welcome back, ${response.data.user.fullName}! 👋`, {
-        className: "success-toast",
+       
         icon: "🎉",
       });
 
