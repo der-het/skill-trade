@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import "./ADashbord.css";
 
-import { getDashboardStatistics } from "../../API/admin.api";
+import {
+  getDashboardStatistics,
+  getWeeklyRegistrations,
+  getRecentActivities,
+} from "../../API/admin.api";
 
 import ASidebar from "../components/ASidebar";
 import ATopBar from "../components/ATopbar";
@@ -13,10 +17,24 @@ import ASkillChartCard from "../components/ASkillChartCard";
 function ADashboard() {
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [weeklyRegistrations, setWeeklyRegistrations] = useState([]);
+  const [recentActivities, setRecentActivities] = useState([]);
 
   useEffect(() => {
     fetchDashboard();
+    fetchWeeklyRegistrations();
+    fetchRecentActivities();
   }, []);
+
+  const fetchRecentActivities = async () => {
+    try {
+      const response = await getRecentActivities();
+
+      setRecentActivities(response.data.data);
+    } catch (error) {
+      console.error("Recent Activities Error:", error);
+    }
+  };
 
   const fetchDashboard = async () => {
     try {
@@ -27,6 +45,18 @@ function ADashboard() {
       console.error("Dashboard Error:", error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchWeeklyRegistrations = async () => {
+    try {
+      const response = await getWeeklyRegistrations();
+      console.log("Fetching weekly registrations...");
+      setWeeklyRegistrations(response.data.data);
+
+      console.log("week api:", response.data);
+    } catch (error) {
+      console.error(error);
     }
   };
 
@@ -59,12 +89,12 @@ function ADashboard() {
 
           <div className="bottom-grid">
             {/* Left Column */}
-            <ARecentActivityCard activities={dashboardData?.recentActivities} />
+            <ARecentActivityCard activities={recentActivities} />
 
             {/* Right Column */}
             <div className="right-column-grid">
               <ASystemAlertsCard alerts={dashboardData?.systemAlerts} />
-              <ASkillChartCard chartData={dashboardData?.weeklyRegistrations} />
+              <ASkillChartCard chartData={weeklyRegistrations} />
             </div>
           </div>
         </main>

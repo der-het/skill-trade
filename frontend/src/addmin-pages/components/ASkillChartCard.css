@@ -10,23 +10,43 @@
 }
 
 .chart-placeholder {
-  height: 130px;
+  height: 220px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 15px;
+  padding: 20px 0;
+}
+
+.chart-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .chart-bar {
-  flex: 1;
+  width: 28px;
+  min-height: 6px;
   background: var(--accent-color, #a38c79);
   border-radius: 6px 6px 0 0;
   opacity: 0.85;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    height 0.3s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .chart-bar:hover {
   opacity: 1;
   transform: scaleY(1.03);
+}
+
+.chart-label {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
 }

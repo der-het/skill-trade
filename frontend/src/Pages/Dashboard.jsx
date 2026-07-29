@@ -12,7 +12,7 @@ import Sidebar from "../dash-com/Sidebar";
 import Topbar from "../dash-com/Topbar";
 import MentorCard from "../dash-com/MentorCard";
 import Footer1 from "../Layout/Footer1";
-import SpotlightCard from "../dash-com/SpotlightCard";
+import SkillInsightCard from "../../src/dash-com/SkillInsightCard";
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -156,7 +156,7 @@ const Dashboard = () => {
             </div>
 
             <div className="mentor-grid2">
-              {users.slice(0, 3).map((user) => (
+              {users.slice(0, 4).map((user) => (
                 <MentorCard
                   key={user._id}
                   userId={user._id}
@@ -173,7 +173,7 @@ const Dashboard = () => {
               ))}
             </div>
 
-            <SpotlightCard />
+            <SkillInsightCard />
 
             <Footer1 />
             <SearchOverlay

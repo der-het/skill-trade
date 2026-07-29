@@ -50,7 +50,7 @@ const getAllUsersByCat = async (req, res) => {
     }
 
     // Onboarding
-    if (onboardingCompleted !== undefined) {
+    if (onboardingCompleted !== undefined && onboardingCompleted !== "") {
       filter.onboardingCompleted = onboardingCompleted === "true";
     }
 
@@ -199,9 +199,146 @@ const getDashboardStatistics = async (req, res) => {
   }
 };
 
+const getWeeklyRegistrations = async (req, res) => {
+  try {
+    const sevenDaysAgo = new Date();
+
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const users = await User.find({
+      createdAt: {
+        $gte: sevenDaysAgo,
+      },
+    }).select("createdAt");
+
+    const registrations = [];
+
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date();
+
+      date.setDate(date.getDate() - i);
+
+      registrations.push({
+        day: date.toLocaleDateString("en-US", {
+          weekday: "short",
+        }),
+        date: date.toDateString(),
+        count: 0,
+      });
+    }
+
+    users.forEach((user) => {
+      const userDate = new Date(user.createdAt).toDateString();
+
+      const day = registrations.find((item) => item.date === userDate);
+
+      if (day) {
+        day.count++;
+      }
+    });
+
+    const chartData = registrations.map(({ day, count }) => ({
+      day,
+      count,
+    }));
+
+    return res.status(200).json({
+      success: true,
+      data: chartData,
+    });
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+const getRecentActivities = async (req, res) => {
+  try {
+    const recentUsers = await User.find()
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .select("fullName createdAt");
+
+    const recentRequests = await SkillRequest.find()
+      .populate("sender", "fullName")
+      .populate("receiver", "fullName")
+      .sort({ createdAt: -1 })
+      .limit(5);
+
+    const activities = [];
+
+    // User registrations
+    recentUsers.forEach((user) => {
+      activities.push({
+        type: "register",
+        icon: "👤",
+        title: user.fullName,
+        description: "Registered a new account",
+        createdAt: user.createdAt,
+      });
+    });
+
+    // Skill requests
+    recentRequests.forEach((request) => {
+      let description = "";
+
+      switch (request.status) {
+        case "Pending":
+          description = "Sent a skill request";
+          break;
+
+        case "Accepted":
+          description = "Accepted a skill request";
+          break;
+
+        case "Completed":
+          description = "Completed a skill exchange";
+          break;
+
+        default:
+          description = "Updated a skill request";
+      }
+
+      activities.push({
+        type: request.status.toLowerCase(),
+        icon:
+          request.status === "Pending"
+            ? "📩"
+            : request.status === "Accepted"
+              ? "🤝"
+              : "🎯",
+        title: request.sender?.fullName || "Unknown User",
+        description,
+        createdAt: request.createdAt,
+      });
+    });
+
+    activities.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    return res.status(200).json({
+      success: true,
+      data: activities.slice(0, 4),
+    });
+  } catch (error) {
+    console.error("Recent Activities Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
 module.exports = {
   getAllUsers,
   deleteUser,
   getDashboardStatistics,
   getAllUsersByCat,
+  getWeeklyRegistrations,
+  getRecentActivities,
 };
