@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./Topbar.css";
 import { useNavigate } from "react-router-dom";
 
-import { FaSearch, FaBell, FaCog, FaBars } from "react-icons/fa";
+import { FaSearch, FaBars } from "react-icons/fa";
 
 const Topbar = ({
   openSidebar,
