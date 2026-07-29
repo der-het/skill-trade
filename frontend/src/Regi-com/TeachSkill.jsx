@@ -72,7 +72,9 @@ export default function TeachSkill() {
 
         <h2>Skills I Can Teach</h2>
 
-        <p className="card-text">Share your expertise with the community</p>
+        <p className="card-text">
+          Add Skill Name Press Enter and do as many you like{" "}
+        </p>
 
         <input
           type="text"

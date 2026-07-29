@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Register.css";
 import { registerUser } from "../api/auth.api";
 import { useNavigate } from "react-router-dom";
@@ -10,8 +10,6 @@ import {
   FaLock,
   FaEye,
   FaEyeSlash,
-  FaGoogle,
-  FaGithub,
   FaArrowRight,
 } from "react-icons/fa";
 
@@ -70,7 +68,6 @@ const Register = () => {
       <nav className="top-navbar">
         <div className="logo">
           <img src="/logo.png" alt="Logo" />
-         
         </div>
 
         <div className="login-link">
@@ -243,24 +240,6 @@ const Register = () => {
             </button>
           </form>
           {/* Divider */}
-
-          <div className="divider">
-            <span>OR REGISTER WITH</span>
-          </div>
-
-          {/* Social Buttons */}
-
-          <div className="social-buttons">
-            <button type="button">
-              <FaGoogle />
-              Google
-            </button>
-
-            <button type="button">
-              <FaGithub />
-              GitHub
-            </button>
-          </div>
 
           {/* Footer */}
 
