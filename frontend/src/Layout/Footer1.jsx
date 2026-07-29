@@ -10,8 +10,9 @@ const Footer1 = () => {
         <div className="footer-left">
           <div className="logo">
             <img src="/logo.png" alt="Logo" />
-          </div><br />
-          <p>© 2024 SkillThread. Exchange Skills, Empower Lives.</p>
+          </div>
+          <br />
+          <p>© 2026 SkillThread. Exchange Skills, Empower Lives.</p>
         </div>
 
         {/* Center */}

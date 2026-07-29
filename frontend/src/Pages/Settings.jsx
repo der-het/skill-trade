@@ -39,12 +39,18 @@ const Settings = () => {
     <div className="dashboard-layout6">
       <Sidebar
         open={sidebarOpen}
-        closeSidebar={() => setSidebarOpen(false)}
-        openShareSkillModal={() => setIsShareSkillOpen(true)}
+        closeSidebar={() => setSidebarOpen(true)}
+        openShareSkillModal={() => setIsShareSkillOpen(false)}
       />
-
+      {/* Overlay */}
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay6"
+          onClick={() => setSidebarOpen(false)}
+        ></div>
+      )}
       <div className="dashboard-main6">
-        <Topbar profile={profile} />
+        <Topbar profile={profile} showSearch={false} />
 
         <div className="settings-page6">
           {/* Header */}
