@@ -33,8 +33,6 @@ const Settings = () => {
     fetchProfile();
   }, []);
 
-  console.log(profile);
-
   return (
     <div className="dashboard-layout6">
       <Sidebar
@@ -44,11 +42,15 @@ const Settings = () => {
       />
 
       <div className="dashboard-main6">
-        <Topbar profile={profile} />
+        {/* Added openSidebar handler to Topbar */}
+        <Topbar 
+          profile={profile} 
+          openSidebar={() => setSidebarOpen(true)}
+          toggleSidebar={() => setSidebarOpen(true)} 
+        />
 
         <div className="settings-page6">
           {/* Header */}
-
           <div className="settings-header6">
             <h1>Settings</h1>
             <p>Manage your account settings and preferences.</p>
@@ -56,7 +58,6 @@ const Settings = () => {
 
           <div className="settings-wrapper6">
             {/* Left Sidebar */}
-
             <div className="settings-sidebar6">
               <button
                 className={activeTab === "profile" ? "active" : ""}
@@ -86,7 +87,6 @@ const Settings = () => {
             </div>
 
             {/* Right Content */}
-
             <div className="settings-content6">
               {activeTab === "profile" && profile && (
                 <EditProfile profile={profile} setProfile={setProfile} />
