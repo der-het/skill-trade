@@ -1,12 +1,6 @@
 import "./About.css";
 import Navbar from "../Layout/Navbar.jsx";
-import {
-  FaUsers,
-  FaLaptopCode,
-  FaServer,
-  FaClipboardCheck,
-  FaGithub,
-} from "react-icons/fa";
+import { FaUsers, FaGithub } from "react-icons/fa";
 
 export default function About() {
   return (

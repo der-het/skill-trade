@@ -4,13 +4,7 @@ import { toast } from "react-toastify";
 import { loginUser } from "../API/auth.api";
 import "./Login.css";
 
-import {
-  FaGoogle,
-  FaEnvelope,
-  FaLock,
-  FaEye,
-  FaEyeSlash,
-} from "react-icons/fa";
+import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -53,7 +47,6 @@ export default function Login() {
       localStorage.setItem("user", JSON.stringify(response.data.user));
 
       toast.success(`Welcome back, ${response.data.user.fullName}! 👋`, {
-       
         icon: "🎉",
       });
 

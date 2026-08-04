@@ -220,8 +220,6 @@ const RequestPage = () => {
               ))
             ) : (
               <div className="empty-request">
-                
-
                 <h3>No Requests Found</h3>
 
                 <p>

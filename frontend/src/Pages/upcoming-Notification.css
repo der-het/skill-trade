@@ -1,0 +1,430 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ==========================================
+   PAGE
+========================================== */
+
+.notification-page5 {
+  background: var(--background);
+  min-height: calc(100vh - 70px);
+  padding: 32px;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard-layout5 {
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.dashboard-main5 {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  min-height: 100vh;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.notification-header5 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.notification-header5 h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.notification-header5 p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.notification-actions5 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.mark-btn5,
+.filter-btn5 {
+  height: 48px;
+
+  padding: 0 22px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  border: none;
+
+  outline: none;
+
+  border-radius: 14px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+/* Outline */
+
+.mark-btn5 {
+  background: var(--surface);
+
+  color: var(--text-secondary);
+
+  border: 1px solid var(--border);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.mark-btn5:hover {
+  background: var(--secondary-light);
+
+  color: var(--primary);
+
+  border-color: var(--primary);
+
+  transform: translateY(-2px);
+}
+
+/* Primary */
+
+.filter-btn5 {
+  background: var(--gradient-primary);
+
+  color: var(--text-white);
+
+  box-shadow: var(--shadow-md);
+}
+
+.filter-btn5:hover {
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================
+   NOTIFICATION GRID
+========================================== */
+
+.timeline5 {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+
+  gap: 24px;
+
+  padding: 0;
+}
+
+/* Remove old timeline */
+
+.timeline5::before {
+  display: none;
+}
+
+.timeline-item5 {
+  margin: 0;
+
+  position: relative;
+}
+
+/* Hide floating timeline icon */
+
+.timeline-icon5 {
+  display: none;
+}
+/* ==========================================
+   NOTIFICATION CARD
+========================================== */
+
+.notification-card5 {
+  position: relative;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  transition: var(--transition);
+
+  box-shadow: var(--shadow-sm);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+
+  overflow: hidden;
+}
+
+.notification-card5::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 5px;
+
+  height: 100%;
+
+  background: var(--gradient-primary);
+
+  opacity: 0.9;
+}
+
+.notification-card5:hover {
+  transform: translateY(-6px);
+
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.card-top5 {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 18px;
+}
+
+.card-top5-left {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  flex: 1;
+}
+
+.notification-avatar5 {
+  width: 58px;
+
+  height: 58px;
+
+  border-radius: 16px;
+
+  object-fit: cover;
+
+  border: 2px solid var(--secondary-light);
+}
+
+.notification-title5 {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.notification-card5 h3 {
+  margin: 0;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  color: var(--text-primary);
+}
+
+.time5 {
+  font-size: 13px;
+
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.notification-card5 p {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+/* ==========================================
+   UNREAD DOT
+========================================== */
+
+.notification-card5.unread::after {
+  content: "";
+
+  position: absolute;
+
+  top: 22px;
+
+  right: 22px;
+
+  width: 10px;
+
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+
+  box-shadow: 0 0 0 5px rgba(122, 78, 46, 0.12);
+}
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge5 {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 7px 14px;
+
+  border-radius: 50px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+
+  width: fit-content;
+}
+
+.badge5.match {
+  background: rgba(235, 196, 160, 0.35);
+
+  color: var(--primary);
+}
+
+.badge5.request {
+  background: rgba(143, 161, 141, 0.18);
+
+  color: var(--accent-dark);
+}
+
+.badge5.accepted {
+  background: rgba(107, 143, 113, 0.15);
+
+  color: var(--success);
+}
+
+.badge5.message {
+  background: rgba(184, 92, 92, 0.12);
+
+  color: var(--danger);
+}
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.notification-divider5 {
+  height: 1px;
+
+  background: var(--border);
+}
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.notification-footer5 {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 15px;
+
+  flex-wrap: wrap;
+}
+
+.notification-user5 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+}
+
+.notification-user5 strong {
+  color: var(--text-primary);
+}
+
+.notification-meta5 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 13px;
+
+  color: var(--text-muted);
+}
