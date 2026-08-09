@@ -30,9 +30,7 @@ export default function UsersTable({ users, refreshUsers }) {
       <table className="users-table1">
         <thead>
           <tr>
-            <th>
-              <input type="checkbox" />
-            </th>
+            {/*  */}
 
             <th>User</th>
 
@@ -54,9 +52,7 @@ export default function UsersTable({ users, refreshUsers }) {
           {users.length > 0 ? (
             users.map((user) => (
               <tr key={user._id}>
-                <td>
-                  <input type="checkbox" />
-                </td>
+                {/*  */}
 
                 <td>
                   <div className="profile1">
