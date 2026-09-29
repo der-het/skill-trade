@@ -10,10 +10,26 @@ const getAllUser = async (req, res) => {
       onboardingCompleted: true,
     };
     if (search) {
-      query.fullName = {
-        $regex: search,
-        $options: "i",
-      };
+      query.$or = [
+        {
+          fullName: {
+            $regex: search,
+            $options: "i",
+          },
+        },
+        {
+          teachSkills: {
+            $regex: search,
+            $options: "i",
+          },
+        },
+        {
+          learnSkills: {
+            $regex: search,
+            $options: "i",
+          },
+        },
+      ];
     }
 
     // Filter by city

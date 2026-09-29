@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkillThread — React, API, Backend and Database Flow</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1220;
+        --panel: #121d30;
+        --panel2: #17243a;
+        --ink: #edf4ff;
+        --muted: #a8bad3;
+        --line: #2a3a54;
+        --cyan: #58d6e8;
+        --green: #64ddb0;
+        --violet: #bb9cff;
+        --amber: #ffd078;
+        --red: #ff8e91;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 15% 0, #17304a 0, transparent 34%),
+          var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.58 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 32px 22px 70px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 48px);
+        margin: 6px 0 10px;
+      }
+      h2 {
+        font-size: 25px;
+        margin: 0 0 16px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+      .eyebrow {
+        color: var(--cyan);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+      .intro {
+        max-width: 850px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+      .panel {
+        background: linear-gradient(
+          145deg,
+          rgba(23, 36, 58, 0.96),
+          rgba(16, 27, 44, 0.96)
+        );
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        margin: 18px 0;
+        box-shadow: 0 14px 40px #02071355;
+      }
+      .callout {
+        border-left: 4px solid var(--cyan);
+        padding: 13px 16px;
+        background: #102336;
+        border-radius: 8px;
+      }
+      .callout strong {
+        color: white;
+      }
+      .badge {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 10px;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 3px;
+      }
+      .ok {
+        color: #8df2c8;
+      }
+      .warn {
+        color: #ffd078;
+      }
+      .bad {
+        color: #ff999b;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+      }
+      .flow {
+        border: 1px solid var(--line);
+        background: #0e1929;
+        border-radius: 12px;
+        padding: 15px;
+        min-width: 0;
+      }
+      .flow h3 {
+        color: var(--cyan);
+      }
+      .flow p {
+        margin: 0;
+        color: var(--muted);
+      }
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      code {
+        color: #b8e9ff;
+        background: #0b1422;
+        padding: 2px 5px;
+        border-radius: 5px;
+        font-size: 0.92em;
+      }
+      .chain {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .step {
+        background: #17243a;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 12px;
+        font-weight: 650;
+      }
+      .arrow {
+        color: var(--cyan);
+        font-size: 20px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 210px;
+        background: #0c1727;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        margin-top: 16px;
+      }
+      .node {
+        fill: #14263b;
+        stroke: #58d6e8;
+        stroke-width: 2;
+      }
+      .node.backend {
+        stroke: #64ddb0;
+      }
+      .node.db {
+        stroke: #bb9cff;
+      }
+      .node.sec {
+        stroke: #ff8e91;
+      }
+      .node.ext {
+        stroke: #ffd078;
+      }
+      .nodeText {
+        fill: #edf4ff;
+        font:
+          700 15px system-ui,
+          sans-serif;
+      }
+      .nodeSmall {
+        fill: #a8bad3;
+        font:
+          12px system-ui,
+          sans-serif;
+      }
+      .edge {
+        stroke: #91a8c4;
+        stroke-width: 2;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+      .edgeText {
+        fill: #a8bad3;
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #0e1929;
+        margin: 12px 0;
+        overflow: hidden;
+      }
+      summary {
+        padding: 14px 16px;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      details[open] summary {
+        border-bottom: 1px solid var(--line);
+        color: var(--cyan);
+      }
+      .detailBody {
+        padding: 14px 16px 18px;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 780px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 11px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--cyan);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: #132138;
+      }
+      td {
+        color: #dce7f5;
+      }
+      td code {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .trace {
+        counter-reset: trace;
+        list-style: none;
+        padding: 0;
+      }
+      .trace li {
+        counter-increment: trace;
+        position: relative;
+        padding: 0 0 14px 48px;
+        color: #dce7f5;
+      }
+      .trace li:before {
+        content: counter(trace);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #183047;
+        border: 1px solid var(--cyan);
+        color: var(--cyan);
+        font-weight: 800;
+      }
+      .foot {
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        margin-top: 30px;
+      }
+      .pill {
+        color: var(--green);
+        font-weight: 700;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 20px 13px 50px;
+        }
+        .panel {
+          padding: 16px;
+        }
+        h2 {
+          font-size: 22px;
+        }
+        .chain {
+          align-items: flex-start;
+        }
+        .arrow {
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">SkillThread · project walkthrough</div>
+        <h1>Which React component calls which API?</h1>
+        <p class="intro">
+          A practical map from the screen the member uses, through the exact API
+          and Express handler, to the MongoDB collection that is read or
+          changed.
+        </p>
+        <div>
+          <span class="badge">React + Vite</span
+          ><span class="badge">Axios API client</span
+          ><span class="badge">Express</span
+          ><span class="badge">MongoDB + Mongoose</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Project in 30 seconds</h2>
+        <div class="callout">
+          <strong
+            >SkillThread matches people who want to learn a skill with people
+            who can teach it.</strong
+          >
+          React screens call Axios wrappers. Express routes check the request
+          and call controllers. The controllers read or update just two MongoDB
+          collections: <code>User</code> and <code>SkillRequest</code>. Login
+          puts a JWT in browser storage; Axios sends it on protected calls. A
+          successful response updates the screen state, shows a message, or
+          reloads the request list.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Whole request path</h2>
+        <div class="chain" aria-label="Request path">
+          <span class="step">Member action</span><span class="arrow">→</span>
+          <span class="step">React page/component</span
+          ><span class="arrow">→</span>
+          <span class="step">frontend/src/API wrapper</span
+          ><span class="arrow">→</span>
+          <span class="step">Axios + Bearer token</span
+          ><span class="arrow">→</span>
+          <span class="step">Express route + middleware</span
+          ><span class="arrow">→</span> <span class="step">Controller</span
+          ><span class="arrow">→</span>
+          <span class="step">Mongoose model / MongoDB</span
+          ><span class="arrow">→</span>
+          <span class="step">JSON response → React state</span>
+        </div>
+        <svg
+          viewBox="0 0 1080 300"
+          role="img"
+          aria-label="React, API, backend, authentication, database, files, and WhatsApp architecture"
+        >
+          <defs>
+            <marker
+              id="arrow"
+              markerWidth="8"
+              markerHeight="8"
+              refX="7"
+              refY="4"
+              orient="auto"
+            >
+              <path d="M0,0 L8,4 L0,8 Z" fill="#91a8c4" />
+            </marker>
+          </defs>
+          <rect class="node" x="25" y="110" width="165" height="75" rx="12" />
+          <text class="nodeText" x="107" y="143" text-anchor="middle">
+            React screens
+          </text>
+          <text class="nodeSmall" x="107" y="165" text-anchor="middle">
+            Pages + components
+          </text>
+          <rect class="node" x="245" y="110" width="170" height="75" rx="12" />
+          <text class="nodeText" x="330" y="143" text-anchor="middle">
+            API wrappers
+          </text>
+          <text class="nodeSmall" x="330" y="165" text-anchor="middle">
+            Axios + localStorage JWT
+          </text>
+          <rect
+            class="node backend"
+            x="470"
+            y="110"
+            width="180"
+            height="75"
+            rx="12"
+          />
+          <text class="nodeText" x="560" y="143" text-anchor="middle">
+            Express routes
+          </text>
+          <text class="nodeSmall" x="560" y="165" text-anchor="middle">
+            /api/auth, users, requests…
+          </text>
+          <rect
+            class="node sec"
+            x="465"
+            y="20"
+            width="190"
+            height="55"
+            rx="12"
+          />
+          <text class="nodeText" x="560" y="53" text-anchor="middle">
+            JWT / admin checks
+          </text>
+          <rect
+            class="node backend"
+            x="710"
+            y="110"
+            width="165"
+            height="75"
+            rx="12"
+          />
+          <text class="nodeText" x="792" y="143" text-anchor="middle">
+            Controllers
+          </text>
+          <text class="nodeSmall" x="792" y="165" text-anchor="middle">
+            read, validate, respond
+          </text>
+          <rect
+            class="node db"
+            x="920"
+            y="65"
+            width="145"
+            height="70"
+            rx="12"
+          />
+          <text class="nodeText" x="992" y="96" text-anchor="middle">User</text>
+          <text class="nodeSmall" x="992" y="117" text-anchor="middle">
+            profiles, skills, favorites
+          </text>
+          <rect
+            class="node db"
+            x="920"
+            y="165"
+            width="145"
+            height="70"
+            rx="12"
+          />
+          <text class="nodeText" x="992" y="196" text-anchor="middle">
+            SkillRequest
+          </text>
+          <text class="nodeSmall" x="992" y="217" text-anchor="middle">
+            sender, receiver, status
+          </text>
+          <rect
+            class="node ext"
+            x="700"
+            y="235"
+            width="180"
+            height="50"
+            rx="12"
+          />
+          <text class="nodeText" x="790" y="266" text-anchor="middle">
+            Local uploaded photos
+          </text>
+          <rect
+            class="node ext"
+            x="250"
+            y="235"
+            width="160"
+            height="50"
+            rx="12"
+          />
+          <text class="nodeText" x="330" y="266" text-anchor="middle">
+            WhatsApp link
+          </text>
+          <path class="edge" d="M190 147 H245" />
+          <path class="edge" d="M415 147 H470" />
+          <path class="edge" d="M650 147 H710" />
+          <path class="edge" d="M875 130 H900 V100 H920" />
+          <path class="edge" d="M875 160 H900 V200 H920" />
+          <path class="edge" d="M560 75 V110" />
+          <path class="edge" d="M790 185 V235" />
+          <path class="edge" d="M330 185 V235" />
+          <text class="edgeText" x="555" y="99">protects routes</text>
+          <text class="edgeText" x="891" y="145">writes/reads</text>
+        </svg>
+        <p class="small">
+          Backend mount points are in <code>backend/src/app.js</code>. API base
+          URL and automatic token header are in
+          <code>frontend/src/API/api.js</code>. Profile image bytes are local
+          files, not MongoDB documents. WhatsApp is opened by the browser using
+          a link returned by the backend.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Collections: separate flows</h2>
+        <div class="grid">
+          <article class="flow">
+            <h3>User → users collection</h3>
+            <p>
+              Account, contact/profile details, role, teachSkills, learnSkills,
+              experienceLevel, onboardingCompleted, and favorites. Favorites are
+              User IDs inside the owner’s User document.
+            </p>
+          </article>
+          <article class="flow">
+            <h3>SkillRequest → skillrequests collection</h3>
+            <p>
+              Each exchange stores sender, receiver, teachSkill, learnSkill,
+              optional message, status, and timestamps. Sender and receiver
+              point back to User documents.
+            </p>
+          </article>
+        </div>
+        <p class="small">
+          Models: <code>backend/src/model/user.js</code> and
+          <code>backend/src/model/SkillRequest.js</code>. Mongo connection:
+          <code>backend/src/db/db.js</code> reads <code>MONGODB_URI</code>.
+          There are no separate favorites, skills, sessions, or notifications
+          models.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Frontend calls → API → backend handlers</h2>
+        <p class="small">
+          Every path below includes the <code>/api</code> prefix mounted by
+          Express. The frontend wrapper usually passes the suffix because Axios
+          adds its configured base URL.
+        </p>
+
+        <details open>
+          <summary>1. Register, login, and current user → User</summary>
+          <div class="detailBody">
+            <table>
+              <thead>
+                <tr>
+                  <th>React component / handler</th>
+                  <th>API wrapper → endpoint</th>
+                  <th>Express route → controller</th>
+                  <th>Data and UI result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Register.jsx</code> · <code>handleSubmit</code></td>
+                  <td>
+                    <code>registerUser()</code> · POST
+                    <code>/api/auth/register</code>
+                  </td>
+                  <td>
+                    <code>auth.routes.js</code> →
+                    <code>auth.controller.registerUser</code>
+                  </td>
+                  <td>
+                    Checks email/phone, hashes password, creates User, returns
+                    JWT. Registration JSON does not include <code>user</code>,
+                    although the page reads <code>response.data.user</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Login.jsx</code> · <code>handleLogin</code></td>
+                  <td>
+                    <code>loginUser()</code> · POST <code>/api/auth/login</code>
+                  </td>
+                  <td>
+                    <code>auth.routes.js</code> →
+                    <code>auth.controller.loginUser</code>
+                  </td>
+                  <td>
+                    Reads User, checks password, returns token + user. React
+                    stores both in localStorage and navigates to the admin or
+                    member dashboard.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>BrowseSkills.jsx</code>, <code>Dashboard.jsx</code>,
+                    <code>Favorites.jsx</code>, <code>RequestPage.jsx</code>,
+                    <code>Settings.jsx</code>
+                  </td>
+                  <td>
+                    <code>getCurrentUser()</code> · GET
+                    <code>/api/auth/me</code>
+                  </td>
+                  <td>
+                    JWT middleware → <code>auth.controller.getCurrentUser</code>
+                  </td>
+                  <td>
+                    Reads the token’s User and returns profile fields; each page
+                    sets its profile state.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Security.jsx</code> · password form</td>
+                  <td>
+                    <code>changePassword()</code> from
+                    <code>profile.api.js</code> · PATCH
+                    <code>/api/auth/change-password</code>
+                  </td>
+                  <td>
+                    <code>auth.routes.js</code> →
+                    <code>auth.controller.changePassword</code>
+                  </td>
+                  <td>Reads User, checks current password, saves new hash.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            2. Onboarding and profile settings → User (+ local photo files)
+          </summary>
+          <div class="detailBody">
+            <table>
+              <thead>
+                <tr>
+                  <th>React component</th>
+                  <th>Wrapper → endpoint</th>
+                  <th>Backend handler</th>
+                  <th>Data effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ChooseRole.jsx</code></td>
+                  <td>
+                    <code>updateProfile()</code> → PATCH
+                    <code>/api/profile/Profile-photo</code>
+                  </td>
+                  <td>
+                    <code>profile.routes.js</code> + Multer →
+                    <code>updateProfile</code>
+                  </td>
+                  <td>
+                    Updates bio/city/photo path in User; photo bytes are written
+                    under uploads.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>TeachSkill.jsx</code></td>
+                  <td>
+                    <code>updateTeachSkills()</code> → PATCH
+                    <code>/api/profile/teach-skills</code>
+                  </td>
+                  <td><code>updateTeachSkills</code></td>
+                  <td>Replaces User.teachSkills.</td>
+                </tr>
+                <tr>
+                  <td><code>LearnSkill.jsx</code></td>
+                  <td>
+                    <code>updateLearnSkills()</code> → PATCH
+                    <code>/api/profile/learn-skills</code>
+                  </td>
+                  <td><code>updateLearnSkills</code></td>
+                  <td>Replaces User.learnSkills.</td>
+                </tr>
+                <tr>
+                  <td><code>ExperienceLevel.jsx</code></td>
+                  <td>
+                    <code>updateExperienceLevel()</code> → PATCH
+                    <code>/api/profile/experience-level</code>
+                  </td>
+                  <td><code>updateExperienceLevel</code></td>
+                  <td>Updates User.experienceLevel.</td>
+                </tr>
+                <tr>
+                  <td><code>ExperienceLevel.jsx</code></td>
+                  <td>
+                    <code>completeOnboarding()</code> → PATCH
+                    <code>/api/profile/complete-onboarding</code>
+                  </td>
+                  <td><code>completeOnboarding</code></td>
+                  <td>Sets User.onboardingCompleted.</td>
+                </tr>
+                <tr>
+                  <td><code>EditProfile.jsx</code></td>
+                  <td>
+                    <code>updateSettingsProfile()</code> → PATCH
+                    <code>/api/profile/settings</code>
+                  </td>
+                  <td><code>updateSettingsProfile</code></td>
+                  <td>
+                    Updates profile fields; Multer handles optional image.
+                    <code>/uploads/*</code> is served statically by Express.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>ShareSkillModal.jsx</code></td>
+                  <td>
+                    <code>addTeachSkill()</code> → POST
+                    <code>/api/profile/teach-skill</code>
+                  </td>
+                  <td><code>addTeachSkill</code></td>
+                  <td>Adds one skill to User.teachSkills.</td>
+                </tr>
+                <tr>
+                  <td><code>DeleteAccount.jsx</code></td>
+                  <td>
+                    <code>deleteAccount()</code> → DELETE
+                    <code>/api/profile</code>
+                  </td>
+                  <td><code>deleteOwnAccount</code></td>
+                  <td>
+                    Deletes this user’s SkillRequest records and then the User.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>3. Browse profiles and favorites → User</summary>
+          <div class="detailBody">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component/action</th>
+                  <th>Wrapper → endpoint</th>
+                  <th>Backend handler</th>
+                  <th>React behavior / data</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>BrowseSkills.jsx</code> initial load</td>
+                  <td>
+                    <code>getAllUsers()</code> → GET <code>/api/users</code>
+                  </td>
+                  <td><code>user.controller.getAllUser</code></td>
+                  <td>
+                    Returns member cards; page stores them in
+                    <code>mentorList</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>BrowseSkills.jsx</code> · <code>handleSearch</code>
+                  </td>
+                  <td>
+                    <code>searchUsers(value)</code> → GET
+                    <code>/api/users?search=value</code>
+                  </td>
+                  <td><code>getAllUser</code> reads query filter</td>
+                  <td>Page stores results in <code>searchUsersList</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>UserProfile.jsx</code></td>
+                  <td>
+                    <code>getUserProfile(id)</code> → GET
+                    <code>/api/users/:id</code>
+                  </td>
+                  <td><code>user.controller.getUserProfile</code></td>
+                  <td>Reads one User profile.</td>
+                </tr>
+                <tr>
+                  <td><code>Favorites.jsx</code></td>
+                  <td>
+                    <code>getFavoriteUsers()</code> → GET
+                    <code>/api/users/favorites</code>
+                  </td>
+                  <td><code>user.controller.getFavoriteUsers</code></td>
+                  <td>
+                    Reads current User.favorites and populates referenced users.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>BrowseSkills.jsx</code> · <code>handleApprove</code>
+                  </td>
+                  <td>
+                    <code>addFavoriteUser(id)</code> → POST
+                    <code>/api/users/:id/favorite</code>
+                  </td>
+                  <td><code>user.controller.addFavoriteUser</code></td>
+                  <td>
+                    Pushes target ID into current User.favorites; page shows
+                    toast.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>FavoriteCard.jsx</code></td>
+                  <td>
+                    <code>removeFavoriteUser(id)</code> → DELETE
+                    <code>/api/users/:id/favorite</code>
+                  </td>
+                  <td><code>user.controller.removeFavoriteUser</code></td>
+                  <td>Pulls target ID out of User.favorites.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details open>
+          <summary>4. Skill request lifecycle → SkillRequest + User</summary>
+          <div class="detailBody">
+            <table>
+              <thead>
+                <tr>
+                  <th>React component/action</th>
+                  <th>Wrapper → endpoint</th>
+                  <th>Backend controller</th>
+                  <th>Data effect / UI response</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <code>BrowseSkills.jsx</code> ·
+                    <code>handleSwipeRight</code> (also request action in
+                    <code>UserProfile.jsx</code>)
+                  </td>
+                  <td>
+                    <code>sendSkillRequest(data)</code> → POST
+                    <code>/api/requests</code>
+                  </td>
+                  <td><code>request.controller.sendSkillRequest</code></td>
+                  <td>
+                    Checks sender/receiver, receiver onboarding, and duplicate
+                    pending request; creates Pending SkillRequest. BrowseSkills
+                    shows success toast and removes the card.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>RequestPage.jsx</code> · <code>fetchRequests</code>
+                  </td>
+                  <td>
+                    <code>getReceivedRequests()</code> → GET
+                    <code>/api/requests/received</code>;
+                    <code>getSentRequests()</code> → GET
+                    <code>/api/requests/sent</code>
+                  </td>
+                  <td>
+                    <code>getReceivedRequests</code> /
+                    <code>getSentRequests</code>
+                  </td>
+                  <td>
+                    Reads requests and populates sender/receiver. React sets
+                    <code>requests</code> state.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>RequestPage.jsx</code> · <code>handleAccept</code> /
+                    <code>handleReject</code>
+                  </td>
+                  <td>
+                    <code>acceptSkillRequest(id)</code> → PATCH
+                    <code>/api/requests/:id/accept</code>;
+                    <code>rejectSkillRequest(id)</code> → PATCH
+                    <code>/api/requests/:id/reject</code>
+                  </td>
+                  <td>
+                    <code>acceptSkillRequest</code> /
+                    <code>rejectSkillRequest</code>
+                  </td>
+                  <td>
+                    Checks the receiver and Pending status, saves new status; UI
+                    calls <code>fetchRequests()</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>RequestPage.jsx</code> · <code>handleComplete</code> /
+                    <code>handleCancel</code>
+                  </td>
+                  <td>
+                    <code>completeSkillExchange(id)</code> → PATCH
+                    <code>/api/requests/:id/complete</code>;
+                    <code>cancelSkillRequest(id)</code> → DELETE
+                    <code>/api/requests/:id</code>
+                  </td>
+                  <td>
+                    <code>completeSkillExchange</code> /
+                    <code>cancelSkillRequest</code>
+                  </td>
+                  <td>
+                    Checks participant/status then updates or deletes
+                    SkillRequest; UI refreshes its list.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>RequestPage.jsx</code> · <code>handleWhatsapp</code>
+                  </td>
+                  <td>
+                    <code>getContactDetails(id)</code> → GET
+                    <code>/api/requests/:id/contact</code>
+                  </td>
+                  <td><code>getContactDetails</code></td>
+                  <td>
+                    Reads request + User phone; permits participants for
+                    Accepted/Completed exchanges; returns a wa.me URL that React
+                    opens.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="small">
+              In BrowseSkills.handleSwipeRight the current user’s first teach
+              skill is sent as <code>teachSkill</code>; the card’s first teach
+              skill is sent as <code>learnSkill</code>.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>5. Member dashboard, skill chart, and admin</summary>
+          <div class="detailBody">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>API wrapper → endpoint</th>
+                  <th>Backend handler</th>
+                  <th>Collection</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Dashboard.jsx</code></td>
+                  <td>
+                    <code>getDashboardStatistics()</code> → GET
+                    <code>/api/dashboard/stats</code>
+                  </td>
+                  <td>
+                    <code>dashboard.controller.getDashboardStatistics</code>
+                  </td>
+                  <td>User + SkillRequest; page sets <code>stats</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>SkillInsightCard.jsx</code></td>
+                  <td>
+                    <code>getTopTeachSkills()</code> → GET
+                    <code>/api/skills/top-teach</code>
+                  </td>
+                  <td><code>skill.controller.getTopTeachSkills</code></td>
+                  <td>User.teachSkills counted in code.</td>
+                </tr>
+                <tr>
+                  <td><code>ADashbord.jsx</code></td>
+                  <td>
+                    <code>getDashboardStatistics()</code> → GET
+                    <code>/api/admin/dashboard</code>
+                  </td>
+                  <td><code>admin.controller.getDashboardStatistics</code></td>
+                  <td>User + SkillRequest counts.</td>
+                </tr>
+                <tr>
+                  <td><code>ADashbord.jsx</code></td>
+                  <td>
+                    <code>getRecentActivities()</code> → GET
+                    <code>/api/admin/recent-activities</code>
+                  </td>
+                  <td><code>getRecentActivities</code></td>
+                  <td>User + SkillRequest.</td>
+                </tr>
+                <tr>
+                  <td><code>ADashbord.jsx</code></td>
+                  <td>
+                    <code>getWeeklyRegistrations()</code> → GET
+                    <code>/api/admin/dashboard/weekly-registrations</code>
+                  </td>
+                  <td><code>getWeeklyRegistrations</code></td>
+                  <td>User.createdAt.</td>
+                </tr>
+                <tr>
+                  <td><code>Users.jsx</code></td>
+                  <td>
+                    <code>getAllUsers()</code> → GET
+                    <code>/api/admin/users</code>;
+                    <code>getUsersByCategory(params)</code> → GET
+                    <code>/api/admin/userCat</code>
+                  </td>
+                  <td>
+                    <code>getAllUsers</code> / <code>getAllUsersByCat</code>
+                  </td>
+                  <td>User.</td>
+                </tr>
+                <tr>
+                  <td><code>UsersTable.jsx</code></td>
+                  <td>
+                    <code>deleteUser(id)</code> → DELETE
+                    <code>/api/admin/users/:id</code>
+                  </td>
+                  <td><code>admin.controller.deleteUser</code></td>
+                  <td>Removes references/requests, then User.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="small">
+              All admin routes run <code>verifyToken</code> and
+              <code>verifyAdmin</code>. Other protected API groups run
+              <code>verifyToken</code>.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel">
+        <h2>One action traced all the way through code</h2>
+        <ol class="trace">
+          <li>
+            <strong>Member swipes right</strong> on the first card in
+            <code>frontend/src/bro-com/MenCard.jsx</code>; its callback reaches
+            <code>BrowseSkills.jsx → handleSwipeRight()</code>.
+          </li>
+          <li>
+            <strong>React builds the payload</strong> with the receiver ID and
+            the two selected skills, then calls
+            <code>sendSkillRequest()</code> from
+            <code>frontend/src/API/request.api.js</code>.
+          </li>
+          <li>
+            <strong>Axios sends POST</strong> to
+            <code>http://localhost:5000/api/requests</code>. The interceptor
+            attaches the saved JWT as a Bearer token.
+          </li>
+          <li>
+            <strong>Express dispatches it:</strong>
+            <code>backend/src/app.js</code> mounts <code>/api/requests</code>;
+            <code>request.routes.js</code> matches POST <code>/</code>, runs
+            <code>verifyToken</code>, then calls <code>sendSkillRequest</code>.
+          </li>
+          <li>
+            <strong>Controller validates and writes:</strong>
+            <code>request.controller.js</code> gets sender from
+            <code>req.user</code>, reads the receiver from User, rejects
+            invalid/duplicate requests, and creates a SkillRequest.
+          </li>
+          <li>
+            <strong>Response updates React:</strong> API returns HTTP 201 with
+            the saved request. BrowseSkills shows a success toast and calls
+            <code>nextCard()</code>, which slices the displayed person from
+            <code>mentorList</code>. On failure it shows the server message in
+            an error toast.
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>Authentication in brief</h2>
+        <div class="grid">
+          <article class="flow">
+            <h3>Token creation</h3>
+            <p>
+              Register and login sign a JWT using <code>JWT_SECRET</code>. Login
+              returns token plus user. React stores them in localStorage.
+            </p>
+          </article>
+          <article class="flow">
+            <h3>Protected request</h3>
+            <p>
+              <code>frontend/src/API/api.js</code> adds
+              <code>Authorization: Bearer …</code>.
+              <code>auth.middleware.js</code> verifies it and sets
+              <code>req.user</code>.
+            </p>
+          </article>
+          <article class="flow">
+            <h3>Admin authorization</h3>
+            <p>
+              Admin routes run <code>verifyToken</code>, then
+              <code>admin.middleware.js → verifyAdmin</code> checks the User
+              role.
+            </p>
+          </article>
+          <article class="flow">
+            <h3>Logout</h3>
+            <p>
+              The Sidebar Logout link navigates home; it does not call a backend
+              endpoint or clear the saved localStorage token.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Verification: what passed and what did not</h2>
+        <p>
+          <span class="pill">PASS</span> Frontend production build completed
+          with Vite; 1,165 modules transformed. Output went to a temporary
+          folder under the Codex visualization directory, not into the project.
+        </p>
+        <p>
+          <span class="pill">PASS</span> <code>node --check</code> passed for
+          the server plus all 21 backend source JavaScript files.
+        </p>
+        <p>
+          <span class="pill">PASS</span> Started the backend: it listened on
+          port 5000 and connected to MongoDB. A no-token request to
+          <code>GET /api/auth/me</code> returned HTTP 401, the expected
+          protected-route response. The test server was stopped after the check.
+        </p>
+        <p>
+          <span class="bad">FAIL</span> Frontend lint reports 59 errors and 3
+          warnings, including unused imports/state and React hook rule
+          violations. No files were changed to fix them.
+        </p>
+        <p>
+          <span class="warn">NOT AVAILABLE</span> The backend
+          <code>npm test</code> script is only a placeholder that exits with “no
+          test specified”; there is no backend test suite configured. I did not
+          create test accounts or send database write requests.
+        </p>
+        <p class="small">
+          These checks confirm the app builds, backend starts, database
+          connects, and JWT protection responds. They do not prove every
+          registration/request/admin interaction end-to-end; those would require
+          using an account and exercising write endpoints.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>30-second beginner version</h2>
+        <p>
+          React is the part the member sees. A component like
+          <code>BrowseSkills</code> calls a named helper like
+          <code>sendSkillRequest</code>. That helper sends an HTTP request
+          through Axios. Express matches its URL, checks the JWT, and calls a
+          controller. The controller saves the exchange in
+          <code>SkillRequest</code> or reads/updates a profile in
+          <code>User</code>. It sends JSON back. The React page then updates its
+          state, shows a toast, or reloads the list.
+        </p>
+      </section>
+
+      <footer class="foot">
+        This is a source-based guide for the checked-out SkillThread project.
+        Application source files were not edited. The only project file created
+        for this request is this HTML guide.
+      </footer>
+    </main>
+  </body>
+</html>
