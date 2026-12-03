@@ -14,7 +14,7 @@ const skillRequestSchema = new mongoose.Schema(
       required: true,
     },
 
-    teachSkill: {
+    teachSkil: {
       type: String,
       required: true,
     },

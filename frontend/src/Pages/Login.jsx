@@ -148,8 +148,6 @@ export default function Login() {
                 <input type="checkbox" />
                 Remember for 30 days
               </label>
-
-              <a href="/">Forgot password?</a>
             </div>
             <button type="submit" className="login-btn" disabled={loading}>
               {loading ? "Signing In..." : "Sign In"}
