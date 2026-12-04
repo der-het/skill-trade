@@ -156,7 +156,7 @@ const Dashboard = () => {
             </div>
 
             <div className="mentor-grid2">
-              {users.slice(0, 4).map((user) => (
+              {users.slice(0, 3).map((user) => (
                 <MentorCard
                   key={user._id}
                   userId={user._id}
