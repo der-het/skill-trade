@@ -7,6 +7,8 @@ import ChooseRole from "../Regi-com/ChooseRole";
 import LearnSkill from "../Regi-com/LearnSkill";
 import TeachSkill from "../Regi-com/TeachSkill";
 import ExperienceLevel from "../Regi-com/ExperienceLevel";
+// Add this import with the others at the top
+import MessagesPage from "../Pages/MessagesPage";
 import Login from "../Pages/Login";
 import About from "../Pages/About";
 import Dashboard from "../Pages/Dashboard";
@@ -23,11 +25,8 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
-
       <Route path="/register" element={<Register />} />
-
       <Route path="/role" element={<ChooseRole />} />
-
       <Route path="/teach" element={<TeachSkill />} />
       <Route path="/About" element={<About />} />
       <Route path="/learn" element={<LearnSkill />} />
@@ -37,6 +36,8 @@ const AppRoutes = () => {
       <Route path="/profile/:id" element={<UserProfile />} />
       <Route path="/browser" element={<BrowseSkills />} />
       <Route path="/requests" element={<RequestPage />} />
+      // Add this route alongside the others (after /requests, for example)
+      <Route path="/messages" element={<MessagesPage />} />
       <Route path="/favorites" element={<Favorites />} />
       <Route path="/notifications" element={<Notification />} />
       <Route path="/settings" element={<Settings />} />
@@ -48,7 +49,6 @@ const AppRoutes = () => {
           </AdminRoute>
         }
       />
-
       <Route
         path="/admin/users"
         element={

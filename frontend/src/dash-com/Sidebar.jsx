@@ -8,6 +8,7 @@ import {
   FaExchangeAlt,
   FaRegHeart,
   FaRegBell,
+  FaRegCommentDots,
   FaCog,
   FaSignOutAlt,
   FaQuestionCircle,
@@ -30,7 +31,6 @@ const Sidebar = ({ open, closeSidebar, openShareSkillModal }) => {
         </div>
 
         <div className="logo-text">
-          
           <p>Learning Platform</p>
         </div>
       </div>
@@ -87,6 +87,18 @@ const Sidebar = ({ open, closeSidebar, openShareSkillModal }) => {
           >
             <FaRegHeart />
             <span>Favorites</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/messages"
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaRegCommentDots />
+            <span>Messages</span>
           </NavLink>
         </li>
         <li>
