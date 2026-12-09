@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
+import ScheduleSessionModal from "../dash-com/ScheduleSessionModal";
 import { getCurrentUser } from "../API/auth.api";
 import {
   sendMessage,
@@ -15,6 +16,7 @@ import "./MessagesPage.css";
 const MessagesPage = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
+  const [isScheduleOpen, setIsScheduleOpen] = useState(false);
   const [profile, setProfile] = useState(null);
   const [myId, setMyId] = useState("");
 
@@ -243,22 +245,27 @@ const MessagesPage = () => {
                   >
                     ←
                   </button>
-
                   <img
                     src={profileUrl(activePartner.profileImage)}
                     alt={activePartner.fullName}
                   />
-
                   <div className="chat-header-info5">
                     <h3>{activePartner.fullName}</h3>
                     <p>Skill Exchange Partner</p>
                   </div>
-
+                  // OLD:
                   <button
                     className="schedule-btn5"
                     onClick={() =>
                       toast.info("Schedule Session feature coming soon!")
                     }
+                  >
+                    📅 Schedule Session
+                  </button>
+                  // NEW:
+                  <button
+                    className="schedule-btn5"
+                    onClick={() => setIsScheduleOpen(true)}
                   >
                     📅 Schedule Session
                   </button>
@@ -323,7 +330,12 @@ const MessagesPage = () => {
           </section>
         </div>
       </div>
-
+      <ScheduleSessionModal
+        open={isScheduleOpen}
+        onClose={() => setIsScheduleOpen(false)}
+        partner={activePartner}
+        onSuccess={() => toast.success("Check Sessions page to view")}
+      />
       <ShareSkillModal
         open={isShareSkillOpen}
         onClose={() => setIsShareSkillOpen(false)}

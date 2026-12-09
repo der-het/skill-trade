@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 import LandingPage from "../Pages/LandingPage";
 import AdminRoute from "./AdminRoute";
+import SessionsPage from "../Pages/SessionsPage";
 import Register from "../Pages/Register";
 import ChooseRole from "../Regi-com/ChooseRole";
 import LearnSkill from "../Regi-com/LearnSkill";
@@ -38,6 +39,7 @@ const AppRoutes = () => {
       <Route path="/requests" element={<RequestPage />} />
       // Add this route alongside the others (after /requests, for example)
       <Route path="/messages" element={<MessagesPage />} />
+      <Route path="/sessions" element={<SessionsPage />} />
       <Route path="/favorites" element={<Favorites />} />
       <Route path="/notifications" element={<Notification />} />
       <Route path="/settings" element={<Settings />} />

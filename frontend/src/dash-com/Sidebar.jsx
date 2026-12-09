@@ -8,6 +8,7 @@ import {
   FaExchangeAlt,
   FaRegHeart,
   FaRegBell,
+  FaCalendarAlt,
   FaRegCommentDots,
   FaCog,
   FaSignOutAlt,
@@ -101,6 +102,20 @@ const Sidebar = ({ open, closeSidebar, openShareSkillModal }) => {
             <span>Messages</span>
           </NavLink>
         </li>
+
+        <li>
+          <NavLink
+            to="/sessions"
+            className={({ isActive }) =>
+              isActive ? "menu-link active" : "menu-link"
+            }
+            onClick={closeSidebar}
+          >
+            <FaCalendarAlt />
+            <span>Sessions</span>
+          </NavLink>
+        </li>
+
         <li>
           <NavLink
             to="/settings"

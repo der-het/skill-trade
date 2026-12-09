@@ -10,7 +10,9 @@ const dashboardRoutes = require("./routes/dashboard.routes");
 const adminRoutes = require("./routes/admin.routes");
 const skillRoutes = require("./routes/skill.routes");
 const messageRoutes = require("./routes/message.routes");
+const sessionRoutes = require("./routes/session.routes");
 // Middleware to parse JSON requests
+// ...
 
 app.use(express.json());
 app.use(cors());
@@ -24,4 +26,5 @@ app.use("/api/requests", requestRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/skills", skillRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/sessions", sessionRoutes);
 module.exports = app;
