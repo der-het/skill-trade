@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate, useParams } from "react-router-dom"; // ADDED useParams
 import { toast } from "react-toastify";
+import { socket } from "../API/socket";
 import ScheduleSessionModal from "../dash-com/ScheduleSessionModal";
 import { getCurrentUser } from "../API/auth.api";
 import {
@@ -13,7 +15,20 @@ import ShareSkillModal from "../dash-com/ShareSkillModal";
 import defaultProfile from "../../public/user-account.svg";
 import "./MessagesPage.css";
 
+const getSafeUserFromStorage = () => {
+  try {
+    const raw = localStorage.getItem("user");
+    if (!raw || raw === "undefined" || raw === "null") return null;
+    return JSON.parse(raw);
+  } catch (err) {
+    return null;
+  }
+};
+
 const MessagesPage = () => {
+  const navigate = useNavigate();
+  const { userId } = useParams(); // Gets userId from URL if it exists
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
@@ -31,24 +46,35 @@ const MessagesPage = () => {
   const [sending, setSending] = useState(false);
 
   const chatBodyRef = useRef(null);
+  const activeChatIdRef = useRef(null);
 
-  // Load logged-in user (profile + id)
+  // Check Auth & Load User
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+    const token = localStorage.getItem("token");
+    if (!token) {
+      toast.error("Please log in to view messages");
+      navigate("/login");
+      return;
+    }
+
+    const user = getSafeUserFromStorage();
     if (user?._id) setMyId(user._id);
 
     const fetchProfile = async () => {
       try {
         const res = await getCurrentUser();
         setProfile(res.data.user);
+        if (!myId && res.data.user?._id) {
+          setMyId(res.data.user._id);
+        }
       } catch (err) {
-        console.error(err);
+        console.error("Profile error:", err);
       }
     };
     fetchProfile();
-  }, []);
+  }, [navigate]);
 
-  // Load conversation list on mount
+  // Load conversation list
   useEffect(() => {
     const load = async () => {
       setLoadingList(true);
@@ -56,33 +82,37 @@ const MessagesPage = () => {
         const res = await getConversations();
         const list = res.data.data || [];
         setConversations(list);
-        if (list.length > 0 && !activeUserId) {
+
+        // If URL has userId, open that chat. Otherwise open the first chat in the list.
+        if (userId) {
+          setActiveUserId(userId);
+        } else if (list.length > 0 && !activeUserId && list[0]?.partner?._id) {
           setActiveUserId(list[0].partner._id);
         }
       } catch (err) {
-        console.error(err);
-        toast.error("Failed to load conversations");
+        console.error("Conversations error:", err);
       } finally {
         setLoadingList(false);
       }
     };
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [userId]); // Re-run if userId in URL changes
 
-  // Load chat whenever active partner changes
+  // Load chat
   useEffect(() => {
     if (!activeUserId) return;
+
+    activeChatIdRef.current = activeUserId;
 
     const load = async () => {
       setLoadingChat(true);
       try {
         const res = await getChatHistory(activeUserId);
-        setActivePartner(res.data.data.partner);
-        setMessages(res.data.data.messages);
+        setActivePartner(res.data.data?.partner || null);
+        setMessages(res.data.data?.messages || []);
       } catch (err) {
-        console.error(err);
-        toast.error("Failed to load chat");
+        console.error("Chat history error:", err);
       } finally {
         setLoadingChat(false);
       }
@@ -90,7 +120,56 @@ const MessagesPage = () => {
     load();
   }, [activeUserId]);
 
-  // Auto scroll to bottom when messages change
+  // Socket Real-time
+  useEffect(() => {
+    if (!myId) return;
+
+    socket.connect();
+    socket.emit("joinRoom", myId);
+
+    const handleNewMessage = (newMsg) => {
+      if (activeChatIdRef.current === newMsg?.sender?._id) {
+        setMessages((prev) => [...prev, newMsg]);
+      }
+
+      setConversations((prev) => {
+        const existingConv = prev.find(
+          (c) => c.partner?._id === newMsg?.sender?._id,
+        );
+
+        if (existingConv) {
+          const updated = prev.map((c) =>
+            c.partner?._id === newMsg?.sender?._id
+              ? {
+                  ...c,
+                  lastMessage: newMsg.text,
+                  lastMessageAt: newMsg.createdAt,
+                }
+              : c,
+          );
+          const active = updated.find(
+            (c) => c.partner?._id === newMsg?.sender?._id,
+          );
+          const others = updated.filter(
+            (c) => c.partner?._id !== newMsg?.sender?._id,
+          );
+          return [active, ...others];
+        } else {
+          getConversations().then((res) => setConversations(res.data.data));
+          return prev;
+        }
+      });
+    };
+
+    socket.on("newMessage", handleNewMessage);
+
+    return () => {
+      socket.off("newMessage", handleNewMessage);
+      socket.disconnect();
+    };
+  }, [myId]);
+
+  // Auto scroll
   useEffect(() => {
     if (chatBodyRef.current) {
       chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
@@ -108,22 +187,27 @@ const MessagesPage = () => {
       setMessages((prev) => [...prev, res.data.data]);
       setNewMessage("");
 
-      // Update conversation list order in local state
-      setConversations((prev) => {
-        const updated = prev.map((c) =>
-          c.partner._id === activeUserId
-            ? {
-                ...c,
-                lastMessage: text,
-                lastMessageAt: new Date().toISOString(),
-                lastSender: myId,
-              }
-            : c,
-        );
-        const active = updated.find((c) => c.partner._id === activeUserId);
-        const others = updated.filter((c) => c.partner._id !== activeUserId);
-        return active ? [active, ...others] : updated;
-      });
+      // If it's a new chat (not in the sidebar yet), reload the conversation list
+      if (!conversations.find((c) => c.partner?._id === activeUserId)) {
+        const convRes = await getConversations();
+        setConversations(convRes.data.data);
+      } else {
+        setConversations((prev) => {
+          const updated = prev.map((c) =>
+            c.partner?._id === activeUserId
+              ? {
+                  ...c,
+                  lastMessage: text,
+                  lastMessageAt: new Date().toISOString(),
+                  lastSender: myId,
+                }
+              : c,
+          );
+          const active = updated.find((c) => c.partner?._id === activeUserId);
+          const others = updated.filter((c) => c.partner?._id !== activeUserId);
+          return active ? [active, ...others] : updated;
+        });
+      }
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to send message");
     } finally {
@@ -161,7 +245,7 @@ const MessagesPage = () => {
   };
 
   const filtered = conversations.filter((c) =>
-    c.partner.fullName.toLowerCase().includes(search.toLowerCase()),
+    c.partner?.fullName?.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -180,7 +264,6 @@ const MessagesPage = () => {
         />
 
         <div className={`messages-page5 ${activeUserId ? "showing-chat" : ""}`}>
-          {/* ========== Conversation List ========== */}
           <aside className="conversation-list5">
             <div className="conv-search5">
               <input
@@ -198,26 +281,26 @@ const MessagesPage = () => {
                 <div className="placeholder-text5">
                   <p>No conversations yet.</p>
                   <p style={{ fontSize: "13px", marginTop: "8px" }}>
-                    Send a skill request to start a conversation.
+                    Go to a user's profile or request page to start a chat.
                   </p>
                 </div>
               )}
 
               {filtered.map((c) => (
                 <button
-                  key={c.partner._id}
+                  key={c.partner?._id}
                   className={`conv-item5 ${
-                    activeUserId === c.partner._id ? "active" : ""
+                    activeUserId === c.partner?._id ? "active" : ""
                   }`}
-                  onClick={() => setActiveUserId(c.partner._id)}
+                  onClick={() => setActiveUserId(c.partner?._id)}
                 >
                   <img
-                    src={profileUrl(c.partner.profileImage)}
-                    alt={c.partner.fullName}
+                    src={profileUrl(c.partner?.profileImage)}
+                    alt={c.partner?.fullName || "User"}
                   />
                   <div className="conv-info5">
                     <div className="conv-info-top5">
-                      <h3>{c.partner.fullName}</h3>
+                      <h3>{c.partner?.fullName || "Unknown User"}</h3>
                       <span>{formatTime(c.lastMessageAt)}</span>
                     </div>
                     <p>{c.lastMessage}</p>
@@ -227,7 +310,6 @@ const MessagesPage = () => {
             </div>
           </aside>
 
-          {/* ========== Chat Thread ========== */}
           <section className="chat-thread5">
             {!activeUserId ? (
               <div className="placeholder-text5">
@@ -246,23 +328,14 @@ const MessagesPage = () => {
                     ←
                   </button>
                   <img
-                    src={profileUrl(activePartner.profileImage)}
-                    alt={activePartner.fullName}
+                    src={profileUrl(activePartner?.profileImage)}
+                    alt={activePartner?.fullName || "User"}
                   />
                   <div className="chat-header-info5">
-                    <h3>{activePartner.fullName}</h3>
+                    <h3>{activePartner?.fullName}</h3>
                     <p>Skill Exchange Partner</p>
                   </div>
-                  // OLD:
-                  <button
-                    className="schedule-btn5"
-                    onClick={() =>
-                      toast.info("Schedule Session feature coming soon!")
-                    }
-                  >
-                    📅 Schedule Session
-                  </button>
-                  // NEW:
+
                   <button
                     className="schedule-btn5"
                     onClick={() => setIsScheduleOpen(true)}
@@ -279,7 +352,7 @@ const MessagesPage = () => {
                   )}
 
                   {messages.map((m) => {
-                    const isMine = m.sender._id === myId;
+                    const isMine = m.sender?._id === myId;
                     return (
                       <div
                         key={m._id}
@@ -287,8 +360,8 @@ const MessagesPage = () => {
                       >
                         {!isMine && (
                           <img
-                            src={profileUrl(m.sender.profileImage)}
-                            alt={m.sender.fullName}
+                            src={profileUrl(m.sender?.profileImage)}
+                            alt={m.sender?.fullName || "User"}
                           />
                         )}
                         <div
@@ -313,7 +386,7 @@ const MessagesPage = () => {
                 <form className="chat-input5" onSubmit={handleSend}>
                   <input
                     type="text"
-                    placeholder={`Write a message to ${activePartner.fullName}...`}
+                    placeholder={`Write a message to ${activePartner?.fullName}...`}
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     disabled={sending}
@@ -330,6 +403,7 @@ const MessagesPage = () => {
           </section>
         </div>
       </div>
+
       <ScheduleSessionModal
         open={isScheduleOpen}
         onClose={() => setIsScheduleOpen(false)}

@@ -12,7 +12,8 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-hook-form": "^7.80.0",
-    "react-router-dom": "^7.18.0"
+    "react-router-dom": "^7.18.0",
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",

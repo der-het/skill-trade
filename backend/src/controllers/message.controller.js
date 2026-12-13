@@ -1,5 +1,6 @@
 const Message = require("../model/Message");
 const User = require("../model/User");
+const SkillRequest = require("../model/SkillRequest"); // Added for accepted requests
 const mongoose = require("mongoose");
 
 const sendMessage = async (req, res) => {
@@ -47,6 +48,12 @@ const sendMessage = async (req, res) => {
       { path: "sender", select: "_id fullName profileImage" },
       { path: "receiver", select: "_id fullName profileImage" },
     ]);
+
+    // Emit Socket.io event to receiver
+    const io = req.app.get("io");
+    if (io) {
+      io.to(receiverId).emit("newMessage", populated);
+    }
 
     return res.status(201).json({
       success: true,
@@ -117,7 +124,8 @@ const getConversations = async (req, res) => {
     const userId = req.user.userId;
     const userObjectId = new mongoose.Types.ObjectId(userId);
 
-    const conversations = await Message.aggregate([
+    // 1. Get users you have actually messaged
+    const messageConversations = await Message.aggregate([
       {
         $match: {
           $or: [{ sender: userObjectId }, { receiver: userObjectId }],
@@ -146,7 +154,6 @@ const getConversations = async (req, res) => {
           unreadCount: { $sum: { $cond: ["$isUnreadForMe", 1, 0] } },
         },
       },
-      { $sort: { lastMessageAt: -1 } },
       {
         $lookup: {
           from: "users",
@@ -172,11 +179,54 @@ const getConversations = async (req, res) => {
       },
     ]);
 
+    // 2. Get accepted/completed skill requests
+    const acceptedRequests = await SkillRequest.find({
+      $or: [{ sender: userId }, { receiver: userId }],
+      status: { $in: ["Accepted", "Completed"] },
+    })
+      .populate("sender", "_id fullName profileImage")
+      .populate("receiver", "_id fullName profileImage");
+
+    // 3. Merge them together using a Map to prevent duplicates
+    const conversationsMap = new Map();
+
+    // Add existing message threads first
+    messageConversations.forEach((conv) => {
+      conversationsMap.set(conv.partner._id.toString(), conv);
+    });
+
+    // Add accepted requests (if they don't have a message thread yet)
+    acceptedRequests.forEach((reqDoc) => {
+      const partner =
+        reqDoc.sender._id.toString() === userId
+          ? reqDoc.receiver
+          : reqDoc.sender;
+
+      if (partner && !conversationsMap.has(partner._id.toString())) {
+        conversationsMap.set(partner._id.toString(), {
+          partner: {
+            _id: partner._id,
+            fullName: partner.fullName,
+            profileImage: partner.profileImage,
+          },
+          lastMessage: "Tap to start chatting! 👋",
+          lastMessageAt: reqDoc.updatedAt,
+          lastSender: reqDoc.receiver._id, // placeholder
+          unreadCount: 0,
+        });
+      }
+    });
+
+    // Convert back to array and sort by time
+    const finalConversations = Array.from(conversationsMap.values()).sort(
+      (a, b) => new Date(b.lastMessageAt) - new Date(a.lastMessageAt),
+    );
+
     return res.status(200).json({
       success: true,
-      count: conversations.length,
+      count: finalConversations.length,
       message: "Conversations fetched successfully.",
-      data: conversations,
+      data: finalConversations,
     });
   } catch (error) {
     console.log("Get Conversations Error:", error);

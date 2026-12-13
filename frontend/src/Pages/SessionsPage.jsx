@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { getCurrentUser } from "../API/auth.api";
+import { useNavigate } from "react-router-dom";
 import {
   getMySessions,
   acceptSession,
@@ -13,6 +14,7 @@ import ShareSkillModal from "../dash-com/ShareSkillModal";
 import "./SessionsPage.css";
 
 const SessionsPage = () => {
+  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isShareSkillOpen, setIsShareSkillOpen] = useState(false);
   const [profile, setProfile] = useState(null);
@@ -210,7 +212,7 @@ const SessionsPage = () => {
                       {s.status === "accepted" && (
                         <button
                           className="btn-join6"
-                          onClick={() => toast.info("Video call coming soon!")}
+                          onClick={() => navigate(`/video/${s._id}`)}
                         >
                           Join
                         </button>

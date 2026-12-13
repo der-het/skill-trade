@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
-
+// Add with the other page imports
+import VideoRoom from "../Pages/VideoRoom";
 import LandingPage from "../Pages/LandingPage";
 import AdminRoute from "./AdminRoute";
 import SessionsPage from "../Pages/SessionsPage";
@@ -40,6 +41,7 @@ const AppRoutes = () => {
       // Add this route alongside the others (after /requests, for example)
       <Route path="/messages" element={<MessagesPage />} />
       <Route path="/sessions" element={<SessionsPage />} />
+      <Route path="/video/:sessionId" element={<VideoRoom />} />
       <Route path="/favorites" element={<Favorites />} />
       <Route path="/notifications" element={<Notification />} />
       <Route path="/settings" element={<Settings />} />
