@@ -19,3 +19,5 @@ export const declineSession = (id) => {
 export const cancelSession = (id) => {
   return api.delete(`/sessions/${id}`);
 };
+
+export const completeSession = (id) => api.patch(`/sessions/${id}/complete`);

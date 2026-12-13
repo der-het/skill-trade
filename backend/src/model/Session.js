@@ -24,7 +24,7 @@ const sessionSchema = new mongoose.Schema(
     },
     durationMin: {
       type: Number,
-      enum: [15, 30, 45, 60],
+      enum: [1, 15, 30, 45, 60],
       required: true,
     },
     note: {
