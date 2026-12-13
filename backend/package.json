@@ -24,6 +24,7 @@
     "Math": "^0.0.1-security",
     "mongoose": "^9.7.3",
     "multer": "^2.2.0",
-    "recharts": "^3.10.1"
+    "recharts": "^3.10.1",
+    "socket.io": "^4.8.4"
   }
 }
