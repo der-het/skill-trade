@@ -1,18 +1,20 @@
 const express = require("express");
-const http = require("http"); // ADDED
-const { Server } = require("socket.io"); // ADDED
+const http = require("http");
+const { Server } = require("socket.io");
 const app = require("./src/app");
 const connectDB = require("./src/db/db");
 require("dotenv").config();
 
-const Port = process.env.PORT || 5000; // Ensure this matches your frontend API port
+const Port = process.env.PORT || 5000;
+
+// 1. Connect to Database
 connectDB();
 
-// Create HTTP server and attach Socket.io
+// 2. Create HTTP server and attach Socket.io
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "*", // Allow frontend to connect
+    origin: "*",
     methods: ["GET", "POST"],
   },
 });
@@ -20,14 +22,43 @@ const io = new Server(server, {
 // Make io accessible in controllers
 app.set("io", io);
 
-// Socket.io connection logic
+// 3. Socket.io connection logic
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
 
-  // Join a room named after the user's ID
+  // Used for real-time chat messages
   socket.on("joinRoom", (userId) => {
+    socket.data.userId = userId;
     socket.join(userId);
-    console.log(`User ${userId} joined their room`);
+  });
+
+  // Used for tracking video rooms and starting the timer
+  socket.on("joinVideoRoom", ({ sessionId, userId }) => {
+    socket.data.userId = userId; // Ensure ID is saved
+    socket.join(`video-${sessionId}`);
+
+    // Get all connections in this specific video room
+    const clients = io.sockets.adapter.rooms.get(`video-${sessionId}`);
+
+    // Count UNIQUE users, ignoring duplicate ghost connections
+    const uniqueUsers = new Set();
+    if (clients) {
+      for (const clientId of clients) {
+        const clientSocket = io.sockets.sockets.get(clientId);
+        if (clientSocket && clientSocket.data.userId) {
+          uniqueUsers.add(clientSocket.data.userId);
+        }
+      }
+    }
+
+    // ONLY start the timer if there are 2 DIFFERENT users in the room
+    if (uniqueUsers.size === 2) {
+      io.to(`video-${sessionId}`).emit("startSessionTimer");
+    }
+  });
+
+  socket.on("leaveVideoRoom", (sessionId) => {
+    socket.leave(`video-${sessionId}`);
   });
 
   socket.on("disconnect", () => {
@@ -35,7 +66,7 @@ io.on("connection", (socket) => {
   });
 });
 
-// Start server
+// 4. Start the server (Make sure it's server.listen, not app.listen)
 server.listen(Port, () => {
   console.log(`Server is running on port ${Port}`);
 });

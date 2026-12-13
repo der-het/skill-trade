@@ -8,7 +8,7 @@ const ScheduleSessionModal = ({ open, onClose, partner, onSuccess }) => {
     title: "",
     date: "",
     time: "",
-    durationMin: 30,
+    durationMin: 1,
     note: "",
   });
   const [loading, setLoading] = useState(false);
@@ -116,6 +116,7 @@ const ScheduleSessionModal = ({ open, onClose, partner, onSuccess }) => {
             value={form.durationMin}
             onChange={handleChange}
           >
+            <option value={1}>1 minutes</option>
             <option value={15}>15 minutes</option>
             <option value={30}>30 minutes</option>
             <option value={45}>45 minutes</option>

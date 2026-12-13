@@ -52,7 +52,7 @@ const createSession = async (req, res) => {
       });
     }
 
-    if (![15, 30, 45, 60].includes(Number(durationMin))) {
+    if (![1, 15, 30, 45, 60].includes(Number(durationMin))) {
       return res.status(400).json({
         success: false,
         message: "Duration must be 15, 30, 45 or 60 minutes.",
@@ -294,10 +294,28 @@ const cancelSession = async (req, res) => {
   }
 };
 
+const completeSession = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const session = await Session.findById(id);
+
+    if (session) {
+      session.status = "completed";
+      await session.save();
+    }
+    return res
+      .status(200)
+      .json({ success: true, message: "Session completed" });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: "Server Error" });
+  }
+};
+
 module.exports = {
   createSession,
   getMySessions,
   acceptSession,
   declineSession,
   cancelSession,
+  completeSession,
 };
